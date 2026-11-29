@@ -1,0 +1,10 @@
+/public/
+/node_modules/
+/.vercel/
+.env
+.env.*
+!.env.example
+*.zip
+*.tar
+.DS_Store
+Thumbs.db

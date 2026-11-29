@@ -1,0 +1,16 @@
+{
+  "renderer": "straight-screen-visual.mjs",
+  "geometry": "one fixed pane; no door, hinges or handle",
+  "width": 1024,
+  "height": 1024,
+  "glassCount": 21,
+  "finishCount": 8,
+  "count": 168,
+  "totalBytes": 9650850,
+  "generated": "2026-11-01T06:09:48.873Z",
+  "validation": {
+    "files": 168,
+    "uniqueHashes": 168,
+    "fullyDecoded": 168
+  }
+}

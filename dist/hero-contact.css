@@ -1,0 +1,223 @@
+.project-actions .hc-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  gap: 10px;
+  font: 620 14px/1.22 Manrope, Arial, sans-serif;
+  letter-spacing: -.012em;
+  white-space: nowrap;
+}
+.hc-trigger-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hc-trigger-icons img, .hc-chat img { display: block; flex: none; object-fit: contain; }
+.hc-trigger-icons img { width: 15px; height: 15px; }
+
+#hero-contact {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(538px, calc(100% - 28px));
+  max-width: none;
+  height: max-content;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #dce0e4;
+  border-radius: 20px;
+  background: #fff;
+  color: #16191c;
+  box-shadow: 0 16px 65px #11192329;
+  font-family: Manrope, Arial, sans-serif;
+  text-align: left;
+}
+#hero-contact:not([open]) { display: none; }
+#hero-contact::backdrop { background: rgb(13 18 25 / .43); }
+html:has(#hero-contact[open]) { overflow: hidden; }
+.hc-panel { padding: 25px; }
+.hc-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+#hc-title { margin: 0; color: inherit; font-size: clamp(25px, 3.1vw, 34px); font-weight: 650; letter-spacing: -.06em; line-height: 1.12; }
+.hc-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f0f2f4;
+  color: #2e3339;
+}
+.hc-close span { position: relative; width: 14px; height: 14px; }
+.hc-close span::before, .hc-close span::after {
+  position: absolute;
+  top: 50%; left: 0;
+  width: 14px; height: 1.5px;
+  background: currentColor;
+  content: "";
+  transform: rotate(45deg);
+}
+.hc-close span::after { transform: rotate(-45deg); }
+#hero-contact .hc-instructions {
+  margin: 10px 0 23px;
+  font-size: 14px;
+  font-weight: 480;
+  letter-spacing: -.015em;
+  line-height: 1.45;
+  color: #4a5057;
+}
+.hc-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.hc-channel { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+.hc-qr-frame {
+  display: grid;
+  place-items: center;
+  order: -1;
+  aspect-ratio: 1;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid #dde1e5;
+  border-radius: 10px;
+  background: #fff;
+}
+.hc-qr {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+#hero-contact .hc-chat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f1f3f5;
+  color: #1b1e22;
+  font-size: 14px;
+  font-weight: 640;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+.hc-qr-switch { display: none; }
+.hc-unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  order: -1;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: #f7f8f9;
+  color: #5a626b;
+  text-align: center;
+  font-size: 13px;
+}
+.hc-unavailable img { display: block; opacity: .34; }
+#hero-contact .hc-chat-inactive { background: transparent; color: #565d65; }
+.hc-chat-inactive img { opacity: .62; }
+.hc-phone-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #dce0e4;
+  color: #505761;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -.018em;
+}
+#hero-contact .hc-phone {
+  color: #1b1e22;
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -.035em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  #hero-contact a.hc-chat:hover, .hc-close:hover { background: #e6eaf0; }
+  #hero-contact .hc-phone:hover, .hc-qr-switch:hover { color: #173eae; text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (max-width: 700px) {
+  .project-actions .hc-trigger { font-size: 13px; }
+  .hc-trigger-icons { gap: 4px; }
+  .hc-trigger-icons img { width: 14px; height: 14px; }
+}
+@media (max-width: 480px) {
+  #hero-contact { border-radius: 17px; }
+  .hc-panel { padding: 20px; }
+  #hero-contact .hc-instructions { margin: 9px 0 16px; }
+  .hc-close { width: 40px; height: 40px; }
+  .hc-channels { display: block; border-top: 1px solid #dde1e5; }
+  .hc-channel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 9px;
+    padding: 4px 0;
+    border-bottom: 1px solid #dde1e5;
+  }
+  #hero-contact .hc-chat {
+    justify-content: flex-start;
+    gap: 11px;
+    min-height: 44px;
+    padding: 8px 3px;
+    background: transparent;
+    font-size: 16px;
+  }
+  .hc-qr-switch {
+    display: inline-block;
+    min-height: 44px;
+    padding: 5px 3px 5px 10px;
+    border: 0;
+    background: transparent;
+    color: #2445a3;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hc-qr-frame {
+    grid-column: 1 / -1;
+    justify-self: center;
+    order: initial;
+    width: min(100%, 150px);
+    margin: 0 0 10px;
+  }
+  .hc-qr-switch[aria-expanded="false"] + .hc-qr-frame { display: none; }
+  .hc-unavailable { order: initial; display: block; aspect-ratio: auto; padding-right: 3px; background: transparent; }
+  .hc-unavailable img { display: none; }
+  .hc-phone-row { margin-top: 15px; padding: 0; border: 0; }
+  #hero-contact .hc-phone { display: inline-flex; align-items: center; min-height: 36px; }
+}
+@media (max-width: 360px) and (max-height: 680px),
+       (min-width: 560px) and (max-width: 900px) and (max-height: 540px) {
+  .project-actions .hc-trigger { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hero-contact[open] { animation: hc-in .18s cubic-bezier(.22,.72,.2,1); }
+  #hero-contact[open]::backdrop { animation: hc-shade .15s ease-out; }
+  @keyframes hc-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes hc-shade { from { background: rgb(13 18 25 / 0); } to { background: rgb(13 18 25 / .43); } }
+}

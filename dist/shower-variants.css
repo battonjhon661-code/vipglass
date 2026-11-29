@@ -1,0 +1,153 @@
+/* Geometry stays in the photograph; these labelled samples show material choices. */
+.shower-appearance-selector{margin:48px 0;padding:38px 0;border-top:1px solid var(--line,#d5d7da);border-bottom:1px solid var(--line,#d5d7da)}
+.shower-appearance-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:25px}
+.shower-appearance-heading h2,.shower-appearance-other h2{font-size:clamp(27px,3vw,38px);line-height:1.18;letter-spacing:-.025em;margin:12px 0 0}
+.shower-appearance-heading>p,.shower-appearance-heading>div>p{max-width:49ch;margin:12px 0 0;color:#606265;font-size:14px;line-height:1.7}
+.shower-appearance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.shower-appearance-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid #d8dadd;color:var(--ink,#1e2023);text-decoration:none;transition:border-color .18s,box-shadow .18s}
+.shower-appearance-card:hover{border-color:#888a8d;box-shadow:0 7px 22px #2022250a}
+.shower-appearance-card:focus-visible,.shower-appearance-steps a:focus-visible,.shower-type-links a:focus-visible,.shower-change-geometry:focus-visible{outline:3px solid #5a5c5f;outline-offset:4px}
+.shower-appearance-card.is-selected{border-color:#6a6c6f;box-shadow:inset 0 0 0 1px #6a6c6f}
+.shower-appearance-copy{display:flex;flex:1;flex-direction:column;min-width:0;padding:22px 22px 0}
+.shower-sample-label{color:#696b6e;font-size:10px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.shower-appearance-copy h3{margin:11px 0 13px;font-size:25px;line-height:1.2;overflow-wrap:anywhere}
+.shower-appearance-copy p{margin:0 0 22px;color:#606265;font-size:13px;line-height:1.65}
+.shower-appearance-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px;margin-top:auto;border-top:1px solid #e1e3e6;font-size:12px}
+.shower-appearance-footer>span:last-child{font-size:23px}
+.shower-appearance-note{margin:20px 0 0;color:#66686b;font-size:12px;line-height:1.65;max-width:84ch}
+
+.shower-material-sample{--sample-tone:#edf2f4;position:relative;display:block;width:100%;height:180px;flex:none;isolation:isolate;overflow:hidden;background:linear-gradient(150deg,#f1f3f6,#e3e5e8)}
+.sample-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 24% 95%,#b3b5b866 0 13%,transparent 14%),linear-gradient(90deg,transparent 53%,#d5d7da8c 53% 55%,transparent 55%);}
+.sample-backdrop::before{content:"";position:absolute;width:58%;height:60%;bottom:18%;left:9%;background:linear-gradient(120deg,#d8dadd,#e3e5e8);border-radius:50% 50% 0 0}
+.sample-glass-sheet{position:absolute;inset:14% 23%;background:linear-gradient(115deg,#ffffffa6 0 4%,transparent 4% 48%,#ffffff6b 49%,transparent 51%),var(--sample-tone);background-blend-mode:screen;opacity:.78;transform:skewY(-7deg);border:1px solid #ffffffef;border-right:3px solid #b4bbc080;box-shadow:8px 12px 18px #282b3114,inset 0 0 12px #ffffff5e}
+.sample-smooth-clear .sample-glass-sheet{background:linear-gradient(115deg,#ffffffab,transparent 23% 75%,#ffffffe6),#e5edf221;opacity:.95}
+.sample-satin .sample-glass-sheet{opacity:.94;filter:none;background:linear-gradient(115deg,#ffffff8c,#ffffff38),var(--sample-tone);box-shadow:8px 12px 18px #282b3114,inset 0 0 14px #ffffffab}
+.sample-satin .sample-glass-sheet::after{content:"";position:absolute;inset:0;opacity:.22;background:repeating-linear-gradient(37deg,#fff 0 1px,transparent 1px 3px)}
+.sample-sandblasted .sample-glass-sheet{opacity:1;background:linear-gradient(115deg,#ffffff8f,#ffffff52),var(--sample-tone)}
+.sample-sandblasted .sample-glass-sheet::after{content:"";position:absolute;inset:0;background:radial-gradient(#fff9 .6px,transparent .9px);background-size:3px 3px}
+.sample-partial-matte .sample-glass-sheet{background:linear-gradient(0deg,#e8eceddf 0 59%,#e7edf121 59%);opacity:.96}
+.sample-stripes .sample-glass-sheet{background:repeating-linear-gradient(0deg,#edf0f1dd 0 17px,#e7edf122 17px 26px)}
+.sample-fluted .sample-glass-sheet{background:repeating-linear-gradient(90deg,#ffffffb3 0 2px,#52586524 3px 4px,transparent 5px 11px),var(--sample-tone);opacity:.87}
+.sample-patterned .sample-glass-sheet{background:repeating-linear-gradient(45deg,transparent 0 14px,#ffffff9c 14px 16px,transparent 16px 28px),repeating-linear-gradient(-45deg,transparent 0 14px,#78838e38 14px 16px,transparent 16px 28px),var(--sample-tone);opacity:.88}
+.sample-organic .sample-glass-sheet{background:radial-gradient(ellipse at 50% 50%,transparent 35%,#ffffffcc 36% 41%,transparent 42%),var(--sample-tone);background-size:20px 30px,auto}
+.sample-grain .sample-glass-sheet{background:radial-gradient(#fff9 1px,transparent 1.6px),radial-gradient(#61717d40 1px,transparent 1.5px),var(--sample-tone);background-size:5px 7px,7px 5px,auto;background-position:0 0,2px 3px,0 0}
+
+.shower-finish-sample{--sample-tone:#555a61;display:grid;place-items:center;width:100%;height:154px;flex:none;background:#f1f3f6}
+.shower-finish-sample>span{width:88px;height:88px;border-radius:50%;background:linear-gradient(130deg,#ffffffa6 0%,transparent 29% 45%,#ffffff40 53%,#0002 100%),var(--sample-tone);box-shadow:inset 0 0 0 1px #00000018,0 9px 18px #20222514}
+.finish-satin>span,.finish-brushed-gold>span{background:repeating-linear-gradient(0deg,#ffffff24 0 .5px,transparent .5px 2px),linear-gradient(130deg,#ffffff80,transparent 47%,#0002),var(--sample-tone)}
+.finish-black>span,.finish-white>span{background:linear-gradient(130deg,#ffffff24,transparent 55%,#0000000d),var(--sample-tone)}
+.finish-antique-bronze>span{background:linear-gradient(125deg,#fff3,transparent 45%,#18110d33),var(--sample-tone)}
+
+.shower-appearance-steps{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;padding:0;margin:8px 0 38px}
+.shower-appearance-steps>li{display:flex;align-items:center;gap:9px;color:#6c6e71;font-size:12px;min-height:40px}
+.shower-appearance-steps a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.shower-appearance-steps a:hover{text-decoration:underline;text-underline-offset:4px}
+.shower-step-number{display:grid;place-items:center;width:27px;height:27px;border:1px solid #d6d8db;border-radius:50%;font-size:11px;flex:none}
+.shower-appearance-steps .is-current{color:#212326}
+.shower-appearance-steps .is-current .shower-step-number{color:#fff;border-color:#2f3134;background:#2f3134}
+.shower-variant-page>.selection-heading{max-width:1150px}
+.shower-variant-page>.selection-heading h1{font-size:clamp(31px,3.5vw,49px)}
+.shower-variant-layout{display:grid;grid-template-columns:minmax(280px,.7fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.shower-variant-reference{position:sticky;top:calc(var(--header,90px) + 22px);min-width:0}
+.shower-variant-reference figure{margin:0;border:1px solid #dbdde0;background:#f3f5f8}
+.shower-variant-reference figure>.interior-image{display:block;width:100%;height:auto;aspect-ratio:1.15;object-fit:contain;background:#f2f4f7}
+.shower-variant-reference figcaption{padding:15px 18px;border-top:1px solid #dbdde0;font-size:11px;line-height:1.65;color:#66686b}
+.shower-variant-choices{min-width:0}
+.shower-variant-choices>.shower-appearance-heading{margin-bottom:24px}
+.shower-variant-choices>.shower-appearance-heading h2{margin-top:0;font-size:31px}
+.shower-glass-grid,.shower-hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shower-glass-grid .shower-material-sample{height:175px}
+.shower-glass-grid .shower-appearance-copy h3,.shower-hardware-grid .shower-appearance-copy h3{font-size:23px}
+.shower-appearance-summary{padding:21px 0 0}
+.shower-appearance-summary>dl{display:grid;gap:16px;margin:18px 0}
+.shower-appearance-summary>dl>div{min-width:0}
+.shower-appearance-summary dt{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6d6f72;margin-bottom:9px}
+.shower-appearance-summary dd{display:flex;align-items:center;gap:14px;margin:0;font-size:15px;line-height:1.45;color:#2f3134}
+.shower-appearance-summary .shower-material-sample,.shower-appearance-summary .shower-finish-sample{width:64px;height:64px;border:1px solid #dadcdf}
+.shower-appearance-summary .shower-finish-sample>span{width:35px;height:35px;box-shadow:inset 0 0 0 1px #00000018,0 3px 7px #20222514}
+.shower-appearance-summary p{font-size:11px;line-height:1.65;margin:10px 0;color:#6f7174}
+.shower-change-geometry{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:49px;margin-top:16px;border-top:1px solid #d4d6d9;font-size:12px}
+.shower-appearance-other{margin:50px 0 0;padding-top:30px;border-top:1px solid #d4d6d9}
+.shower-appearance-other h2{font-size:29px;margin:0 0 24px}
+.shower-type-links{display:flex;flex-wrap:wrap;gap:10px}
+.shower-type-links a{display:flex;align-items:center;gap:22px;min-height:48px;padding:12px 16px;border:1px solid #d6d8db;font-size:13px}
+.shower-type-links a:hover,.shower-type-links a[aria-current=true]{background:#edeff2;border-color:#888a8d}
+
+/* The planning panel keeps all five facets together on the catalogue page. */
+.shower-catalog-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.shower-catalog-sidebar{min-width:0;position:sticky;top:calc(var(--header,90px) + 18px);max-height:calc(100svh - var(--header,90px) - 36px);overflow:auto;scrollbar-width:thin;padding:0 2px 2px 0}
+.shower-catalog-sidebar form.shower-filter-form{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;padding:22px;margin:0;background:#f5f7fa;align-items:start}
+.shower-catalog-sidebar .shower-filter-form label{font-size:12px;gap:8px}
+.shower-catalog-sidebar .shower-filter-form select,.shower-catalog-sidebar .shower-filter-form input{min-height:48px;background:#fff}
+.shower-catalog-sidebar .shower-filter-form input[type=hidden]{display:none}
+.shower-catalog-sidebar .shower-filter-form .btn{width:100%;min-height:49px;justify-content:center}
+.shower-catalog-sidebar .shower-filter-form .filter-clear{justify-self:center;grid-column:1}
+.shower-catalog-content{min-width:0}
+.shower-catalog-content .directory-group-heading{grid-template-columns:minmax(170px,.75fr) minmax(0,1.25fr);gap:22px;padding:23px}
+.shower-catalog-content .directory-subtypes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px}
+.shower-catalog-content .directory-subtypes .choice-copy{padding:20px 18px 0}
+.shower-catalog-content .directory-subtypes .choice-copy h3{font-size:23px}
+.shower-catalog-content .shower-result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+
+@media(max-width:1150px){
+  .shower-appearance-grid.shower-types-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shower-catalog-layout{grid-template-columns:250px minmax(0,1fr);gap:22px}
+  .shower-catalog-sidebar form.shower-filter-form{padding:18px}
+  .shower-catalog-content .directory-group-heading{grid-template-columns:1fr}
+  .shower-catalog-content .directory-group-image{aspect-ratio:1.85;max-height:280px}
+  .shower-variant-layout{gap:28px;grid-template-columns:minmax(250px,.75fr) minmax(0,1.25fr)}
+  .shower-appearance-copy{padding:18px 18px 0}
+}
+@media(max-width:850px){
+  .shower-catalog-layout,.shower-variant-layout{grid-template-columns:minmax(0,1fr)}
+  .shower-catalog-sidebar{position:static;max-height:none;overflow:visible}
+  .shower-catalog-sidebar form.shower-filter-form{grid-template-columns:repeat(2,minmax(0,1fr));padding:22px;align-items:end}
+  .shower-catalog-sidebar .shower-filter-form .filter-clear{grid-column:1/-1}
+  .shower-catalog-content .directory-group-heading{grid-template-columns:minmax(180px,.75fr) minmax(0,1.25fr)}
+  .shower-variant-reference{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
+  .shower-variant-reference figure{grid-row:span 2}
+  .shower-variant-reference figure>.interior-image{aspect-ratio:1.1}
+  .shower-variant-reference>.shower-appearance-summary{padding-top:0}
+  .shower-change-geometry{grid-column:2;margin-top:4px}
+  .shower-appearance-heading{align-items:start;flex-direction:column;gap:8px}
+  .shower-appearance-heading>p{max-width:65ch}
+}
+@media(max-width:600px){
+  .shower-appearance-selector{margin:32px 0;padding:28px 0}
+  .shower-appearance-heading h2{font-size:29px}
+  .shower-appearance-grid,.shower-appearance-grid.shower-types-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .shower-material-sample,.shower-glass-grid .shower-material-sample{height:140px}
+  .shower-appearance-copy{padding:15px 13px 0}
+  .shower-appearance-copy h3,.shower-glass-grid .shower-appearance-copy h3,.shower-hardware-grid .shower-appearance-copy h3{font-size:21px;margin:10px 0 13px;line-height:1.2}
+  .shower-appearance-copy p{font-size:12px;line-height:1.6;margin-bottom:15px}
+  .shower-sample-label{font-size:9px;letter-spacing:.04em}
+  .shower-appearance-footer{font-size:11px;line-height:1.4;min-height:55px;gap:8px}
+  .shower-finish-sample{height:128px}
+  .shower-finish-sample>span{width:75px;height:75px}
+  .shower-appearance-steps{gap:4px 14px;margin-bottom:26px}
+  .shower-appearance-steps>li{font-size:11px;gap:7px}
+  .shower-step-number{width:24px;height:24px;font-size:10px}
+  .shower-variant-page>.selection-heading h1{font-size:32px;line-height:1.18}
+  .shower-variant-reference{grid-template-columns:1fr;gap:18px}
+  .shower-variant-reference figure{grid-row:auto}
+  .shower-variant-reference figure>.interior-image{aspect-ratio:1.3;max-height:390px}
+  .shower-variant-reference>.shower-appearance-summary>dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .shower-appearance-summary dd{font-size:13px;gap:10px;align-items:start}
+  .shower-appearance-summary .shower-material-sample,.shower-appearance-summary .shower-finish-sample{width:47px;height:52px}
+  .shower-change-geometry{grid-column:1;margin:0}
+  .shower-variant-choices>.shower-appearance-heading h2{font-size:29px}
+  .shower-type-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .shower-type-links a{justify-content:space-between;gap:10px;font-size:12px;line-height:1.4;padding:12px}
+  .shower-catalog-sidebar form.shower-filter-form{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}
+  .shower-catalog-sidebar .shower-filter-form input,.shower-catalog-sidebar .shower-filter-form select{font-size:16px}
+  .shower-catalog-content .directory-group-heading{grid-template-columns:1fr;padding:20px}
+  .shower-catalog-content .directory-subtypes,.shower-catalog-content .shower-result-grid{grid-template-columns:1fr}
+  .shower-catalog-content .directory-subtypes{padding:18px;gap:18px}
+  .shower-catalog-content .directory-subtypes .choice-copy h3{font-size:25px}
+}
+@media(max-width:370px){
+  .shower-appearance-grid,.shower-appearance-grid.shower-types-grid{grid-template-columns:1fr}
+  .shower-material-sample,.shower-glass-grid .shower-material-sample{height:165px}
+  .shower-variant-reference>.shower-appearance-summary>dl{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.shower-appearance-card{transition:none}}

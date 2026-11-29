@@ -1,0 +1,182 @@
+/* Homepage discovery: the live catalogue is .vg-clouds, not the former .vcatalog.
+   Keep the photograph, hotspots, links and collage geometry unchanged. */
+.project-hero + #catalogue.vg-clouds {
+  margin-top: clamp(16px, 1.5vw, 24px);
+}
+
+#catalogue.vg-clouds .vg-clouds__heading {
+  margin-bottom: 4px;
+}
+
+#catalogue.vg-clouds .vg-clouds__catalog {
+  padding-top: 0;
+}
+
+/* Tighten the handoff to the fitting room while retaining the collage's
+   separate bottom clearance for its floating photographs and links. */
+#catalogue.vg-clouds {
+  padding-bottom: clamp(20px, 2vw, 28px);
+}
+#catalogue.vg-clouds .vg-clouds__footer {
+  padding-top: 12px;
+}
+#catalogue.vg-clouds ~ #room.room-study {
+  margin-top: 0;
+}
+
+/* The navigation has one row at these widths. Reserve enough of the first
+   viewport for the catalogue heading and the actual foreground photographs. */
+@media (min-width: 1216px) {
+  .project-hero .hero-scene {
+    height: clamp(395px, min(48vw, 64svh, 100svh - 260px), 720px);
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .project-hero .project-intro {
+    top: calc(50% + 22px);
+  }
+
+  .project-hero .project-intro h1 {
+    font-size: clamp(46px, min(5.2vw, 9svh), 96px);
+  }
+
+  .project-hero .project-origin {
+    margin-bottom: clamp(12px, 1.1vw, 18px);
+  }
+
+  .project-hero .project-offer {
+    margin-top: clamp(12px, 1vw, 17px);
+  }
+
+  .project-hero .project-actions {
+    margin-top: clamp(14px, 1.2vw, 20px);
+  }
+}
+
+/* A short desktop viewport still needs room below the floating navigation.
+   Reduce copy spacing before reducing its enclosing photograph further. */
+@media (min-width: 1216px) and (max-height: 700px) {
+  .project-hero .hero-scene {
+    height: clamp(350px, min(48vw, 64svh, 100svh - 210px), 450px);
+  }
+
+  .project-hero .project-intro {
+    top: calc(50% + 26px);
+  }
+
+  .project-hero .project-intro h1 {
+    font-size: clamp(40px, 8.2svh, 56px);
+  }
+
+  .project-hero .project-origin { margin-bottom: 8px; }
+  .project-hero .project-offer { margin-top: 10px; }
+  .project-hero .project-actions { margin-top: 12px; }
+}
+
+/* Native links remain white and readable without opening the collage.
+   Their outline is static; positional transforms still belong to the cloud. */
+#catalogue.vg-clouds .vg-clouds__chip {
+  border: 1.25px solid transparent;
+  color: #17375f;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(110deg, #a8bedc 0%, #d3e0ef 24%, #6f93c6 47%, #c4d5eb 70%, #9ab6dc 100%) border-box;
+  background-size: 100% 100%, 230% 100%;
+  background-position: 0 0, 50% 0;
+  background-repeat: no-repeat;
+  box-shadow: 0 3px 10px rgb(33 65 111 / .09), 0 1px 3px rgb(33 65 111 / .045);
+  font-weight: 630;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #catalogue.vg-clouds .vg-clouds__chip:hover {
+    color: #102d58;
+    background:
+      linear-gradient(#f6f9ff, #f6f9ff) padding-box,
+      linear-gradient(110deg, #7296c8 0%, #c0d3ed 24%, #4e77b5 47%, #abc4e6 70%, #6d94c9 100%) border-box;
+    background-size: 100% 100%, 230% 100%;
+    box-shadow: 0 4px 13px rgb(33 65 111 / .14), 0 1px 3px rgb(33 65 111 / .06);
+  }
+}
+
+#catalogue.vg-clouds .vg-clouds__chip:focus-visible {
+  outline: 3px solid #244bc1;
+  outline-offset: 4px;
+  color: #102d58;
+  box-shadow: 0 3px 12px rgb(33 65 111 / .12);
+}
+
+#catalogue.vg-clouds .vg-clouds__chip:active {
+  color: #102d58;
+  box-shadow: 0 1px 5px rgb(33 65 111 / .12);
+}
+
+/* Touch uses the existing tap-to-open control; chip destinations remain links. */
+@media (hover: none), (pointer: coarse) {
+  #catalogue.vg-clouds .vg-clouds__chip {
+    min-height: 44px;
+  }
+}
+
+/* On a phone the catalogue heading and its link fit on one line. Keep the
+   collage's positions intact: its foreground cover starts below the orbit. */
+@media (max-width: 760px) {
+  .project-hero + #catalogue.vg-clouds { margin-top: 20px; }
+  #catalogue.vg-clouds { padding-bottom: 18px; }
+  #catalogue.vg-clouds .vg-clouds__heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  #catalogue.vg-clouds .vg-clouds__heading-title {
+    min-width: 0;
+    font-size: clamp(26px, 7.5vw, 31px);
+    white-space: nowrap;
+  }
+  #catalogue.vg-clouds .vg-clouds__all-link { font-size: 13px; }
+}
+
+/* The photograph can be shorter without reducing the two-line headline or
+   either 44px hero action. Do not override the existing landscape composition. */
+@media (max-width: 700px) and (min-height: 541px) {
+  .project-hero .hero-scene {
+    height: clamp(174px, 28svh, 226px);
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+}
+
+/* Keep the catalogue title complete even on the narrowest supported phones. */
+@media (max-width: 359px) {
+  #catalogue.vg-clouds .vg-clouds__heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  #catalogue.vg-clouds .vg-clouds__all-link { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #catalogue.vg-clouds[data-ready="true"] .vg-clouds__chip,
+  #catalogue.vg-clouds .vg-clouds__chip {
+    animation: none;
+    transition: none;
+    background-position: 0 0, 50% 0;
+  }
+}
+
+@media (forced-colors: active) {
+  #catalogue.vg-clouds[data-ready="true"] .vg-clouds__chip,
+  #catalogue.vg-clouds .vg-clouds__chip:is(:hover, :focus-visible, :active),
+  #catalogue.vg-clouds .vg-clouds__chip {
+    animation: none;
+    border: 1px solid ButtonText;
+    background: Canvas;
+    color: LinkText;
+    box-shadow: none;
+  }
+}

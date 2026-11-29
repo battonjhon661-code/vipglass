@@ -1,0 +1,560 @@
+/* VIP Glass — the shared interior-page system.
+   Deliberately scoped: the approved home page and the .vg-inner-* guided
+   catalogue retain their own composition. Existing controls stay in place. */
+
+body.vg-internal-page {
+  --vg-inner-ink: #15181b;
+  --vg-inner-copy: #4c535b;
+  --vg-inner-line: #e0e4e8;
+  --vg-inner-blue: #244bc1;
+  --vg-inner-photo: 22px;
+  color: var(--vg-inner-ink);
+  background: #fff;
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+body.vg-internal-page #main[data-section],
+body.vg-internal-page #main[data-section] > .selection-page {
+  --product-ink: var(--vg-inner-ink);
+  --product-muted: var(--vg-inner-copy);
+  --product-line: var(--vg-inner-line);
+  --product-field: #fff;
+  --product-radius: var(--vg-inner-photo);
+  --choice-ink: var(--vg-inner-ink);
+  --choice-soft: var(--vg-inner-copy);
+  --choice-line: var(--vg-inner-line);
+  --choice-film: #fff;
+  --spec-ink: var(--vg-inner-ink);
+  --spec-muted: var(--vg-inner-copy);
+  --spec-line: var(--vg-inner-line);
+  --spec-film: #fff;
+  --spec-radius: var(--vg-inner-photo);
+  --catalog-photo-radius: var(--vg-inner-photo);
+  --catalog-frame-radius: 24px;
+  --catalog-frame-edge: var(--vg-inner-line);
+  --catalog-frame-gutter: clamp(17px, 1.6vw, 25px);
+  background-color: #fff;
+}
+
+/* Navigation is shared with the home page; only the interior-page finish changes. */
+body.vg-internal-page :is(.header .project-link, .vg-nav-compact .vg-nav-fallback) {
+  border-radius: 12px;
+  font-size: 14px;
+}
+body.vg-internal-page #main > .breadcrumbs {
+  padding-block: 22px 18px;
+  color: #616871;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+body.vg-internal-page #main > .catalog-direction-nav a { font-size: 14px; }
+body.vg-internal-page #main[data-section] :is(.selection-back, .selection-map) {
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Compact headings: class-specific selectors intentionally leave the new
+   guided catalogue's heading, photograph and picker to its own stylesheet. */
+body.vg-internal-page #main[data-section] :is(.selection-heading, .page-intro, .portfolio-heading, .journal-heading) {
+  margin-bottom: clamp(24px, 3vw, 44px);
+  padding-block: clamp(20px, 2.8vw, 42px) 24px;
+}
+body.vg-internal-page #main[data-section] :is(.selection-heading, .page-intro, .portfolio-heading, .journal-heading) > h1,
+body.vg-internal-page #main[data-section] .ff-results-heading h1,
+body.vg-internal-page #main[data-section] .studio-portfolio-opening h1,
+body.vg-internal-page #main[data-section] :is(.portfolio-project-heading, .journal-article-heading) h1 {
+  max-width: 25ch;
+  margin-block: 0 14px;
+  color: var(--vg-inner-ink);
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -.048em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+body.vg-internal-page #main[data-section] :is(.selection-heading, .page-intro, .portfolio-heading, .journal-heading) > p,
+body.vg-internal-page #main[data-section] .ff-results-heading p,
+body.vg-internal-page #main[data-section] .studio-portfolio-opening p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--vg-inner-copy);
+  text-wrap: pretty;
+}
+body.vg-internal-page #main[data-section] :is(.selection-eyebrow, .selection-step, .leaf-details > .eyebrow) {
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: .025em;
+}
+
+/* Existing subcategory spreads. Model viewers and shower configurators keep
+   their original internal grid, image geometry and positioning. */
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage {
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  overflow: visible;
+  border-radius: 0;
+  background: #fff;
+}
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage > .choice-branch-figure {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: clamp(340px, 35vw, 560px);
+  border-radius: var(--vg-inner-photo);
+}
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage > .selection-heading {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 20px 0;
+  margin: 0;
+}
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] :is(.choice-stage h1, .choice-branch-stage h1) {
+  max-width: 23ch;
+  color: var(--vg-inner-ink);
+  font-size: clamp(34px, 3.9vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -.047em;
+}
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-stage .selection-heading > p {
+  color: var(--vg-inner-copy);
+  font-size: 16px;
+  line-height: 1.6;
+}
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-section-title,
+body.vg-internal-page #main[data-section] :is(.ff-section-title, .ff-other h2, .section-top h2, .resource-specification h2) {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.13;
+  letter-spacing: -.04em;
+}
+
+/* Photo cards remain real links and disclosures, with one quiet outline. */
+body.vg-internal-page #main[data-section] > .selection-page .catalog-directory > :is(.directory-group, .directory-single),
+body.vg-internal-page #main[data-section] > .selection-page :is(.ff-root-gallery, .choice-grid:not(.directory-subtypes)) > .choice-card,
+body.vg-internal-page #main[data-section] > .selection-page .partition-entry-grid > .partition-entry-card {
+  box-shadow: none;
+}
+body.vg-internal-page #main[data-section] .selection-page :is(.directory-group-heading h2, .choice-copy h2, .choice-copy h3, .partition-entry-heading h2) {
+  color: var(--vg-inner-ink);
+  font-size: clamp(22px, 1.85vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -.032em;
+  overflow-wrap: anywhere;
+}
+body.vg-internal-page #main[data-section] .selection-page :is(.directory-group-heading p, .choice-copy > p, .partition-entry-card > p, .choice-help p, .hardware-context p) {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--vg-inner-copy);
+}
+body.vg-internal-page #main[data-section] .selection-page :is(.card-subtypes > span, .choice-bottom, .directory-enter, .ff-filter > summary, .ff-varieties > summary, .spec-varieties > summary) {
+  font-size: 14px;
+  line-height: 1.4;
+}
+body.vg-internal-page #main[data-section] .selection-page :is(.ff-varieties, .spec-varieties) .choice-copy :is(h2, h3) {
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+body.vg-internal-page #main[data-section] .selection-page :is(.ff-varieties, .spec-varieties) .choice-card {
+  min-height: 76px;
+}
+body.vg-internal-page #main[data-section] .selection-page :is(.choice-photo, .directory-group-image, .partition-entry-photo, .partition-subcard-photo) {
+  background-color: #f4f6f7;
+}
+/* Match the final catalogue-frame selectors: their calculated inner radius
+   otherwise wins over the catalogue token. Tiny variant thumbnails retain
+   their own smaller radius; only the main photographic cards are targeted. */
+body.vg-internal-page #main[data-section]:is([data-vg-family], [data-vg-choice], [data-vg-family-results], .vg-spec) > .selection-page :is(
+  .catalog-directory > .directory-group > .directory-group-heading > .directory-group-image,
+  .catalog-directory > .directory-single > .choice-card > .choice-photo,
+  .choice-grid:not(.directory-subtypes) > .choice-card > .choice-photo,
+  .ff-root-gallery > .choice-card > .choice-photo,
+  .partition-entry-grid > .partition-entry-card > .partition-entry-photo
+) {
+  overflow: hidden;
+  border-radius: var(--vg-inner-photo);
+}
+
+/* Product detail: large real photography, a readable specification and a form
+   in its original DOM position. No crop changes are applied to diagrams. */
+body.vg-internal-page #main[data-section] > .selection-page .leaf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 64px);
+  margin-top: 18px;
+  overflow: visible;
+  border-radius: 0;
+  background: #fff;
+}
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .leaf-layout .leaf-details,
+body.vg-internal-page #main.vg-spec .leaf-layout .leaf-details {
+  min-width: 0;
+  padding: 12px 0 0;
+  margin: 0;
+  background: #fff;
+}
+body.vg-internal-page #main[data-section] > .selection-page .leaf-details h1 {
+  max-width: 23ch;
+  margin: 0 0 18px;
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -.041em;
+  overflow-wrap: anywhere;
+}
+body.vg-internal-page #main[data-section] > .selection-page .leaf-details > p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--vg-inner-copy);
+}
+body.vg-internal-page #main[data-section] > .selection-page .leaf-visual {
+  min-width: 0;
+  align-self: start;
+}
+body.vg-internal-page #main[data-section] > .selection-page .leaf-visual .product-gallery {
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  background: #fff;
+  border-radius: 0;
+}
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .leaf-visual .gallery-open {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1.06;
+  overflow: hidden;
+  border-radius: var(--vg-inner-photo);
+}
+body.vg-internal-page #main.vg-spec .leaf-visual .gallery-open {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--vg-inner-photo);
+  background: #f4f6f7;
+}
+body.vg-internal-page #main[data-section] > .selection-page .product-gallery > p,
+body.vg-internal-page #main[data-section] .resource-media-caption {
+  margin: 12px 0 0;
+  padding: 0;
+  color: #626a73;
+  font-size: 14px;
+  line-height: 1.5;
+}
+body.vg-internal-page #main[data-section] > .selection-page :is(.resource-result, .selected-specs) {
+  margin: 22px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body.vg-internal-page #main[data-section] > .selection-page .selected-specs > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--vg-inner-line);
+  background: transparent;
+}
+body.vg-internal-page #main[data-section] > .selection-page .selected-specs :is(dt, dd) {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+body.vg-internal-page #main[data-section] > .selection-page .selected-specs dd { color: var(--vg-inner-ink); }
+
+/* Material / hardware / production entrances. Their actual sample and
+   fitting media keep their contain rules and original aspect ratios. */
+body.vg-internal-page #main.vg-spec .selection-heading:has(> .spec-study) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: 0;
+  align-items: center;
+}
+body.vg-internal-page #main.vg-spec .spec-hero-copy,
+body.vg-internal-page #main.vg-spec .manufacturing-hero > div {
+  padding: 20px 0;
+  background: #fff;
+  color: var(--vg-inner-ink);
+  border-radius: 0;
+}
+body.vg-internal-page #main.vg-spec :is(.spec-hero-copy, .manufacturing-hero) h1 {
+  max-width: 19ch;
+  margin: 12px 0 18px;
+  color: var(--vg-inner-ink);
+  font-size: clamp(36px, 4.2vw, 62px);
+  line-height: 1.1;
+  letter-spacing: -.047em;
+  overflow-wrap: anywhere;
+}
+body.vg-internal-page #main.vg-spec :is(.spec-hero-copy, .manufacturing-hero) p,
+body.vg-internal-page #main.vg-spec :is(.spec-build-copy p, .resource-result p, .resource-specification p, .resource-specification li) {
+  color: var(--vg-inner-copy);
+  font-size: 16px;
+  line-height: 1.6;
+}
+body.vg-internal-page #main.vg-spec .spec-study { background: #f4f6f7; }
+body.vg-internal-page #main.vg-spec .spec-study-controls {
+  padding: 16px 18px;
+  border-top: 1px solid var(--vg-inner-line);
+  background: #fff;
+}
+body.vg-internal-page #main.vg-spec .spec-study-options button {
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+body.vg-internal-page #main.vg-spec :is(.spec-study-link, .filter-clear, .manufacturing-hero figcaption) { font-size: 14px; }
+body.vg-internal-page #main.vg-spec .spec-build {
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding-top: 32px;
+  border-top: 1px solid var(--vg-inner-line);
+}
+body.vg-internal-page #main.vg-spec .spec-build-copy,
+body.vg-internal-page #main.vg-spec .resource-request > .selection-heading {
+  padding: 0;
+  background: #fff;
+  border-radius: 0;
+}
+body.vg-internal-page #main.vg-spec .spec-build h2 { font-size: clamp(28px, 2.7vw, 40px); }
+body.vg-internal-page #main.vg-spec .material-guidance {
+  padding: clamp(24px, 3vw, 42px) 0;
+  border-block: 1px solid var(--vg-inner-line);
+  border-radius: 0;
+  background: #fff;
+}
+
+/* Forms are white and legible; selected controls, disabled states, uploads,
+   ranges and the interaction-specific hidden attributes remain untouched. */
+body.vg-internal-page #main[data-section] :is(.resource-filter-form, .partition-filter-form, .portfolio-filters, .journal-search),
+body.vg-internal-page #main[data-vg-family] .ff-filter form,
+body.vg-internal-page #main[data-vg-family-results] .selection-page :is(.shower-catalog-sidebar, .partition-filter-form) {
+  background: #fff;
+  border: 1px solid var(--vg-inner-line);
+  border-radius: 16px;
+  padding: clamp(17px, 2vw, 28px);
+}
+body.vg-internal-page #main[data-section] .selection-page .config-form,
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-config .config-form,
+body.vg-internal-page #main.vg-spec .resource-request .resource-order {
+  padding: 24px 0 0;
+  border: 0;
+  border-top: 1px solid var(--vg-inner-line);
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+}
+body.vg-internal-page #main[data-section] :is(.config-form, .project-summary, .project-item, .resource-filter-form, .partition-filter-form, .portfolio-filters, .shower-filter-form) :is(label, legend),
+body.vg-internal-page #main[data-vg-family] .ff-filter label {
+  color: var(--vg-inner-ink);
+  font-size: 14px;
+  font-weight: 570;
+  line-height: 1.45;
+}
+body.vg-internal-page #main[data-section] :is(.config-form, .project-summary, .project-item, .resource-filter-form, .partition-filter-form, .portfolio-filters, .shower-filter-form) :is(select, textarea, input:not([type=radio], [type=checkbox], [type=range], [type=file], [type=hidden], [type=submit], [type=button])) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #cbd1d8;
+  border-radius: 10px;
+  background-color: #fff;
+  color: var(--vg-inner-ink);
+  font: 450 16px/1.45 Manrope, Arial, sans-serif;
+}
+body.vg-internal-page #main[data-section] :is(.config-form, .project-summary, .project-item) textarea { min-height: 112px; }
+body.vg-internal-page #main[data-section] :is(.config-form, .project-summary, .project-item) input[readonly] { background: #f6f7f9; color: #59616b; }
+body.vg-internal-page #main[data-section] :is(.mode-option, .finish-choice) {
+  min-height: 46px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border-color: #d4dae0;
+  background: #fff;
+}
+body.vg-internal-page #main[data-section] .mode-picker small,
+body.vg-internal-page #main[data-section] :is(.form-note, .attachment-box, .product-gallery figcaption, .choice-photo-caption, .choice-spec-sheet > p) {
+  font-size: 14px;
+  line-height: 1.5;
+}
+body.vg-internal-page #main[data-section] :is(.mode-option, .finish-choice):has(input:checked) {
+  border-color: var(--vg-inner-ink);
+  color: var(--vg-inner-ink);
+  background: #f7f9fc;
+}
+body.vg-internal-page #main[data-section] :is(select, textarea, input):focus-visible {
+  outline: 2px solid var(--vg-inner-blue);
+  outline-offset: 3px;
+}
+
+/* Primary actions share the calm black 12px button from the chosen direction. */
+body.vg-internal-page #main[data-section] .btn,
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-action,
+body.vg-internal-page #main[data-studio-opening] .studio-jump {
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font: 600 14px/1.4 Manrope, Arial, sans-serif;
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: center;
+}
+body.vg-internal-page #main[data-section] .btn.primary,
+body.vg-internal-page #main.vg-spec .config-form > .btn.primary,
+body.vg-internal-page #main[data-studio-opening="production"] .manufacturing-hero > div .btn.primary,
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage .choice-action:not(.choice-action-secondary) {
+  color: #fff;
+  background: var(--vg-inner-ink);
+  border-color: var(--vg-inner-ink);
+}
+body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-action-secondary,
+body.vg-internal-page #main[data-studio-opening="production"] .manufacturing-hero > div a.btn + a.btn {
+  color: var(--vg-inner-ink);
+  border: 1px solid var(--vg-inner-line);
+  background: #fff;
+}
+body.vg-internal-page #main[data-section] .btn.clear { background: #fff; border: 1px solid var(--vg-inner-line); color: var(--vg-inner-ink); }
+
+/* Supporting pages retain their editorial composition, maps and viewers. */
+body.vg-internal-page #main[data-vg-feature] :is(.portfolio-card-visual, .portfolio-photo-button, .journal-card-image, .journal-feature, .studio-photo-link, .vg-process-photo, .location-experience, .pm-map-viewport),
+body.vg-internal-page #main[data-vg-feature] .journal-article-cover > img {
+  border-radius: var(--vg-inner-photo);
+}
+body.vg-internal-page #main[data-vg-feature] :is(.portfolio-card-copy > p, .journal-card-copy > p, .journal-feature-copy > p, .location-address p, .context-panel p, .service-list li, .process article p) {
+  font-size: 16px;
+  line-height: 1.6;
+}
+body.vg-internal-page #main[data-vg-feature] :is(.portfolio-card-copy h2, .journal-card-copy h2, .journal-card-copy h3) {
+  font-size: clamp(23px, 2.2vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+body.vg-internal-page #main[data-vg-feature] :is(.portfolio-kicker, .journal-meta, .journal-image-caption, .portfolio-results, .location-note) {
+  font-size: 14px;
+  line-height: 1.5;
+}
+body.vg-internal-page #main[data-studio-opening="journal"] .journal-feature {
+  color: var(--vg-inner-ink);
+  background: #fff;
+  border: 1px solid var(--vg-inner-line);
+}
+body.vg-internal-page #main[data-studio-opening="journal"] .journal-feature-copy :is(h1, h2, p, .journal-meta) { color: var(--vg-inner-ink); }
+body.vg-internal-page #main[data-studio-opening="journal"] .journal-feature-copy h2 {
+  font-size: clamp(32px, 3.5vw, 52px);
+  line-height: 1.13;
+  letter-spacing: -.04em;
+}
+body.vg-internal-page #main[data-studio-opening="journal"] .journal-feature-copy .btn { color: #fff; background: var(--vg-inner-ink); }
+body.vg-internal-page #main[data-vg-feature] :is(.location-address, .pm-project-list, .context-panel) {
+  border: 1px solid var(--vg-inner-line);
+  border-radius: 18px;
+  background: #fff;
+}
+body.vg-internal-page #main[data-vg-feature="approach"] .process article {
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--vg-inner-line);
+  border-radius: 0;
+  background: #fff;
+}
+body.vg-internal-page #main[data-section="project"] .project-summary {
+  padding: clamp(20px, 2.6vw, 38px);
+  border: 1px solid var(--vg-inner-line);
+  border-radius: 22px;
+  background: #fff;
+}
+body.vg-internal-page #main[data-section="project"] .project-item {
+  padding: clamp(20px, 2.5vw, 36px);
+  border: 1px solid var(--vg-inner-line);
+  border-radius: 18px;
+  background: #fff;
+}
+body.vg-internal-page #main[data-section="project"] :is(.project-empty, .attachment-box) { background-color: #fff; border-color: var(--vg-inner-line); }
+body.vg-internal-page #main[data-section="project"] .project-empty { border: 1px solid var(--vg-inner-line); }
+body.vg-internal-page .vg-footer { background: #fff; border-top: 1px solid var(--vg-inner-line); }
+body.vg-internal-page .vg-footer :is(p, a) { line-height: 1.55; }
+
+@media (hover: hover) and (pointer: fine) {
+  body.vg-internal-page #main[data-section] .btn.primary:hover,
+  body.vg-internal-page #main.vg-spec .config-form > .btn.primary:hover,
+  body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage .choice-action:not(.choice-action-secondary):hover {
+    color: #fff;
+    background: #30363d;
+    border-color: #30363d;
+  }
+}
+
+@media (max-width: 1000px) {
+  body.vg-internal-page #main[data-section] > .selection-page .leaf-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr);
+    gap: 28px;
+  }
+  body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage { gap: 28px; }
+  body.vg-internal-page #main[data-section] > .selection-page .leaf-details h1 { font-size: clamp(31px, 3.8vw, 40px); }
+}
+
+@media (max-width: 850px) {
+  body.vg-internal-page #main[data-section] > .selection-page .leaf-layout,
+  body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  body.vg-internal-page #main[data-section] > .selection-page .leaf-visual { position: static; }
+  body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage > .choice-branch-figure {
+    grid-column: 1;
+    grid-row: 1;
+    height: clamp(270px, 60vw, 480px);
+    min-height: 0;
+  }
+  body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-branch-stage > .selection-heading {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0;
+  }
+  body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .leaf-visual .gallery-open {
+    max-height: 640px;
+    aspect-ratio: 1.15;
+  }
+  body.vg-internal-page #main[data-section] > .selection-page .leaf-details h1 { max-width: 28ch; font-size: clamp(32px, 5.5vw, 44px); }
+  body.vg-internal-page #main.vg-spec .selection-heading:has(> .spec-study),
+  body.vg-internal-page #main.vg-spec .spec-build { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body.vg-internal-page #main.vg-spec .spec-hero-copy { padding: 0; }
+}
+
+@media (max-width: 620px) {
+  body.vg-internal-page { --vg-inner-photo: 18px; }
+  body.vg-internal-page #main > .breadcrumbs { padding-block: 16px; font-size: 13px; }
+  body.vg-internal-page #main[data-section] :is(.selection-heading, .page-intro, .portfolio-heading, .journal-heading) {
+    padding-block: 18px;
+    margin-bottom: 24px;
+  }
+  body.vg-internal-page #main[data-section] :is(.selection-heading, .page-intro, .portfolio-heading, .journal-heading) > h1,
+  body.vg-internal-page #main[data-section] .ff-results-heading h1,
+  body.vg-internal-page #main[data-section] .studio-portfolio-opening h1,
+  body.vg-internal-page #main[data-section] :is(.portfolio-project-heading, .journal-article-heading) h1,
+  body.vg-internal-page #main.vg-spec :is(.spec-hero-copy, .manufacturing-hero) h1,
+  body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-stage h1 {
+    font-size: clamp(32px, 8.5vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -.04em;
+  }
+  body.vg-internal-page #main[data-section] :is(.config-form, .project-summary, .project-item) .form-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body.vg-internal-page #main[data-section] .mode-picker { grid-template-columns: minmax(0, 1fr); }
+  body.vg-internal-page #main[data-section] > .selection-page .leaf-layout { gap: 22px; }
+  body.vg-internal-page #main[data-section] > .selection-page .leaf-details h1 { font-size: clamp(30px, 7.7vw, 40px); }
+  body.vg-internal-page #main[data-section] .selection-page .config-form,
+  body.vg-internal-page #main[data-vg-choice] > .selection-page[data-choice-layout] .choice-config .config-form { padding-top: 20px; }
+  body.vg-internal-page #main[data-section] :is(.resource-filter-form, .portfolio-filters, .journal-search) { padding: 16px; }
+  body.vg-internal-page #main.vg-spec .resource-filter-form { grid-template-columns: minmax(0, 1fr); }
+  body.vg-internal-page #main[data-section] .config-form > .btn.primary { width: 100%; justify-content: center; }
+  body.vg-internal-page #main[data-section] :is(.project-summary, .project-item) { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.vg-internal-page #main[data-section] :is(.choice-photo img, .directory-group-image img, .portfolio-card-visual img, .btn, .choice-action) {
+    transition: none;
+  }
+}
