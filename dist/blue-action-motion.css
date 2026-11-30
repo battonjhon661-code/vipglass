@@ -1,5 +1,41 @@
 /* Only controls with a permanent solid-blue surface receive an attention
    animation. Eligibility is an explicit shared list, never a hover colour. */
+/* Keep the same blue identity across the existing animated controls.
+   Each component retains its dimensions, including compact mobile navigation. */
+.project-hero .project-actions .write-atelier.hc-trigger,
+#catalogue.vg-clouds .vg-clouds__all-link,
+.vg-section-action:not(.vg-section-action--secondary),
+.vg-nav-heading .vg-nav-open {
+  color: #fff;
+  background: #2855de;
+  border-color: #2855de;
+  box-shadow: 0 6px 16px rgb(40 85 222 / 22%), inset 0 1px 0 rgb(255 255 255 / 20%);
+  font-weight: 700;
+  text-decoration: none;
+}
+.project-hero .project-actions .write-atelier.hc-trigger:hover,
+#catalogue.vg-clouds .vg-clouds__all-link:hover,
+.vg-section-action:not(.vg-section-action--secondary):hover,
+.vg-nav-heading .vg-nav-open:hover {
+  color: #fff;
+  background: #2046bf;
+  border-color: #2046bf;
+  box-shadow: 0 8px 20px rgb(40 85 222 / 29%), inset 0 1px 0 rgb(255 255 255 / 16%);
+}
+.project-hero .project-actions .write-atelier.hc-trigger:focus-visible,
+#catalogue.vg-clouds .vg-clouds__all-link:focus-visible,
+.vg-section-action:not(.vg-section-action--secondary):focus-visible,
+.vg-nav-heading .vg-nav-open:focus-visible {
+  outline: 3px solid #2855de;
+  outline-offset: 4px;
+}
+.project-hero .project-actions .write-atelier.hc-trigger:active,
+#catalogue.vg-clouds .vg-clouds__all-link:active,
+.vg-section-action:not(.vg-section-action--secondary):active,
+.vg-nav-heading .vg-nav-open:active {
+  background: #2046bf;
+  box-shadow: inset 0 2px 4px rgb(13 35 101 / 25%);
+}
 :is(button, a[role="button"], a.btn, a[class*="cta"], .vg-clouds__enter,
   .project-actions .browse-works, .vg-section-action, .vg-material-choice__action,
   .vg-site-footer__contact, .vg-inner-primary, .vg-ideas__all, .fitting-catalog,

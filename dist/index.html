@@ -533,6 +533,9 @@ dialog,input,summary{font:inherit;color:inherit}
 .fit-viewer {display:grid;grid-template-rows:1fr auto;overflow:hidden}
 .fit-art {isolation:isolate;position:relative;min-height:clamp(315px,30vw,550px);background:#e9ebee;overflow:hidden}
 .fit-product {position:absolute;z-index:1;top:clamp(20px,2.5vw,42px);left:clamp(18px,2.4vw,39px);max-width:57%;pointer-events:none}
+.fit-product--corner {display:none}
+.fit-viewer:has(.fit-finish--corner:checked) .fit-product--wall {display:none}
+.fit-viewer:has(.fit-finish--corner:checked) .fit-product--corner {display:block}
 .fit-product h3 {margin:0;font:580 clamp(24px,2.7vw,46px)/1.02 Manrope,Arial,sans-serif;letter-spacing:-.065em}
 .fit-product a {pointer-events:auto;text-decoration:none}
 .fit-product p,.fit-directory small {margin:8px 0 0;font-size:13px;line-height:1.4;color:#484a4a;text-wrap:pretty}
@@ -540,16 +543,21 @@ dialog,input,summary{font:inherit;color:inherit}
 .fit-viewer:has(#fit-bronze:checked) [data-finish="bronze"],
 .fit-viewer:has(#fit-chrome:checked) [data-finish="chrome"],
 .fit-viewer:has(#fit-black:checked) [data-finish="black"],
-.fit-viewer:has(#fit-gold:checked) [data-finish="gold"] {display:block;animation:fit-appear .22s ease-out}
+.fit-viewer:has(#fit-gold:checked) [data-finish="gold"],
+.fit-viewer:has(#fit-satin:checked) [data-finish="satin"],
+.fit-viewer:has(#fit-white:checked) [data-finish="white"],
+.fit-viewer:has(#fit-gunmetal:checked) [data-finish="gunmetal"],
+.fit-viewer:has(#fit-rose-gold:checked) [data-finish="rose-gold"] {display:block;animation:fit-appear .22s ease-out}
 @keyframes fit-appear {from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 .fit-finishes {margin:0;min-width:0;border:0;padding:0 clamp(14px,1.4vw,24px) 16px}
 .fit-finishes legend {padding:16px 0 8px;font-size:13px;line-height:1.25;font-weight:650}
-.fit-palette {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.fit-palette {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px}
 .fit-palette label {position:relative;min-width:0}
 .fit-palette input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .fit-palette label span {min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;border:1px solid #dbdde0;border-radius:9px;font-size:12px;line-height:1.22;text-align:left;color:#3d4042;pointer-events:none}
 .fit-palette i {width:16px;height:16px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.18)}
 #fit-bronze+span i {background:#9c8e73} #fit-chrome+span i {background:#c2c5c6} #fit-black+span i {background:#2d2e31} #fit-gold+span i {background:#ceac50}
+#fit-satin+span i {background:#adb5b8} #fit-white+span i {background:#f3f2ed} #fit-gunmetal+span i {background:#666b70} #fit-rose-gold+span i {background:#c99984}
 .fit-palette input:checked+span {box-shadow:inset 0 0 0 1px #101113;border-color:#101113;color:#101113;font-weight:650}
 .fit-palette input:focus-visible+span {outline:3px solid #214ac4;outline-offset:2px}
 .fit-directory {display:flex;flex-direction:column;padding:clamp(18px,2.15vw,37px)}
@@ -848,7 +856,7 @@ main > .vg-nav-host:has(+ .project-hero) {
 </style>
 <link rel="stylesheet" href="/quick-navigation.css?v=blue-actions-1">
 <link rel="stylesheet" href="/hero-contact.css?v=blue-actions-1">
-<link rel="stylesheet" href="/about-glass.css?v=blue-actions-1">
+<link rel="stylesheet" href="/about-glass.css?v=block-order-1">
 <link rel="stylesheet" href="/hardware-banner.css?v=blue-actions-1">
 <link rel="stylesheet" href="/ideas-wall.css?v=blue-actions-1">
 <link rel="stylesheet" href="/fitting/room.css?v=blue-actions-1">
@@ -856,11 +864,11 @@ main > .vg-nav-host:has(+ .project-hero) {
 <link rel="stylesheet" href="/workflow-mirror.css?v=blue-actions-1">
 <link rel="stylesheet" href="/partners-corner.css?v=blue-actions-1">
 <link rel="stylesheet" href="/clean-icons.css?v=blue-actions-1">
-<link rel="stylesheet" href="/home-discovery-refresh.css?v=blue-actions-2">
-<link rel="stylesheet" href="/home-engagement.css?v=blue-actions-1">
+<link rel="stylesheet" href="/home-discovery-refresh.css?v=home-copy-1">
+<link rel="stylesheet" href="/home-engagement.css?v=blue-actions-3">
 <link rel="stylesheet" href="/site-footer.css?v=blue-actions-1">
-<link rel="stylesheet" href="/materials-cards.css?v=blue-actions-2">
-<link rel="stylesheet" href="/blue-action-motion.css?v=blue-actions-2">
+<link rel="stylesheet" href="/materials-cards.css?v=home-copy-1">
+<link rel="stylesheet" href="/blue-action-motion.css?v=blue-actions-3">
 </head>
 <body id="top">
   <a class="skip" href="#title">К содержанию</a>
@@ -970,6 +978,7 @@ main > .vg-nav-host:has(+ .project-hero) {
     <section id="catalogue" class="vg-clouds" aria-labelledby="catalogue-title">
   <header class="vg-clouds__heading">
     <h2 id="catalogue-title" class="vg-clouds__heading-title">Продукция.</h2>
+    <p class="vg-clouds__intro">Изделия из стекла и зеркал на заказ — по Вашим размерам и проекту.</p>
     <a class="vg-clouds__all-link" href="/catalog">Вся продукция</a>
   </header>
   <div class="vg-clouds__catalog"><div class="vg-clouds__grid">
@@ -1042,11 +1051,6 @@ main > .vg-nav-host:has(+ .project-hero) {
 </article>
   </div></div>
   <footer class="vg-clouds__footer">
-    <nav class="vg-clouds__more" aria-label="Другие категории изделий">
-      <span class="vg-clouds__more-label">Также в разделе «Продукция»</span>
-      <a id="catalogue-doors" href="/catalog/doors">Смотреть двери</a>
-      <a id="catalogue-canopies" href="/catalog/canopies">Смотреть козырьки и навесы</a>
-    </nav>
     <button type="button" class="vg-clouds__motion-toggle" aria-pressed="false"><span class="vg-clouds__motion-symbol" aria-hidden="true"></span><span data-motion-label>Остановить движение</span></button>
   </footer>
 </section>
@@ -1055,7 +1059,7 @@ main > .vg-nav-host:has(+ .project-hero) {
     <section class="room-study" id="room" aria-labelledby="room-title" data-fitting>
 <header class="room-head">
   <h2 id="room-title">Примерочная.</h2>
-  <p class="room-intro">Попробуйте, как это будет смотреться в интерьере. Меняйте форму, фактуру и подсветку — находите своё сочетание.</p>
+  <p class="room-intro">Оцените варианты исполнения в интерьере. Настройте форму, фактуру и подсветку для Вашего проекта.</p>
 </header>
 <div class="fitting-tabs" role="tablist" aria-label="Что примерить" hidden>
 <button type="button" role="tab" id="fitting-tab-mirror" aria-controls="fitting-panel-mirror" aria-selected="false" tabindex="-1" data-mode="mirror" data-catalog="/catalog/mirrors" data-catalog-label="Все зеркала">Зеркало</button>
@@ -1195,7 +1199,66 @@ main > .vg-nav-host:has(+ .project-hero) {
   </div>
 </div>
 </section>
-    <div class="vg-page-surface vg-page-surface--before">
+    <div class="vg-page-surface vg-page-surface--before" aria-hidden="true"></div>
+
+<section class="vg-glass" id="about" aria-labelledby="company-title">
+  <div class="vg-glass__sheet">
+    <div class="vg-glass__content">
+      <header class="vg-glass__header">
+        <p class="vg-glass__eyebrow">О компании</p>
+        <h2 class="vg-glass__title" id="company-title"><span>За пределами</span> <span>серийного производства</span></h2>
+      </header>
+      <div class="vg-glass__intro">
+        <p><strong>VIP Glass — мастерская стекла и зеркал, г. Москва.</strong> Создаём зеркала, душевые ограждения, перегородки, двери и другие интерьерные конструкции по индивидуальному заказу — под ваше пространство, размеры и замысел.</p>
+        <p>Мы не стремимся к массовой доступности, отдавая приоритет исключительному качеству, уникальности и вниманию к каждой детали. Подбираем материал, обработку и фурнитуру так, чтобы изделие точно соответствовало вашей идее.</p>
+        <p>Стоимость каждого изделия определяется индивидуально и отражает уровень его исполнения.</p>
+      </div>
+      <div class="vg-glass__benefits" aria-label="Преимущества мастерской">
+        <article class="vg-glass__benefit">
+          <h3>Индивидуальное исполнение</h3>
+          <p>Не ограничиваемся стандартными размерами. Изготавливаем прямые и фигурные детали, учитываем проёмы, примыкания, отверстия и вырезы.</p>
+        </article>
+        <article class="vg-glass__benefit">
+          <h3>Внимание к материалу</h3>
+          <p>Прозрачное, осветлённое, матовое, тонированное и рифлёное стекло. Подбираем обработку кромки, фактуру и фурнитуру под ваш интерьер.</p>
+        </article>
+        <article class="vg-glass__benefit">
+          <h3>Точность в деталях</h3>
+          <p>До изготовления согласуем размеры, контуры, расположение креплений и комплектацию. Вы понимаете, каким будет изделие ещё до начала работы.</p>
+        </article>
+        <article class="vg-glass__benefit">
+          <h3>От детали до монтажа</h3>
+          <p>Можно заказать отдельную деталь по чертежу, комплект для самостоятельной сборки или готовую конструкцию с доставкой и монтажом.</p>
+        </article>
+      </div>
+      <div class="vg-glass__actions">
+        <button class="vg-glass__cta" type="button" data-project-contact aria-haspopup="dialog" aria-controls="hero-contact">Обсудить проект</button>
+        <p class="vg-glass__location"><span>г. Москва</span><span aria-hidden="true">·</span><a href="/location">Как добраться</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="vg-page-surface vg-page-surface--after">
+<section class="atelier-story" id="workshop" aria-labelledby="workshop-title">
+  <div class="atelier-story__scene">
+    <div class="atelier-story__photo">
+      <img src="/atelier-media/bench.webp" alt="Стеклянная деталь на кобальтовом столе. Видны отверстие под крепёж, полированная кромка и плавный изгиб среза." width="1600" height="900" loading="lazy" decoding="async">
+    </div>
+    <div class="atelier-story__copy" id="production">
+      <h2 id="workshop-title"><span class="atelier-story__title-prefix">Производство</span> <span>по вашему<br> чертежу.</span></h2>
+      <p>Изготовим деталь по размерам. Форму, обработку края и отверстия под фурнитуру можно выбрать отдельно.</p>
+      <a class="atelier-scene-link" href="/production">Все виды обработки </a>
+    </div>
+    <ul class="atelier-pins" aria-label="Детали на фотографии">
+      <li class="atelier-pin-contour"><a href="/production/production-cutting" aria-label="Раскрой по контуру"><span class="atelier-pin-wide">Раскрой по контуру</span><span class="atelier-pin-short" aria-hidden="true">Контур</span></a></li>
+      <li class="atelier-pin-edge"><a href="/production/edge-finishing">Кромка</a></li>
+      <li class="atelier-pin-hole"><a href="/production/production-drilling">Отверстие</a></li>
+    </ul>
+  </div>
+</section>
+</div>
+
 <section class="vg-ideas" id="ideas" aria-labelledby="ideas-title" data-ideas-wall>
   <header class="vg-ideas__header">
     <p class="vg-ideas__eyebrow">Наше портфолио</p>
@@ -1291,47 +1354,70 @@ main > .vg-nav-host:has(+ .project-hero) {
     </div>
   </div>
 </section>
-</div>
 
-<section class="vg-glass" id="about" aria-labelledby="company-title">
-  <div class="vg-glass__sheet">
-    <div class="vg-glass__content">
-      <header class="vg-glass__header">
-        <p class="vg-glass__eyebrow">О компании</p>
-        <h2 class="vg-glass__title" id="company-title"><span>За пределами</span> <span>серийного производства</span></h2>
-      </header>
-      <div class="vg-glass__intro">
-        <p><strong>VIP Glass — мастерская стекла и зеркал, г. Москва.</strong> Создаём зеркала, душевые ограждения, перегородки, двери и другие интерьерные конструкции по индивидуальному заказу — под ваше пространство, размеры и замысел.</p>
-        <p>Мы не стремимся к массовой доступности, отдавая приоритет исключительному качеству, уникальности и вниманию к каждой детали. Подбираем материал, обработку и фурнитуру так, чтобы изделие точно соответствовало вашей идее.</p>
-        <p>Стоимость каждого изделия определяется индивидуально и отражает уровень его исполнения.</p>
+<section class="vg-material-choices" id="materials" aria-label="Материалы для вашего изделия">
+  <div class="vg-material-choices__grid">
+    <article class="vg-material-choice" aria-labelledby="material-choice-glass">
+      <h2 class="vg-material-choice__title" id="material-choice-glass">Виды стекла</h2>
+      <figure class="vg-material-choice__photo">
+        <img src="/atelier-media/service-tinted-samples.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Прозрачные образцы стекла бронзового и серого оттенков на светлом камне">
+      </figure>
+      <div class="vg-material-choice__body">
+        <p class="vg-material-choice__intro">Прозрачность, фактура и цвет для вашего изделия.</p>
+        <nav class="vg-material-choice__types" aria-label="Виды стекла">
+          <a href="/materials/clear">Прозрачное</a>
+          <a href="/materials/matte">Матовое</a>
+          <a href="/materials/textured">Рифлёное и узорчатое</a>
+          <a href="/materials/tinted">Тонированное</a>
+          <a href="/materials/painted">Окрашенное</a>
+        </nav>
+        <a class="vg-material-choice__action" href="/materials">Все виды стекла</a>
       </div>
-      <div class="vg-glass__benefits" aria-label="Преимущества мастерской">
-        <article class="vg-glass__benefit">
-          <h3>Индивидуальное исполнение</h3>
-          <p>Не ограничиваемся стандартными размерами. Изготавливаем прямые и фигурные детали, учитываем проёмы, примыкания, отверстия и вырезы.</p>
-        </article>
-        <article class="vg-glass__benefit">
-          <h3>Внимание к материалу</h3>
-          <p>Прозрачное, осветлённое, матовое, тонированное и рифлёное стекло. Подбираем обработку кромки, фактуру и фурнитуру под ваш интерьер.</p>
-        </article>
-        <article class="vg-glass__benefit">
-          <h3>Точность в деталях</h3>
-          <p>До изготовления согласуем размеры, контуры, расположение креплений и комплектацию. Вы понимаете, каким будет изделие ещё до начала работы.</p>
-        </article>
-        <article class="vg-glass__benefit">
-          <h3>От детали до монтажа</h3>
-          <p>Можно заказать отдельную деталь по чертежу, комплект для самостоятельной сборки или готовую конструкцию с доставкой и монтажом.</p>
-        </article>
+    </article>
+
+    <article class="vg-material-choice" aria-labelledby="material-choice-mirror">
+      <h2 class="vg-material-choice__title" id="material-choice-mirror">Виды зеркал</h2>
+      <figure class="vg-material-choice__photo">
+        <img src="/assets/production/material-mirror.webp" srcset="/assets/production/material-mirror-480.webp 480w, /assets/production/material-mirror.webp 1254w" sizes="(max-width: 760px) calc(100vw - 80px), (max-width: 1200px) 40vw, 18vw" width="1254" height="1254" loading="lazy" decoding="async" alt="Три зеркальных образца: нейтральное серебряное, бронзовое и серое отражение">
+      </figure>
+      <div class="vg-material-choice__body">
+        <p class="vg-material-choice__intro">Нейтральное отражение, оттенок или декоративная поверхность.</p>
+        <nav class="vg-material-choice__types" aria-label="Виды зеркального полотна">
+          <a href="/materials/mirrors/mirrors-neutral/mirrors-silver">Серебро</a>
+          <a href="/materials/mirrors/mirrors-neutral/mirrors-crystalvision">На CrystalVision</a>
+          <a href="/materials/mirrors/mirrors-tinted/mirrors-bronze">Бронза</a>
+          <a href="/materials/mirrors/mirrors-tinted/mirrors-graphite">Графит</a>
+          <a href="/materials/mirrors/mirrors-decorative/mirrors-antique">Состаренное</a>
+          <a href="/materials/mirrors/mirrors-decorative/mirrors-matted">С матовым рисунком</a>
+          <a href="/materials/mirrors/mirrors-decorative/mirrors-engraved">С гравировкой</a>
+        </nav>
+        <a class="vg-material-choice__action" href="/materials/mirrors">Все виды зеркал</a>
       </div>
-      <div class="vg-glass__actions">
-        <button class="vg-glass__cta" type="button" data-project-contact aria-haspopup="dialog" aria-controls="hero-contact">Обсудить проект</button>
-        <p class="vg-glass__location"><span>г. Москва</span><span aria-hidden="true">·</span><a href="/location">Как добраться</a></p>
+    </article>
+
+    <article class="vg-material-choice" aria-labelledby="material-choice-triplex">
+      <h2 class="vg-material-choice__title" id="material-choice-triplex">Виды триплекса</h2>
+      <figure class="vg-material-choice__photo">
+        <img src="/assets/production/service-lamination.webp" srcset="/assets/production/service-lamination-480.webp 480w, /assets/production/service-lamination.webp 1254w" sizes="(max-width: 760px) calc(100vw - 80px), (max-width: 1200px) 40vw, 18vw" width="1254" height="1254" loading="lazy" decoding="async" alt="Крупный план полированной кромки прозрачного многослойного стекла">
+      </figure>
+      <div class="vg-material-choice__body">
+        <p class="vg-material-choice__intro">Состав, цвет и декоративные включения под задачу конструкции.</p>
+        <nav class="vg-material-choice__types" aria-label="Виды триплекса">
+          <a href="/materials/laminated/laminated-clear/laminated-crystalvision">Прозрачный CrystalVision</a>
+          <a href="/materials/laminated/laminated-clear/laminated-tempered">Из закалённых стёкол</a>
+          <a href="/materials/laminated/laminated-light-color/laminated-colour">Цветной</a>
+          <a href="/materials/laminated/laminated-light-color/laminated-diffuse">Светорассеивающий</a>
+          <a href="/materials/laminated/laminated-inserts/laminated-textile">С тканью</a>
+          <a href="/materials/laminated/laminated-inserts/laminated-mesh">С металлической сеткой</a>
+          <a href="/materials/curved/curved-laminated">Гнутый</a>
+        </nav>
+        <a class="vg-material-choice__action" href="/materials/laminated">Все виды триплекса</a>
       </div>
-    </div>
+    </article>
   </div>
+  <p class="vg-material-choices__note">Визуализации образцов. Оттенок, фактуру и состав согласуем по материалу.</p>
 </section>
 
-<div class="vg-page-surface vg-page-surface--after">
 <section id="optics" class="viewer material-exhibit" aria-label="Как меняется стекло"><div class="exhibit">
   <section class="stage" aria-labelledby="optics-title">
     <h2 class="statement" id="optics-title"><span class="first">Сквозь</span> <span class="last">стекло.</span></h2>
@@ -1356,90 +1442,6 @@ main > .vg-nav-host:has(+ .project-hero) {
   </div>
   </div>
   </section>
-</div>
-
-<section class="vg-material-choices" id="materials" aria-label="Материалы для вашего изделия">
-  <div class="vg-material-choices__grid">
-    <article class="vg-material-choice" aria-labelledby="material-choice-glass">
-      <h2 class="vg-material-choice__title" id="material-choice-glass"><span>Выберите</span> стекло</h2>
-      <figure class="vg-material-choice__photo">
-        <img src="/atelier-media/service-tinted-samples.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Прозрачные образцы стекла бронзового и серого оттенков на светлом камне">
-      </figure>
-      <div class="vg-material-choice__body">
-        <p class="vg-material-choice__intro">Прозрачность, фактура и цвет для вашего изделия.</p>
-        <nav class="vg-material-choice__types" aria-label="Виды стекла">
-          <a href="/materials/clear">Прозрачное</a>
-          <a href="/materials/matte">Матовое</a>
-          <a href="/materials/textured">Рифлёное и узорчатое</a>
-          <a href="/materials/tinted">Тонированное</a>
-          <a href="/materials/painted">Окрашенное</a>
-        </nav>
-        <a class="vg-material-choice__action" href="/materials">Все виды стекла</a>
-      </div>
-    </article>
-
-    <article class="vg-material-choice" aria-labelledby="material-choice-mirror">
-      <h2 class="vg-material-choice__title" id="material-choice-mirror"><span>Выберите</span> зеркало</h2>
-      <figure class="vg-material-choice__photo">
-        <img src="/assets/production/material-mirror.webp" srcset="/assets/production/material-mirror-480.webp 480w, /assets/production/material-mirror.webp 1254w" sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) 43vw, 31vw" width="1254" height="1254" loading="lazy" decoding="async" alt="Три зеркальных образца: нейтральное серебряное, бронзовое и серое отражение">
-      </figure>
-      <div class="vg-material-choice__body">
-        <p class="vg-material-choice__intro">Нейтральное отражение, оттенок или декоративная поверхность.</p>
-        <nav class="vg-material-choice__types" aria-label="Виды зеркального полотна">
-          <a href="/materials/mirrors/mirrors-neutral/mirrors-silver">Серебро</a>
-          <a href="/materials/mirrors/mirrors-neutral/mirrors-crystalvision">На CrystalVision</a>
-          <a href="/materials/mirrors/mirrors-tinted/mirrors-bronze">Бронза</a>
-          <a href="/materials/mirrors/mirrors-tinted/mirrors-graphite">Графит</a>
-          <a href="/materials/mirrors/mirrors-decorative/mirrors-antique">Состаренное</a>
-          <a href="/materials/mirrors/mirrors-decorative/mirrors-matted">С матовым рисунком</a>
-          <a href="/materials/mirrors/mirrors-decorative/mirrors-engraved">С гравировкой</a>
-        </nav>
-        <a class="vg-material-choice__action" href="/materials/mirrors">Все виды зеркал</a>
-      </div>
-    </article>
-
-    <article class="vg-material-choice" aria-labelledby="material-choice-triplex">
-      <h2 class="vg-material-choice__title" id="material-choice-triplex"><span>Выберите</span> триплекс</h2>
-      <figure class="vg-material-choice__photo">
-        <img src="/assets/production/service-lamination.webp" srcset="/assets/production/service-lamination-480.webp 480w, /assets/production/service-lamination.webp 1254w" sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) 43vw, 31vw" width="1254" height="1254" loading="lazy" decoding="async" alt="Крупный план полированной кромки прозрачного многослойного стекла">
-      </figure>
-      <div class="vg-material-choice__body">
-        <p class="vg-material-choice__intro">Состав, цвет и декоративные включения под задачу конструкции.</p>
-        <nav class="vg-material-choice__types" aria-label="Виды триплекса">
-          <a href="/materials/laminated/laminated-clear/laminated-crystalvision">Прозрачный CrystalVision</a>
-          <a href="/materials/laminated/laminated-clear/laminated-tempered">Из закалённых стёкол</a>
-          <a href="/materials/laminated/laminated-light-color/laminated-colour">Цветной</a>
-          <a href="/materials/laminated/laminated-light-color/laminated-diffuse">Светорассеивающий</a>
-          <a href="/materials/laminated/laminated-inserts/laminated-textile">С тканью</a>
-          <a href="/materials/laminated/laminated-inserts/laminated-mesh">С металлической сеткой</a>
-          <a href="/materials/curved/curved-laminated">Гнутый</a>
-        </nav>
-        <a class="vg-material-choice__action" href="/materials/laminated">Все виды триплекса</a>
-      </div>
-    </article>
-  </div>
-  <p class="vg-material-choices__note">Визуализации образцов. Оттенок, фактуру и состав согласуем по материалу.</p>
-</section>
-
-<section class="atelier-story" id="workshop" aria-labelledby="workshop-title">
-  <div class="atelier-story__scene">
-    <div class="atelier-story__photo">
-      <img src="/atelier-media/bench.webp" alt="Стеклянная деталь на кобальтовом столе. Видны отверстие под крепёж, полированная кромка и плавный изгиб среза." width="1600" height="900" loading="lazy" decoding="async">
-    </div>
-    <div class="atelier-story__copy" id="production">
-      <h2 id="workshop-title"><span class="atelier-story__title-prefix">Производство</span> <span>по вашему<br> чертежу.</span></h2>
-      <p>Изготовим деталь по размерам. Форму, обработку края и отверстия под фурнитуру можно выбрать отдельно.</p>
-      <a class="atelier-scene-link" href="/production">Все виды обработки </a>
-    </div>
-    <ul class="atelier-pins" aria-label="Детали на фотографии">
-      <li class="atelier-pin-contour"><a href="/production/production-cutting" aria-label="Раскрой по контуру"><span class="atelier-pin-wide">Раскрой по контуру</span><span class="atelier-pin-short" aria-hidden="true">Контур</span></a></li>
-      <li class="atelier-pin-edge"><a href="/production/edge-finishing">Кромка</a></li>
-      <li class="atelier-pin-hole"><a href="/production/production-drilling">Отверстие</a></li>
-    </ul>
-  </div>
-</section>
-
-
 
 <section id="hardware" class="fittings" aria-labelledby="fit-heading">
   <header class="vg-hardware-banner">
@@ -1458,18 +1460,26 @@ main > .vg-nav-host:has(+ .project-hero) {
       <a class="vg-hardware-pin vg-hardware-pin--standoff" href="/hardware/stairs/standoff"><span class="vg-hardware-pin__plus" aria-hidden="true">+</span>Точечное крепление</a>
     </nav>
   </header>
-  <p class="vg-hardware-note">Подбираем крепления для вашего изделия. Отделку можно сравнить на одной и&nbsp;той&nbsp;же петле.</p>
+  <p class="vg-hardware-note">Подбираем крепления для Вашего изделия. Сравните цвета и варианты исполнения.</p>
   <div class="fit-station">
     <div class="fit-viewer">
       <div class="fit-art">
-        <div class="fit-product">
+        <div class="fit-product fit-product--wall">
           <h3><a href="/hardware/item/wall-glass-hinge">Петля<br>«стена — стекло»</a></h3>
           <p>Для распашной двери душевой.</p>
+        </div>
+        <div class="fit-product fit-product--corner">
+          <h3><a href="/hardware/item/corner-glass-hinge">Угловая петля<br>«стекло — стекло»</a></h3>
+          <p>Для двери с боковым стеклянным полотном.</p>
         </div>
         <img data-finish="bronze" src="/atelier-media/fitting-hinge-antique-bronze.webp" width="580" height="580" alt="Петля в отделке «Античная бронза»" loading="lazy" decoding="async">
         <img data-finish="chrome" src="/atelier-media/fitting-hinge-chrome.webp" width="463" height="511" alt="Петля в отделке «Полированный хром»" loading="lazy" decoding="async">
         <img data-finish="black" src="/atelier-media/fitting-hinge-black.webp" width="441" height="501" alt="Петля в отделке «Чёрный»" loading="lazy" decoding="async">
         <img data-finish="gold" src="/atelier-media/fitting-hinge-gold.webp" width="580" height="580" alt="Петля в отделке «Глянцевое золото»" loading="lazy" decoding="async">
+        <img data-finish="satin" src="/assets/hardware-real/corner-glass-hinge-satin.webp" width="1000" height="1000" alt="Угловая петля «стекло — стекло» в отделке «Матовый хром»" loading="lazy" decoding="async">
+        <img data-finish="white" src="/assets/hardware-real/corner-glass-hinge-white.webp" width="1000" height="1000" alt="Угловая петля «стекло — стекло» в белой отделке" loading="lazy" decoding="async">
+        <img data-finish="gunmetal" src="/assets/hardware-real/corner-glass-hinge-gunmetal.webp" width="1000" height="1000" alt="Угловая петля «стекло — стекло» в отделке Gun Metal" loading="lazy" decoding="async">
+        <img data-finish="rose-gold" src="/assets/hardware-real/corner-glass-hinge-rose-gold.webp" width="1000" height="1000" alt="Угловая петля «стекло — стекло» в отделке «Полированное розовое золото»" loading="lazy" decoding="async">
       </div>
       <fieldset class="fit-finishes">
         <legend>Отделка петли</legend>
@@ -1478,6 +1488,10 @@ main > .vg-nav-host:has(+ .project-hero) {
           <label><input type="radio" name="hinge-finish" id="fit-chrome"><span><i aria-hidden="true"></i>Полированный хром</span></label>
           <label><input type="radio" name="hinge-finish" id="fit-black"><span><i aria-hidden="true"></i>Чёрный</span></label>
           <label><input type="radio" name="hinge-finish" id="fit-gold"><span><i aria-hidden="true"></i>Глянцевое золото</span></label>
+          <label><input type="radio" name="hinge-finish" id="fit-satin" class="fit-finish--corner"><span><i aria-hidden="true"></i>Матовый хром</span></label>
+          <label><input type="radio" name="hinge-finish" id="fit-white" class="fit-finish--corner"><span><i aria-hidden="true"></i>Белый</span></label>
+          <label><input type="radio" name="hinge-finish" id="fit-gunmetal" class="fit-finish--corner"><span><i aria-hidden="true"></i>Gun Metal</span></label>
+          <label><input type="radio" name="hinge-finish" id="fit-rose-gold" class="fit-finish--corner"><span><i aria-hidden="true"></i>Розовое золото</span></label>
         </div>
       </fieldset>
     </div>
@@ -1495,6 +1509,25 @@ main > .vg-nav-host:has(+ .project-hero) {
         <a class="fit-secondary" href="/hardware">Вся продукция</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="vg-partners" id="partners" aria-labelledby="partners-title">
+  <div class="vg-partners__canvas">
+    <picture class="vg-partners__art" aria-hidden="true">
+      <img src="/atelier-media/partners-corner-v1.webp" width="1717" height="916" loading="lazy" decoding="async" alt="">
+    </picture>
+    <div class="vg-partners__copy">
+      <p class="vg-partners__eyebrow">Сотрудничество</p>
+      <h2 class="vg-partners__title" id="partners-title"><span>Дизайнерам</span> <span>и партнёрам.</span></h2>
+      <p class="vg-partners__description">Пришлите развёртку стены, план или ведомость изделий. Вместе уточним оттенок стекла, видимые кромки и узлы крепления, чтобы сохранить детали вашего замысла.</p>
+      <a class="vg-partners__cta" href="https://t.me/VGRUSTA?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE%20%D0%B8%20%D0%B7%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%B0." target="_blank" rel="noopener" aria-label="Обсудить проект клиента в Telegram с VIP Glass">Обсудить проект клиента</a>
+    </div>
+    <ul class="vg-partners__details" aria-label="Помогаем согласовать" role="list">
+      <li>Оттенок стекла</li>
+      <li>Видимые кромки</li>
+      <li>Узлы крепления</li>
+    </ul>
   </div>
 </section>
 
@@ -1531,25 +1564,6 @@ main > .vg-nav-host:has(+ .project-hero) {
         <p>Передаём детали или согласуем доставку и монтаж.</p>
       </li>
     </ol>
-  </div>
-</section>
-
-<section class="vg-partners" id="partners" aria-labelledby="partners-title">
-  <div class="vg-partners__canvas">
-    <picture class="vg-partners__art" aria-hidden="true">
-      <img src="/atelier-media/partners-corner-v1.webp" width="1717" height="916" loading="lazy" decoding="async" alt="">
-    </picture>
-    <div class="vg-partners__copy">
-      <p class="vg-partners__eyebrow">Сотрудничество</p>
-      <h2 class="vg-partners__title" id="partners-title"><span>Дизайнерам</span> <span>и партнёрам.</span></h2>
-      <p class="vg-partners__description">Пришлите развёртку стены, план или ведомость изделий. Вместе уточним оттенок стекла, видимые кромки и узлы крепления, чтобы сохранить детали вашего замысла.</p>
-      <a class="vg-partners__cta" href="https://t.me/VGRUSTA?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE%20%D0%B8%20%D0%B7%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%B0." target="_blank" rel="noopener" aria-label="Обсудить проект клиента в Telegram с VIP Glass">Обсудить проект клиента</a>
-    </div>
-    <ul class="vg-partners__details" aria-label="Помогаем согласовать" role="list">
-      <li>Оттенок стекла</li>
-      <li>Видимые кромки</li>
-      <li>Узлы крепления</li>
-    </ul>
   </div>
 </section>
 

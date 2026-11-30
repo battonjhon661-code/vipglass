@@ -5,8 +5,25 @@
 }
 
 #catalogue.vg-clouds .vg-clouds__heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px clamp(24px, 3vw, 48px);
   margin-bottom: 4px;
 }
+
+#catalogue.vg-clouds .vg-clouds__intro {
+  min-width: 0;
+  max-width: 48ch;
+  margin: 0;
+  color: #556171;
+  font-size: clamp(15px, 1.15vw, 17px);
+  font-weight: 450;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+#catalogue.vg-clouds .vg-clouds__all-link { justify-self: end; }
 
 #catalogue.vg-clouds .vg-clouds__catalog {
   padding-top: 0;
@@ -18,7 +35,9 @@
   padding-bottom: clamp(20px, 2vw, 28px);
 }
 #catalogue.vg-clouds .vg-clouds__footer {
+  justify-content: flex-end;
   padding-top: 12px;
+  border-top: 0;
 }
 #catalogue.vg-clouds ~ #room.room-study {
   margin-top: 0;
@@ -120,8 +139,19 @@
   }
 }
 
-/* On a phone the catalogue heading and its link fit on one line. Keep the
-   collage's positions intact: its foreground cover starts below the orbit. */
+/* Move the custom-order description below the heading on smaller screens. */
+@media (max-width: 1000px) {
+  #catalogue.vg-clouds .vg-clouds__heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 24px;
+  }
+  #catalogue.vg-clouds .vg-clouds__heading-title { grid-column: 1; grid-row: 1; }
+  #catalogue.vg-clouds .vg-clouds__intro { grid-column: 1 / -1; grid-row: 2; }
+  #catalogue.vg-clouds .vg-clouds__all-link { grid-column: 2; grid-row: 1; }
+}
+
+/* Keep the phone heading and action together, with the description underneath.
+   The collage's positions remain unchanged. */
 @media (max-width: 760px) {
   .project-hero + #catalogue.vg-clouds { margin-top: 20px; }
   #catalogue.vg-clouds { padding-bottom: 18px; }
@@ -155,12 +185,13 @@
 @media (max-width: 359px) {
   #catalogue.vg-clouds .vg-clouds__heading {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+    gap: 10px;
   }
-  #catalogue.vg-clouds .vg-clouds__all-link { justify-self: start; }
+  #catalogue.vg-clouds .vg-clouds__all-link { grid-column: 1; grid-row: 3; justify-self: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #catalogue.vg-clouds .vg-clouds__footer { display: none; }
   #catalogue.vg-clouds[data-ready="true"] .vg-clouds__chip,
   #catalogue.vg-clouds .vg-clouds__chip {
     animation: none;
