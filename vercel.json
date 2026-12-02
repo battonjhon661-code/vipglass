@@ -367,7 +367,7 @@
       "destination": "/catalog/showers/showers-u/index.html"
     },
     {
-      "source": "/catalog/showers/*",
+      "source": "/catalog/showers/:path*",
       "destination": "/catalog/showers/index.html"
     }
   ],
