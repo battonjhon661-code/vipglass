@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-vercel.mjs",
-    "unpack-media": "node scripts/extract-media.mjs media/media-manifest.json dist"
+    "build": "node scripts/build-vercel.mjs"
   }
 }

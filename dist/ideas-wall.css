@@ -82,7 +82,7 @@
   font: 600 14px/1.25 Manrope, Arial, sans-serif;
   letter-spacing: -.025em;
   text-decoration: none;
-  transition: border-color .18s ease, background-color .18s ease;
+  transition: border-color .24s ease, background-color .24s ease, color .24s ease, transform .24s cubic-bezier(.2,.75,.2,1), box-shadow .24s ease;
 }
 .vg-ideas__category img {
   display: block;
@@ -271,10 +271,12 @@
   to { transform: translate3d(0, -50%, 0); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .vg-ideas__category:hover { border-color: #99a9bb; background: #f6f8fb; }
+  .vg-ideas__category:hover { position: relative; z-index: 3; transform: scale(1.055); border-color: #17191c; background: #17191c; color: #fff; box-shadow: 0 12px 25px rgb(15 23 35 / 20%); }
   .vg-ideas__all:hover { border-color: #183dba; background: #183dba; }
   .vg-ideas__pause:hover { border-color: #9ba7b3; background: #f3f5f7; }
 }
+.vg-ideas__category:focus-visible { position: relative; z-index: 3; transform: scale(1.055); border-color: #17191c; background: #17191c; color: #fff; box-shadow: 0 12px 25px rgb(15 23 35 / 20%); }
+@media (prefers-reduced-motion: reduce) { .vg-ideas__category, .vg-ideas__category:focus-visible { transition: none; transform: none; } }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .vg-ideas__card {
     transform-origin: center;

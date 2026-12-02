@@ -74,7 +74,7 @@ const samples={
   'service-engraving':'Образец тонких гравированных линий на прозрачном стекле',
 };
 for(const [key,alt] of Object.entries(samples))mediaAssets[key]={src:`./assets/production/${key}.webp`,thumbnail:`./assets/production/${key}-480.webp`,alt,kind:'sample'};
-mediaAssets['hardware-wood-handrail']={src:'./assets/hardware-real/wood-glass-handrail.jpg',thumbnail:'./assets/hardware-real/wood-glass-handrail.jpg',alt:'Деревянный поручень для стеклянного ограждения, чёрная отделка',kind:'detail',real:true,caption:'Изображение деревянного поручня из раздела «Продукция». Показана чёрная отделка.'};
+mediaAssets['hardware-wood-handrail']={src:'./assets/hardware-real/wood-glass-handrail.webp',thumbnail:'./assets/hardware-real/wood-glass-handrail.webp',alt:'Деревянный поручень для стеклянного ограждения, чёрная отделка',kind:'detail',real:true,caption:'Изображение деревянного поручня из раздела «Продукция». Показана чёрная отделка.'};
 const newInteriors={
   'partition-allglass-telescopic':'Цельностеклянные раздвижные полотна на параллельных направляющих',
   'partition-allglass-folding':'Два связанных стеклянных полотна, сложенных книжкой',

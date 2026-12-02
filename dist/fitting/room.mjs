@@ -8,8 +8,12 @@ if (room) {
   const sections = {mirror: mountMirror, partition: mountPartition, shower: mountShower};
   const mounted = new Set();
   const catalogue = room.querySelector('[data-fitting-catalog]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let activeTab = null;
+  let viewTransition = null;
+  let selectionRevision = 0;
 
-  function select(tab) {
+  function applySelection(tab) {
     const mode = tab.dataset.mode;
     for (const item of tabs) {
       const active = item === tab;
@@ -26,6 +30,33 @@ if (room) {
     }
     catalogue.href = tab.dataset.catalog;
     catalogue.textContent = tab.dataset.catalogLabel;
+    activeTab = tab;
+  }
+
+  function select(tab) {
+    if (tab === activeTab) return;
+    const revision = ++selectionRevision;
+    const hadActive = Boolean(activeTab);
+    viewTransition?.skipTransition();
+    if (hadActive && !reducedMotion.matches && document.startViewTransition) {
+      viewTransition = document.startViewTransition(() => {
+        if (revision === selectionRevision) applySelection(tab);
+      });
+      const current = viewTransition;
+      const clear = () => {
+        if (viewTransition === current) viewTransition = null;
+      };
+      current.finished.then(clear, clear);
+    } else {
+      applySelection(tab);
+      if (hadActive && !reducedMotion.matches) {
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        panel.classList.remove('fitting-panel--entering');
+        void panel.offsetWidth;
+        panel.classList.add('fitting-panel--entering');
+        panel.addEventListener('animationend', () => panel.classList.remove('fitting-panel--entering'), {once: true});
+      }
+    }
   }
 
   for (const [index, tab] of tabs.entries()) {

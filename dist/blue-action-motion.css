@@ -58,7 +58,6 @@
 .project-hero .project-actions .browse-works:is(:hover, :active) { transform: none !important; }
 #catalogue.vg-clouds .vg-clouds__enter { translate: 0 0; scale: 1; }
 #catalogue.vg-clouds .vg-clouds__chip { animation: none !important; background-position: 0 0, 50% 0; transition-property: transform !important; }
-#catalogue.vg-clouds .vg-clouds__chip-action { font-size: 12px; font-weight: 650; opacity: 1; }
 .hero-mark:is(:hover, :focus-visible) .mark-dot { transform: none !important; }
 .hero-mark .mark-dot, .sample .chip, .vgmf .vgmk-key::before, .vgmf .vgmk-key::after { transition: none !important; }
 .sample:hover .chip { transform: translateY(0) !important; }

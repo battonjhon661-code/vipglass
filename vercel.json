@@ -4,9 +4,3403 @@
   "installCommand": "",
   "buildCommand": "node scripts/build-vercel.mjs",
   "outputDirectory": "public",
-  "cleanUrls": true,
-  "trailingSlash": false,
+  "cleanUrls": false,
   "rewrites": [
-    { "source": "/catalog/:path*", "destination": "/catalog" }
+    {
+      "source": "/catalog/showers",
+      "destination": "/catalog/showers/index.html"
+    },
+    {
+      "source": "/catalog/showers/",
+      "destination": "/catalog/showers/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath",
+      "destination": "/catalog/showers/showers-bath/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/",
+      "destination": "/catalog/showers/showers-bath/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-hammam",
+      "destination": "/catalog/showers/showers-bath/showers-bath-hammam/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-hammam/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-hammam/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-hammam/showers-bath-hammam-corner",
+      "destination": "/catalog/showers/showers-bath/showers-bath-hammam/showers-bath-hammam-corner/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-hammam/showers-bath-hammam-corner/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-hammam/showers-bath-hammam-corner/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-hammam/showers-bath-hammam-front",
+      "destination": "/catalog/showers/showers-bath/showers-bath-hammam/showers-bath-hammam-front/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-hammam/showers-bath-hammam-front/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-hammam/showers-bath-hammam-front/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-sauna",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-sauna/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-entry",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-entry/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-entry/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-entry/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-partition",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-partition/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-partition/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-partition/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-sauna-corner",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-sauna-corner/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-sauna-corner/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-sauna-corner/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-washing",
+      "destination": "/catalog/showers/showers-bath/showers-bath-washing/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-bath/showers-bath-washing/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-washing/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-corner",
+      "destination": "/catalog/showers/showers-corner/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-corner/",
+      "destination": "/catalog/showers/showers-corner/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-corner/showers-corner-door",
+      "destination": "/catalog/showers/showers-corner/showers-corner-door/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-corner/showers-corner-door/",
+      "destination": "/catalog/showers/showers-corner/showers-corner-door/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-corner/showers-corner-door/showers-corner-door-front-pair",
+      "destination": "/catalog/showers/showers-corner/showers-corner-door/showers-corner-door-front-pair/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-corner/showers-corner-door/showers-corner-door-front-pair/",
+      "destination": "/catalog/showers/showers-corner/showers-corner-door/showers-corner-door-front-pair/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-corner/showers-corner-folding",
+      "destination": "/catalog/showers/showers-corner/showers-corner-folding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-corner/showers-corner-folding/",
+      "destination": "/catalog/showers/showers-corner/showers-corner-folding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom",
+      "destination": "/catalog/showers/showers-custom/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/",
+      "destination": "/catalog/showers/showers-custom/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/showers-custom-beside-bath",
+      "destination": "/catalog/showers/showers-custom/showers-custom-beside-bath/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/showers-custom-beside-bath/",
+      "destination": "/catalog/showers/showers-custom/showers-custom-beside-bath/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/showers-custom-cutout",
+      "destination": "/catalog/showers/showers-custom/showers-custom-cutout/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/showers-custom-cutout/",
+      "destination": "/catalog/showers/showers-custom/showers-custom-cutout/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/showers-custom-mansard",
+      "destination": "/catalog/showers/showers-custom/showers-custom-mansard/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/showers-custom-mansard/",
+      "destination": "/catalog/showers/showers-custom/showers-custom-mansard/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/showers-custom-transom",
+      "destination": "/catalog/showers/showers-custom/showers-custom-transom/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-custom/showers-custom-transom/",
+      "destination": "/catalog/showers/showers-custom/showers-custom-transom/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche",
+      "destination": "/catalog/showers/showers-niche/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/",
+      "destination": "/catalog/showers/showers-niche/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-folding",
+      "destination": "/catalog/showers/showers-niche/showers-niche-folding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-folding/",
+      "destination": "/catalog/showers/showers-niche/showers-niche-folding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-double",
+      "destination": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-double/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-double/",
+      "destination": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-double/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-pair",
+      "destination": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-pair/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-pair/",
+      "destination": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-pair/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-with-fixed",
+      "destination": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-with-fixed/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-with-fixed/",
+      "destination": "/catalog/showers/showers-niche/showers-niche-folding/showers-niche-folding-with-fixed/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-swing",
+      "destination": "/catalog/showers/showers-niche/showers-niche-swing/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-swing/",
+      "destination": "/catalog/showers/showers-niche/showers-niche-swing/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-doors",
+      "destination": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-doors/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-doors/",
+      "destination": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-doors/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-fixed",
+      "destination": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-fixed/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-fixed/",
+      "destination": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-fixed/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-open",
+      "destination": "/catalog/showers/showers-open/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-open/",
+      "destination": "/catalog/showers/showers-open/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-open/showers-open-straight",
+      "destination": "/catalog/showers/showers-open/showers-open-straight/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-open/showers-open-straight/",
+      "destination": "/catalog/showers/showers-open/showers-open-straight/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-radius",
+      "destination": "/catalog/showers/showers-radius/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-radius/",
+      "destination": "/catalog/showers/showers-radius/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-radius/showers-radius-doors",
+      "destination": "/catalog/showers/showers-radius/showers-radius-doors/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-radius/showers-radius-doors/",
+      "destination": "/catalog/showers/showers-radius/showers-radius-doors/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-radius/showers-radius-rounded-side",
+      "destination": "/catalog/showers/showers-radius/showers-radius-rounded-side/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-radius/showers-radius-rounded-side/",
+      "destination": "/catalog/showers/showers-radius/showers-radius-rounded-side/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-sliding",
+      "destination": "/catalog/showers/showers-sliding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-sliding/",
+      "destination": "/catalog/showers/showers-sliding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-sliding/showers-corner-sliding",
+      "destination": "/catalog/showers/showers-sliding/showers-corner-sliding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-sliding/showers-corner-sliding/",
+      "destination": "/catalog/showers/showers-sliding/showers-corner-sliding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-sliding/showers-niche-sliding",
+      "destination": "/catalog/showers/showers-sliding/showers-niche-sliding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-sliding/showers-niche-sliding/",
+      "destination": "/catalog/showers/showers-sliding/showers-niche-sliding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-sliding/showers-u-sliding",
+      "destination": "/catalog/showers/showers-sliding/showers-u-sliding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-sliding/showers-u-sliding/",
+      "destination": "/catalog/showers/showers-sliding/showers-u-sliding/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-trapezoid",
+      "destination": "/catalog/showers/showers-trapezoid/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-trapezoid/",
+      "destination": "/catalog/showers/showers-trapezoid/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-trapezoid/showers-trapezoid-full",
+      "destination": "/catalog/showers/showers-trapezoid/showers-trapezoid-full/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-trapezoid/showers-trapezoid-full/",
+      "destination": "/catalog/showers/showers-trapezoid/showers-trapezoid-full/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-trapezoid/showers-trapezoid-half",
+      "destination": "/catalog/showers/showers-trapezoid/showers-trapezoid-half/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-trapezoid/showers-trapezoid-half/",
+      "destination": "/catalog/showers/showers-trapezoid/showers-trapezoid-half/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub",
+      "destination": "/catalog/showers/showers-tub/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/",
+      "destination": "/catalog/showers/showers-tub/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/showers-tub-fixed",
+      "destination": "/catalog/showers/showers-tub/showers-tub-fixed/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/showers-tub-fixed/",
+      "destination": "/catalog/showers/showers-tub/showers-tub-fixed/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/showers-tub-folding-extended",
+      "destination": "/catalog/showers/showers-tub/showers-tub-folding-extended/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/showers-tub-folding-extended/",
+      "destination": "/catalog/showers/showers-tub/showers-tub-folding-extended/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/showers-tub-sliding-extended",
+      "destination": "/catalog/showers/showers-tub/showers-tub-sliding-extended/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/showers-tub-sliding-extended/",
+      "destination": "/catalog/showers/showers-tub/showers-tub-sliding-extended/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/showers-tub-swing-extended",
+      "destination": "/catalog/showers/showers-tub/showers-tub-swing-extended/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-tub/showers-tub-swing-extended/",
+      "destination": "/catalog/showers/showers-tub/showers-tub-swing-extended/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-u",
+      "destination": "/catalog/showers/showers-u/index.html"
+    },
+    {
+      "source": "/catalog/showers/showers-u/",
+      "destination": "/catalog/showers/showers-u/index.html"
+    },
+    {
+      "source": "/catalog/showers/*",
+      "destination": "/catalog/showers/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/catalog/canopies/profile",
+      "destination": "/catalog/canopies/canopies-profile",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/canopies/profile/",
+      "destination": "/catalog/canopies/canopies-profile",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/canopies/rods",
+      "destination": "/catalog/canopies/canopies-rods",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/canopies/rods/",
+      "destination": "/catalog/canopies/canopies-rods",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/doors/sliding",
+      "destination": "/catalog/doors/doors-sliding",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/doors/sliding/",
+      "destination": "/catalog/doors/doors-sliding",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/doors/swing",
+      "destination": "/catalog/doors/doors-swing",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/doors/swing/",
+      "destination": "/catalog/doors/doors-swing",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/mirrors/individual",
+      "destination": "/catalog/mirrors/frameless",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/mirrors/individual/",
+      "destination": "/catalog/mirrors/frameless",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/mirrors/lighting",
+      "destination": "/catalog/mirrors/with-light",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/mirrors/lighting/",
+      "destination": "/catalog/mirrors/with-light",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/home",
+      "destination": "/catalog/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/home/",
+      "destination": "/catalog/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/office",
+      "destination": "/catalog/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/office/",
+      "destination": "/catalog/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home",
+      "destination": "/catalog/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/",
+      "destination": "/catalog/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-clear",
+      "destination": "/catalog/partitions/all-glass/home/fixed",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-clear/",
+      "destination": "/catalog/partitions/all-glass/home/fixed",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-clear/partitions-home-clear-corner",
+      "destination": "/catalog/partitions/all-glass/home/fixed/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-clear/partitions-home-clear-corner/",
+      "destination": "/catalog/partitions/all-glass/home/fixed/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-clear/partitions-home-clear-straight",
+      "destination": "/catalog/partitions/all-glass/home/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-clear/partitions-home-clear-straight/",
+      "destination": "/catalog/partitions/all-glass/home/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame",
+      "destination": "/catalog/partitions/framed/single/home",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/",
+      "destination": "/catalog/partitions/framed/single/home",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door",
+      "destination": "/catalog/partitions/framed/single/home",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/",
+      "destination": "/catalog/partitions/framed/single/home",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-pair",
+      "destination": "/catalog/partitions/framed/single/home/pair-door",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-pair/",
+      "destination": "/catalog/partitions/framed/single/home/pair-door",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-pair/partitions-home-frame-door-pair-sliding-pair",
+      "destination": "/catalog/partitions/framed/single/home/pair-door/slide-pair",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-pair/partitions-home-frame-door-pair-sliding-pair/",
+      "destination": "/catalog/partitions/framed/single/home/pair-door/slide-pair",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-pair/partitions-home-frame-door-pair-swing-pair",
+      "destination": "/catalog/partitions/framed/single/home/pair-door/pair",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-pair/partitions-home-frame-door-pair-swing-pair/",
+      "destination": "/catalog/partitions/framed/single/home/pair-door/pair",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-single",
+      "destination": "/catalog/partitions/framed/single/home/single-door",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-single/",
+      "destination": "/catalog/partitions/framed/single/home/single-door",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-single/partitions-home-frame-door-single-sliding-single",
+      "destination": "/catalog/partitions/framed/single/home/single-door/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-single/partitions-home-frame-door-single-sliding-single/",
+      "destination": "/catalog/partitions/framed/single/home/single-door/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-single/partitions-home-frame-door-single-swing-single",
+      "destination": "/catalog/partitions/framed/single/home/single-door/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-door/partitions-home-frame-door-single/partitions-home-frame-door-single-swing-single/",
+      "destination": "/catalog/partitions/framed/single/home/single-door/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-fixed",
+      "destination": "/catalog/partitions/framed/single/home/fixed",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-fixed/",
+      "destination": "/catalog/partitions/framed/single/home/fixed",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-fixed/partitions-home-frame-fixed-corner",
+      "destination": "/catalog/partitions/framed/single/home/fixed/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-fixed/partitions-home-frame-fixed-corner/",
+      "destination": "/catalog/partitions/framed/single/home/fixed/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-fixed/partitions-home-frame-fixed-straight",
+      "destination": "/catalog/partitions/framed/single/home/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-frame/partitions-home-frame-fixed/partitions-home-frame-fixed-straight/",
+      "destination": "/catalog/partitions/framed/single/home/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding",
+      "destination": "/catalog/partitions/all-glass/home/sliding",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/",
+      "destination": "/catalog/partitions/all-glass/home/sliding",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/partitions-home-sliding-multiple",
+      "destination": "/catalog/partitions/all-glass/home/sliding",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/partitions-home-sliding-multiple/",
+      "destination": "/catalog/partitions/all-glass/home/sliding",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/partitions-home-sliding-multiple/partitions-home-sliding-multiple-opposed-pair",
+      "destination": "/catalog/partitions/all-glass/home/sliding/slide-pair",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/partitions-home-sliding-multiple/partitions-home-sliding-multiple-opposed-pair/",
+      "destination": "/catalog/partitions/all-glass/home/sliding/slide-pair",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/partitions-home-sliding-multiple/partitions-home-sliding-multiple-telescopic",
+      "destination": "/catalog/partitions/all-glass/home/sliding/telescopic",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/partitions-home-sliding-multiple/partitions-home-sliding-multiple-telescopic/",
+      "destination": "/catalog/partitions/all-glass/home/sliding/telescopic",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/partitions-home-sliding-single",
+      "destination": "/catalog/partitions/all-glass/home/sliding/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-home/partitions-home-sliding/partitions-home-sliding-single/",
+      "destination": "/catalog/partitions/all-glass/home/sliding/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office",
+      "destination": "/catalog/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/",
+      "destination": "/catalog/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear",
+      "destination": "/catalog/partitions/all-glass/office",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/",
+      "destination": "/catalog/partitions/all-glass/office",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting",
+      "destination": "/catalog/partitions/all-glass/meeting",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/",
+      "destination": "/catalog/partitions/all-glass/meeting",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-corner",
+      "destination": "/catalog/partitions/all-glass/meeting/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-corner/",
+      "destination": "/catalog/partitions/all-glass/meeting/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-corner/partitions-office-clear-meeting-corner-sliding-single",
+      "destination": "/catalog/partitions/all-glass/meeting/corner/corner-slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-corner/partitions-office-clear-meeting-corner-sliding-single/",
+      "destination": "/catalog/partitions/all-glass/meeting/corner/corner-slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-corner/partitions-office-clear-meeting-corner-swing-single",
+      "destination": "/catalog/partitions/all-glass/meeting/corner/corner-swing",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-corner/partitions-office-clear-meeting-corner-swing-single/",
+      "destination": "/catalog/partitions/all-glass/meeting/corner/corner-swing",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-wall",
+      "destination": "/catalog/partitions/all-glass/meeting/straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-wall/",
+      "destination": "/catalog/partitions/all-glass/meeting/straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-wall/partitions-office-clear-meeting-wall-sliding-single",
+      "destination": "/catalog/partitions/all-glass/meeting/straight/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-wall/partitions-office-clear-meeting-wall-sliding-single/",
+      "destination": "/catalog/partitions/all-glass/meeting/straight/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-wall/partitions-office-clear-meeting-wall-swing-single",
+      "destination": "/catalog/partitions/all-glass/meeting/straight/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-meeting/partitions-office-clear-meeting-wall/partitions-office-clear-meeting-wall-swing-single/",
+      "destination": "/catalog/partitions/all-glass/meeting/straight/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-zones",
+      "destination": "/catalog/partitions/all-glass/office/fixed",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-zones/",
+      "destination": "/catalog/partitions/all-glass/office/fixed",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-zones/partitions-office-clear-zones-corner",
+      "destination": "/catalog/partitions/all-glass/office/fixed/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-zones/partitions-office-clear-zones-corner/",
+      "destination": "/catalog/partitions/all-glass/office/fixed/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-zones/partitions-office-clear-zones-line",
+      "destination": "/catalog/partitions/all-glass/office/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-clear/partitions-office-clear-zones/partitions-office-clear-zones-line/",
+      "destination": "/catalog/partitions/all-glass/office/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame",
+      "destination": "/catalog/partitions/framed/single/office",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/",
+      "destination": "/catalog/partitions/framed/single/office",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting",
+      "destination": "/catalog/partitions/framed/single/meeting",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/",
+      "destination": "/catalog/partitions/framed/single/meeting",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-corner",
+      "destination": "/catalog/partitions/framed/single/meeting/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-corner/",
+      "destination": "/catalog/partitions/framed/single/meeting/corner",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-corner/partitions-office-frame-meeting-corner-sliding-single",
+      "destination": "/catalog/partitions/framed/single/meeting/corner/corner-slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-corner/partitions-office-frame-meeting-corner-sliding-single/",
+      "destination": "/catalog/partitions/framed/single/meeting/corner/corner-slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-corner/partitions-office-frame-meeting-corner-swing-single",
+      "destination": "/catalog/partitions/framed/single/meeting/corner/corner-swing",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-corner/partitions-office-frame-meeting-corner-swing-single/",
+      "destination": "/catalog/partitions/framed/single/meeting/corner/corner-swing",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-wall",
+      "destination": "/catalog/partitions/framed/single/meeting/straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-wall/",
+      "destination": "/catalog/partitions/framed/single/meeting/straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-wall/partitions-office-frame-meeting-wall-sliding-single",
+      "destination": "/catalog/partitions/framed/single/meeting/straight/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-wall/partitions-office-frame-meeting-wall-sliding-single/",
+      "destination": "/catalog/partitions/framed/single/meeting/straight/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-wall/partitions-office-frame-meeting-wall-swing-single",
+      "destination": "/catalog/partitions/framed/single/meeting/straight/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-meeting/partitions-office-frame-meeting-wall/partitions-office-frame-meeting-wall-swing-single/",
+      "destination": "/catalog/partitions/framed/single/meeting/straight/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones",
+      "destination": "/catalog/partitions/framed/single/office",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/",
+      "destination": "/catalog/partitions/framed/single/office",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/partitions-office-frame-zones-entry",
+      "destination": "/catalog/partitions/framed/single/office/entry",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/partitions-office-frame-zones-entry/",
+      "destination": "/catalog/partitions/framed/single/office/entry",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/partitions-office-frame-zones-entry/partitions-office-frame-zones-entry-sliding-single",
+      "destination": "/catalog/partitions/framed/single/office/entry/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/partitions-office-frame-zones-entry/partitions-office-frame-zones-entry-sliding-single/",
+      "destination": "/catalog/partitions/framed/single/office/entry/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/partitions-office-frame-zones-entry/partitions-office-frame-zones-entry-swing-single",
+      "destination": "/catalog/partitions/framed/single/office/entry/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/partitions-office-frame-zones-entry/partitions-office-frame-zones-entry-swing-single/",
+      "destination": "/catalog/partitions/framed/single/office/entry/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/partitions-office-frame-zones-fixed",
+      "destination": "/catalog/partitions/framed/single/office/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/partitions/partitions-office/partitions-office-frame/partitions-office-frame-zones/partitions-office-frame-zones-fixed/",
+      "destination": "/catalog/partitions/framed/single/office/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/showers/showers-open/showers-open-straight/glass/fluted/textured-fluted-clear/hardware/chrome",
+      "destination": "/catalog/showers/showers-open/showers-open-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/showers/showers-open/showers-open-straight/glass/fluted/textured-fluted-clear/hardware/chrome/",
+      "destination": "/catalog/showers/showers-open/showers-open-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/showers/showers-open/showers-open-straight/glass/smooth-clear/clear-crystalvision/hardware/chrome",
+      "destination": "/catalog/showers/showers-open/showers-open-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/showers/showers-open/showers-open-straight/glass/smooth-clear/clear-crystalvision/hardware/chrome/",
+      "destination": "/catalog/showers/showers-open/showers-open-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/showers/showers-open/showers-open-straight/glass/smooth-tinted/tinted-bronze/hardware/chrome",
+      "destination": "/catalog/showers/showers-open/showers-open-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/showers/showers-open/showers-open-straight/glass/smooth-tinted/tinted-bronze/hardware/chrome/",
+      "destination": "/catalog/showers/showers-open/showers-open-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/complete",
+      "destination": "/catalog/stairs/stairs-complete",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/complete/",
+      "destination": "/catalog/stairs/stairs-complete",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/outdoor",
+      "destination": "/catalog/stairs/stairs-railings",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/outdoor/",
+      "destination": "/catalog/stairs/stairs-railings",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/stair-railings",
+      "destination": "/catalog/stairs/stairs-railings",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/stair-railings/",
+      "destination": "/catalog/stairs/stairs-railings",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/steps",
+      "destination": "/catalog/stairs/stairs-glass-steps",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/steps/",
+      "destination": "/catalog/stairs/stairs-glass-steps",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/upper-level",
+      "destination": "/catalog/stairs/stairs-railings",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalog/stairs/upper-level/",
+      "destination": "/catalog/stairs/stairs-railings",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/item/mirror-frame-profile",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/item/mirror-frame-profile/",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/item/mirror-light-profile",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/item/mirror-light-profile/",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/item/round-mirror-frame",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/item/round-mirror-frame/",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/mirrors",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/mirrors/",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/mirrors/frame",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/mirrors/frame/",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/mirrors/frame-profile",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/mirrors/frame-profile/",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/mirrors/lighting-profile",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/mirrors/lighting-profile/",
+      "destination": "/catalog/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/partitions/holder",
+      "destination": "/hardware/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/partitions/holder/",
+      "destination": "/hardware/partitions",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/showers/holder",
+      "destination": "/hardware/showers",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/showers/holder/",
+      "destination": "/hardware/showers",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/bonding",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/bonding/",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/bonding/production-bonding-edge",
+      "destination": "/production/production-bonding/production-bonding-edge",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/bonding/production-bonding-edge/",
+      "destination": "/production/production-bonding/production-bonding-edge",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/bonding/production-bonding-face",
+      "destination": "/production/production-bonding/production-bonding-face",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/bonding/production-bonding-face/",
+      "destination": "/production/production-bonding/production-bonding-face",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/bonding/production-bonding-metal",
+      "destination": "/production/production-bonding/production-bonding-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/bonding/production-bonding-metal/",
+      "destination": "/production/production-bonding/production-bonding-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cnc",
+      "destination": "/production/production-cnc",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cnc/",
+      "destination": "/production/production-cnc",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cnc/production-cnc-combined",
+      "destination": "/production/production-cnc/production-cnc-combined",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cnc/production-cnc-combined/",
+      "destination": "/production/production-cnc/production-cnc-combined",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cnc/production-cnc-contour",
+      "destination": "/production/production-cnc/production-cnc-contour",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cnc/production-cnc-contour/",
+      "destination": "/production/production-cnc/production-cnc-contour",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutouts",
+      "destination": "/production/production-cutouts",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutouts/",
+      "destination": "/production/production-cutouts",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutouts/production-cutout-hardware",
+      "destination": "/production/production-cutouts/production-cutouts-hardware/production-cutout-hardware",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutouts/production-cutout-hardware/",
+      "destination": "/production/production-cutouts/production-cutouts-hardware/production-cutout-hardware",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutouts/production-cutout-internal",
+      "destination": "/production/production-cutouts/production-cutouts-internal/production-cutout-internal",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutouts/production-cutout-internal/",
+      "destination": "/production/production-cutouts/production-cutouts-internal/production-cutout-internal",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutouts/production-cutout-open",
+      "destination": "/production/production-grooves/production-cutout-open",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutouts/production-cutout-open/",
+      "destination": "/production/production-grooves/production-cutout-open",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutting",
+      "destination": "/production/production-cutting",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutting/",
+      "destination": "/production/production-cutting",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutting/production-cutting-shaped",
+      "destination": "/production/production-cutting/production-cutting-shaped-types/production-cutting-shaped",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutting/production-cutting-shaped/",
+      "destination": "/production/production-cutting/production-cutting-shaped-types/production-cutting-shaped",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutting/production-cutting-straight",
+      "destination": "/production/production-cutting/production-cutting-straight-types/production-cutting-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutting/production-cutting-straight/",
+      "destination": "/production/production-cutting/production-cutting-straight-types/production-cutting-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutting/production-cutting-template",
+      "destination": "/production/production-cutting/production-cutting-template",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-cutting/production-cutting-template/",
+      "destination": "/production/production-cutting/production-cutting-template",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-drilling",
+      "destination": "/production/production-drilling",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-drilling/",
+      "destination": "/production/production-drilling",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-drilling/production-drilling-countersink",
+      "destination": "/production/production-countersinking/production-drilling-countersink",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-drilling/production-drilling-countersink/",
+      "destination": "/production/production-countersinking/production-drilling-countersink",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-drilling/production-drilling-round",
+      "destination": "/production/production-drilling/production-drilling-round",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/cutting-machining/production-drilling/production-drilling-round/",
+      "destination": "/production/production-drilling/production-drilling-round",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-bevel",
+      "destination": "/production/production-bevel",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-bevel/",
+      "destination": "/production/production-bevel",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-bevel/production-bevel-curved",
+      "destination": "/production/production-bevel/production-bevel-curved-widths/production-bevel-curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-bevel/production-bevel-curved/",
+      "destination": "/production/production-bevel/production-bevel-curved-widths/production-bevel-curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-bevel/production-bevel-straight",
+      "destination": "/production/production-bevel/production-bevel-straight-widths/production-bevel-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-bevel/production-bevel-straight/",
+      "destination": "/production/production-bevel/production-bevel-straight-widths/production-bevel-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-edge-mitre",
+      "destination": "/production/production-mitre/production-edge-mitre",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-edge-mitre/",
+      "destination": "/production/production-mitre/production-edge-mitre",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-grinding",
+      "destination": "/production/production-grinding",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-grinding/",
+      "destination": "/production/production-grinding",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-grinding/production-edge-arrising",
+      "destination": "/production/production-arrising/production-edge-arrising",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-grinding/production-edge-arrising/",
+      "destination": "/production/production-arrising/production-edge-arrising",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-grinding/production-edge-ground-curved",
+      "destination": "/production/production-grinding/production-edge-ground-curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-grinding/production-edge-ground-curved/",
+      "destination": "/production/production-grinding/production-edge-ground-curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-grinding/production-edge-ground-straight",
+      "destination": "/production/production-grinding/production-edge-ground-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-grinding/production-edge-ground-straight/",
+      "destination": "/production/production-grinding/production-edge-ground-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-polishing",
+      "destination": "/production/production-polishing",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-polishing/",
+      "destination": "/production/production-polishing",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-polishing/production-edge-polished-curved",
+      "destination": "/production/production-polishing/production-edge-polished-curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-polishing/production-edge-polished-curved/",
+      "destination": "/production/production-polishing/production-edge-polished-curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-polishing/production-edge-polished-straight",
+      "destination": "/production/production-polishing/production-edge-polished-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/edge-finishing/production-polishing/production-edge-polished-straight/",
+      "destination": "/production/production-polishing/production-edge-polished-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-base",
+      "destination": "/production/production-lamination/production-lamination-base",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-base/",
+      "destination": "/production/production-lamination/production-lamination-base",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-base/production-lamination-clear",
+      "destination": "/production/production-lamination/production-lamination-base/production-lamination-clear",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-base/production-lamination-clear/",
+      "destination": "/production/production-lamination/production-lamination-base/production-lamination-clear",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-base/production-lamination-tempered",
+      "destination": "/production/production-lamination/production-lamination-base/production-lamination-tempered",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-base/production-lamination-tempered/",
+      "destination": "/production/production-lamination/production-lamination-base/production-lamination-tempered",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-base/production-lamination-tinted",
+      "destination": "/production/production-lamination/production-lamination-base/production-lamination-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-base/production-lamination-tinted/",
+      "destination": "/production/production-lamination/production-lamination-base/production-lamination-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-colour",
+      "destination": "/production/production-lamination/production-lamination-colour",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-colour/",
+      "destination": "/production/production-lamination/production-lamination-colour",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-colour/production-lamination-coloured",
+      "destination": "/production/production-lamination/production-lamination-colour/production-lamination-coloured",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-colour/production-lamination-coloured/",
+      "destination": "/production/production-lamination/production-lamination-colour/production-lamination-coloured",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-colour/production-lamination-matte",
+      "destination": "/production/production-lamination/production-lamination-colour/production-lamination-matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-colour/production-lamination-matte/",
+      "destination": "/production/production-lamination/production-lamination-colour/production-lamination-matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-decor",
+      "destination": "/production/production-lamination/production-lamination-decor",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-decor/",
+      "destination": "/production/production-lamination/production-lamination-decor",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-decor/production-lamination-image",
+      "destination": "/production/production-lamination/production-lamination-decor/production-lamination-image",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-decor/production-lamination-image/",
+      "destination": "/production/production-lamination/production-lamination-decor/production-lamination-image",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-decor/production-lamination-mesh",
+      "destination": "/production/production-lamination/production-lamination-decor/production-lamination-mesh",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-decor/production-lamination-mesh/",
+      "destination": "/production/production-lamination/production-lamination-decor/production-lamination-mesh",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-decor/production-lamination-textile",
+      "destination": "/production/production-lamination/production-lamination-decor/production-lamination-textile",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/lamination/production-lamination-decor/production-lamination-textile/",
+      "destination": "/production/production-lamination/production-lamination-decor/production-lamination-textile",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials",
+      "destination": "/materials",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/",
+      "destination": "/materials",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/clear",
+      "destination": "/materials/clear",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/clear/",
+      "destination": "/materials/clear",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/clear/clear-crystalvision",
+      "destination": "/materials/clear/clear-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/clear/clear-crystalvision/",
+      "destination": "/materials/clear/clear-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved",
+      "destination": "/materials/curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/",
+      "destination": "/materials/curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-crystalvision",
+      "destination": "/materials/curved/curved-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-crystalvision/",
+      "destination": "/materials/curved/curved-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-laminated",
+      "destination": "/materials/curved/curved-laminated",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-laminated/",
+      "destination": "/materials/curved/curved-laminated",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-laminated/curved-laminated-bronze",
+      "destination": "/materials/curved/curved-laminated/curved-laminated-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-laminated/curved-laminated-bronze/",
+      "destination": "/materials/curved/curved-laminated/curved-laminated-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-laminated/curved-laminated-crystalvision",
+      "destination": "/materials/curved/curved-laminated/curved-laminated-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-laminated/curved-laminated-crystalvision/",
+      "destination": "/materials/curved/curved-laminated/curved-laminated-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-laminated/curved-laminated-graphite",
+      "destination": "/materials/curved/curved-laminated/curved-laminated-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-laminated/curved-laminated-graphite/",
+      "destination": "/materials/curved/curved-laminated/curved-laminated-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-tinted",
+      "destination": "/materials/curved/curved-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-tinted/",
+      "destination": "/materials/curved/curved-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-tinted/curved-tinted-bronze",
+      "destination": "/materials/curved/curved-tinted/curved-tinted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-tinted/curved-tinted-bronze/",
+      "destination": "/materials/curved/curved-tinted/curved-tinted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-tinted/curved-tinted-graphite",
+      "destination": "/materials/curved/curved-tinted/curved-tinted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/curved/curved-tinted/curved-tinted-graphite/",
+      "destination": "/materials/curved/curved-tinted/curved-tinted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films",
+      "destination": "/materials/films",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/",
+      "destination": "/materials/films",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance",
+      "destination": "/materials/films/films-appearance",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/",
+      "destination": "/materials/films/films-appearance",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-decorative",
+      "destination": "/materials/films/films-appearance/films-decorative",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-decorative/",
+      "destination": "/materials/films/films-appearance/films-decorative",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-decorative/films-decorative-colour",
+      "destination": "/materials/films/films-appearance/films-decorative/films-decorative-colour",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-decorative/films-decorative-colour/",
+      "destination": "/materials/films/films-appearance/films-decorative/films-decorative-colour",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-decorative/films-decorative-graphics",
+      "destination": "/materials/films/films-appearance/films-decorative/films-decorative-graphics",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-decorative/films-decorative-graphics/",
+      "destination": "/materials/films/films-appearance/films-decorative/films-decorative-graphics",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-decorative/films-decorative-pattern",
+      "destination": "/materials/films/films-appearance/films-decorative/films-decorative-pattern",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-decorative/films-decorative-pattern/",
+      "destination": "/materials/films/films-appearance/films-decorative/films-decorative-pattern",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-matte",
+      "destination": "/materials/films/films-appearance/films-matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-matte/",
+      "destination": "/materials/films/films-appearance/films-matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-matte/films-matte-full",
+      "destination": "/materials/films/films-appearance/films-matte/films-matte-full",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-matte/films-matte-full/",
+      "destination": "/materials/films/films-appearance/films-matte/films-matte-full",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-matte/films-matte-zones",
+      "destination": "/materials/films/films-appearance/films-matte/films-matte-zones",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-matte/films-matte-zones/",
+      "destination": "/materials/films/films-appearance/films-matte/films-matte-zones",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-reflective",
+      "destination": "/materials/films/films-appearance/films-reflective",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-reflective/",
+      "destination": "/materials/films/films-appearance/films-reflective",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-tinted",
+      "destination": "/materials/films/films-appearance/films-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-appearance/films-tinted/",
+      "destination": "/materials/films/films-appearance/films-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-retention",
+      "destination": "/materials/films/films-retention",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-retention/",
+      "destination": "/materials/films/films-retention",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-retention/films-retention-glass",
+      "destination": "/materials/films/films-retention/films-retention-glass",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-retention/films-retention-glass/",
+      "destination": "/materials/films/films-retention/films-retention-glass",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-retention/films-retention-mirror",
+      "destination": "/materials/films/films-retention/films-retention-mirror",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/films/films-retention/films-retention-mirror/",
+      "destination": "/materials/films/films-retention/films-retention-mirror",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated",
+      "destination": "/materials/laminated",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/",
+      "destination": "/materials/laminated",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear",
+      "destination": "/materials/laminated/laminated-clear",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/",
+      "destination": "/materials/laminated/laminated-clear",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-crystalvision",
+      "destination": "/materials/laminated/laminated-clear/laminated-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-crystalvision/",
+      "destination": "/materials/laminated/laminated-clear/laminated-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-tempered",
+      "destination": "/materials/laminated/laminated-clear/laminated-tempered",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-tempered/",
+      "destination": "/materials/laminated/laminated-clear/laminated-tempered",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-bronze",
+      "destination": "/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-bronze/",
+      "destination": "/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-crystalvision",
+      "destination": "/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-crystalvision/",
+      "destination": "/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-graphite",
+      "destination": "/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-graphite/",
+      "destination": "/materials/laminated/laminated-clear/laminated-tempered/laminated-tempered-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-inserts",
+      "destination": "/materials/laminated/laminated-inserts",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-inserts/",
+      "destination": "/materials/laminated/laminated-inserts",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-inserts/laminated-mesh",
+      "destination": "/materials/laminated/laminated-inserts/laminated-mesh",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-inserts/laminated-mesh/",
+      "destination": "/materials/laminated/laminated-inserts/laminated-mesh",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-inserts/laminated-textile",
+      "destination": "/materials/laminated/laminated-inserts/laminated-textile",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-inserts/laminated-textile/",
+      "destination": "/materials/laminated/laminated-inserts/laminated-textile",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color",
+      "destination": "/materials/laminated/laminated-light-color",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/",
+      "destination": "/materials/laminated/laminated-light-color",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-colour",
+      "destination": "/materials/laminated/laminated-light-color/laminated-colour",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-colour/",
+      "destination": "/materials/laminated/laminated-light-color/laminated-colour",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-bronze",
+      "destination": "/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-bronze/",
+      "destination": "/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-graphite",
+      "destination": "/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-graphite/",
+      "destination": "/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-interlayer",
+      "destination": "/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-interlayer",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-interlayer/",
+      "destination": "/materials/laminated/laminated-light-color/laminated-colour/laminated-colour-interlayer",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-diffuse",
+      "destination": "/materials/laminated/laminated-light-color/laminated-diffuse",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/laminated/laminated-light-color/laminated-diffuse/",
+      "destination": "/materials/laminated/laminated-light-color/laminated-diffuse",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte",
+      "destination": "/materials/matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/",
+      "destination": "/materials/matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted",
+      "destination": "/materials/matte/matte-sandblasted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/",
+      "destination": "/materials/matte/matte-sandblasted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-full",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-full",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-full/",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-full",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-bronze",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-bronze/",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-crystalvision",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-crystalvision/",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-graphite",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-graphite/",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-full/matte-full-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-partial",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-partial",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-partial/",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-partial",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-partial/matte-partial-stripes",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-partial/matte-partial-stripes",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-partial/matte-partial-stripes/",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-partial/matte-partial-stripes",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-partial/matte-partial-zones",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-partial/matte-partial-zones",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-sandblasted/matte-sandblasted-partial/matte-partial-zones/",
+      "destination": "/materials/matte/matte-sandblasted/matte-sandblasted-partial/matte-partial-zones",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin",
+      "destination": "/materials/matte/matte-satin",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/",
+      "destination": "/materials/matte/matte-satin",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/matte-satin-bronze",
+      "destination": "/materials/matte/matte-satin/matte-satin-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/matte-satin-bronze/",
+      "destination": "/materials/matte/matte-satin/matte-satin-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/matte-satin-crystalvision",
+      "destination": "/materials/matte/matte-satin/matte-satin-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/matte-satin-crystalvision/",
+      "destination": "/materials/matte/matte-satin/matte-satin-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/matte-satin-dark",
+      "destination": "/materials/matte/matte-satin/matte-satin-dark",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/matte-satin-dark/",
+      "destination": "/materials/matte/matte-satin/matte-satin-dark",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/matte-satin-graphite",
+      "destination": "/materials/matte/matte-satin/matte-satin-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/matte/matte-satin/matte-satin-graphite/",
+      "destination": "/materials/matte/matte-satin/matte-satin-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors",
+      "destination": "/materials/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/",
+      "destination": "/materials/mirrors",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative",
+      "destination": "/materials/mirrors/mirrors-decorative",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/",
+      "destination": "/materials/mirrors/mirrors-decorative",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-antique",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-antique",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-antique/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-antique",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-bronze",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-bronze/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-crystalvision",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-crystalvision/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-graphite",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-graphite/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-silver",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-silver",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-silver/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-engraved/mirrors-engraved-silver",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-bronze",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-bronze/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-crystalvision",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-crystalvision/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-graphite",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-graphite/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-silver",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-silver",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-silver/",
+      "destination": "/materials/mirrors/mirrors-decorative/mirrors-matted/mirrors-matted-silver",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-neutral",
+      "destination": "/materials/mirrors/mirrors-neutral",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-neutral/",
+      "destination": "/materials/mirrors/mirrors-neutral",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-neutral/mirrors-crystalvision",
+      "destination": "/materials/mirrors/mirrors-neutral/mirrors-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-neutral/mirrors-crystalvision/",
+      "destination": "/materials/mirrors/mirrors-neutral/mirrors-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-neutral/mirrors-silver",
+      "destination": "/materials/mirrors/mirrors-neutral/mirrors-silver",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-neutral/mirrors-silver/",
+      "destination": "/materials/mirrors/mirrors-neutral/mirrors-silver",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-tinted",
+      "destination": "/materials/mirrors/mirrors-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-tinted/",
+      "destination": "/materials/mirrors/mirrors-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-tinted/mirrors-bronze",
+      "destination": "/materials/mirrors/mirrors-tinted/mirrors-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-tinted/mirrors-bronze/",
+      "destination": "/materials/mirrors/mirrors-tinted/mirrors-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-tinted/mirrors-graphite",
+      "destination": "/materials/mirrors/mirrors-tinted/mirrors-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/mirrors/mirrors-tinted/mirrors-graphite/",
+      "destination": "/materials/mirrors/mirrors-tinted/mirrors-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/painted",
+      "destination": "/materials/painted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/painted/",
+      "destination": "/materials/painted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/painted/painted-enamel",
+      "destination": "/materials/painted/painted-enamel",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/painted/painted-enamel/",
+      "destination": "/materials/painted/painted-enamel",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/painted/painted-gloss",
+      "destination": "/materials/painted/painted-gloss",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/painted/painted-gloss/",
+      "destination": "/materials/painted/painted-gloss",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/painted/painted-matte",
+      "destination": "/materials/painted/painted-matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/painted/painted-matte/",
+      "destination": "/materials/painted/painted-matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed",
+      "destination": "/materials/printed",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/",
+      "destination": "/materials/printed",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork",
+      "destination": "/materials/printed/printed-artwork",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/",
+      "destination": "/materials/printed/printed-artwork",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-graphics",
+      "destination": "/materials/printed/printed-artwork/printed-graphics",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-graphics/",
+      "destination": "/materials/printed/printed-artwork/printed-graphics",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-graphics/printed-graphics-lettering",
+      "destination": "/materials/printed/printed-artwork/printed-graphics/printed-graphics-lettering",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-graphics/printed-graphics-lettering/",
+      "destination": "/materials/printed/printed-artwork/printed-graphics/printed-graphics-lettering",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-graphics/printed-graphics-logo",
+      "destination": "/materials/printed/printed-artwork/printed-graphics/printed-graphics-logo",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-graphics/printed-graphics-logo/",
+      "destination": "/materials/printed/printed-artwork/printed-graphics/printed-graphics-logo",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-graphics/printed-graphics-pattern",
+      "destination": "/materials/printed/printed-artwork/printed-graphics/printed-graphics-pattern",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-graphics/printed-graphics-pattern/",
+      "destination": "/materials/printed/printed-artwork/printed-graphics/printed-graphics-pattern",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-photo",
+      "destination": "/materials/printed/printed-artwork/printed-photo",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-photo/",
+      "destination": "/materials/printed/printed-artwork/printed-photo",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-photo/printed-photo-illustration",
+      "destination": "/materials/printed/printed-artwork/printed-photo/printed-photo-illustration",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-photo/printed-photo-illustration/",
+      "destination": "/materials/printed/printed-artwork/printed-photo/printed-photo-illustration",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-photo/printed-photo-photograph",
+      "destination": "/materials/printed/printed-artwork/printed-photo/printed-photo-photograph",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-artwork/printed-photo/printed-photo-photograph/",
+      "destination": "/materials/printed/printed-artwork/printed-photo/printed-photo-photograph",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-surfaces",
+      "destination": "/materials/printed/printed-surfaces",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-surfaces/",
+      "destination": "/materials/printed/printed-surfaces",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-surfaces/printed-gradient",
+      "destination": "/materials/printed/printed-surfaces/printed-gradient",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-surfaces/printed-gradient/",
+      "destination": "/materials/printed/printed-surfaces/printed-gradient",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-surfaces/printed-stone",
+      "destination": "/materials/printed/printed-surfaces/printed-stone",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/printed/printed-surfaces/printed-stone/",
+      "destination": "/materials/printed/printed-surfaces/printed-stone",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special",
+      "destination": "/materials/special",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/",
+      "destination": "/materials/special",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical",
+      "destination": "/materials/special/special-optical",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/",
+      "destination": "/materials/special/special-optical",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/special-antireflective",
+      "destination": "/materials/special/special-optical/special-antireflective",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/special-antireflective/",
+      "destination": "/materials/special/special-optical/special-antireflective",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/special-antireflective/special-antireflective-glass",
+      "destination": "/materials/special/special-optical/special-antireflective/special-antireflective-glass",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/special-antireflective/special-antireflective-glass/",
+      "destination": "/materials/special/special-optical/special-antireflective/special-antireflective-glass",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/special-antireflective/special-museum-glass",
+      "destination": "/materials/special/special-optical/special-antireflective/special-museum-glass",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/special-antireflective/special-museum-glass/",
+      "destination": "/materials/special/special-optical/special-antireflective/special-museum-glass",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/special-reflective",
+      "destination": "/materials/special/special-optical/special-reflective",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-optical/special-reflective/",
+      "destination": "/materials/special/special-optical/special-reflective",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-smart",
+      "destination": "/materials/special/special-smart",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-smart/",
+      "destination": "/materials/special/special-smart",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-wired",
+      "destination": "/materials/special/special-wired",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/special/special-wired/",
+      "destination": "/materials/special/special-wired",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered",
+      "destination": "/materials/tempered",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/",
+      "destination": "/materials/tempered",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-crystalvision",
+      "destination": "/materials/tempered/tempered-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-crystalvision/",
+      "destination": "/materials/tempered/tempered-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin",
+      "destination": "/materials/tempered/tempered-satin",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/",
+      "destination": "/materials/tempered/tempered-satin",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/tempered-sandblasted-crystalvision",
+      "destination": "/materials/tempered/tempered-satin/tempered-sandblasted-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/tempered-sandblasted-crystalvision/",
+      "destination": "/materials/tempered/tempered-satin/tempered-sandblasted-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/tempered-satin-bronze",
+      "destination": "/materials/tempered/tempered-satin/tempered-satin-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/tempered-satin-bronze/",
+      "destination": "/materials/tempered/tempered-satin/tempered-satin-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/tempered-satin-crystalvision",
+      "destination": "/materials/tempered/tempered-satin/tempered-satin-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/tempered-satin-crystalvision/",
+      "destination": "/materials/tempered/tempered-satin/tempered-satin-crystalvision",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/tempered-satin-graphite",
+      "destination": "/materials/tempered/tempered-satin/tempered-satin-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-satin/tempered-satin-graphite/",
+      "destination": "/materials/tempered/tempered-satin/tempered-satin-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-tinted",
+      "destination": "/materials/tempered/tempered-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-tinted/",
+      "destination": "/materials/tempered/tempered-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-tinted/tempered-tinted-bronze",
+      "destination": "/materials/tempered/tempered-tinted/tempered-tinted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-tinted/tempered-tinted-bronze/",
+      "destination": "/materials/tempered/tempered-tinted/tempered-tinted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-tinted/tempered-tinted-graphite",
+      "destination": "/materials/tempered/tempered-tinted/tempered-tinted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tempered/tempered-tinted/tempered-tinted-graphite/",
+      "destination": "/materials/tempered/tempered-tinted/tempered-tinted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured",
+      "destination": "/materials/textured",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/",
+      "destination": "/materials/textured",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-fluted",
+      "destination": "/materials/textured/textured-fluted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-fluted/",
+      "destination": "/materials/textured/textured-fluted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-fluted/textured-fluted-bronze",
+      "destination": "/materials/textured/textured-fluted/textured-fluted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-fluted/textured-fluted-bronze/",
+      "destination": "/materials/textured/textured-fluted/textured-fluted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-fluted/textured-fluted-clear",
+      "destination": "/materials/textured/textured-fluted/textured-fluted-clear",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-fluted/textured-fluted-clear/",
+      "destination": "/materials/textured/textured-fluted/textured-fluted-clear",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-fluted/textured-fluted-graphite",
+      "destination": "/materials/textured/textured-fluted/textured-fluted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-fluted/textured-fluted-graphite/",
+      "destination": "/materials/textured/textured-fluted/textured-fluted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned",
+      "destination": "/materials/textured/textured-patterned",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/",
+      "destination": "/materials/textured/textured-patterned",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-bronze",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-bronze/",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-geometric",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-geometric",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-geometric/",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-geometric",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-gold",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-gold",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-gold/",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-gold",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-grain",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-grain",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-grain/",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-grain",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-organic",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-organic",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/textured/textured-patterned/textured-patterned-organic/",
+      "destination": "/materials/textured/textured-patterned/textured-patterned-organic",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tinted",
+      "destination": "/materials/tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tinted/",
+      "destination": "/materials/tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tinted/tinted-bronze",
+      "destination": "/materials/tinted/tinted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tinted/tinted-bronze/",
+      "destination": "/materials/tinted/tinted-bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tinted/tinted-dark",
+      "destination": "/materials/tinted/tinted-dark",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tinted/tinted-dark/",
+      "destination": "/materials/tinted/tinted-dark",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tinted/tinted-graphite",
+      "destination": "/materials/tinted/tinted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/materials/tinted/tinted-graphite/",
+      "destination": "/materials/tinted/tinted-graphite",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-engraving",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-engraving/",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-engraving/production-engraving-laser",
+      "destination": "/production/production-laser-engraving/production-engraving-laser",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-engraving/production-engraving-laser/",
+      "destination": "/production/production-laser-engraving/production-engraving-laser",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-engraving/production-engraving-mechanical",
+      "destination": "/production/production-mechanical-engraving/production-engraving-mechanical",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-engraving/production-engraving-mechanical/",
+      "destination": "/production/production-mechanical-engraving/production-engraving-mechanical",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-films",
+      "destination": "/production/production-films",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-films/",
+      "destination": "/production/production-films",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-films/production-film-graphics",
+      "destination": "/production/production-films/production-film-graphics",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-films/production-film-graphics/",
+      "destination": "/production/production-films/production-film-graphics",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-films/production-film-matte",
+      "destination": "/production/production-films/production-film-matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-films/production-film-matte/",
+      "destination": "/production/production-films/production-film-matte",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-films/production-film-tinted",
+      "destination": "/production/production-films/production-film-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-films/production-film-tinted/",
+      "destination": "/production/production-films/production-film-tinted",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-painting",
+      "destination": "/production/production-painting",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-painting/",
+      "destination": "/production/production-painting",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-painting/production-painting-enamel",
+      "destination": "/production/production-enamelling/production-painting-enamel",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-painting/production-painting-enamel/",
+      "destination": "/production/production-enamelling/production-painting-enamel",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-painting/production-painting-lacquer",
+      "destination": "/production/production-painting/production-painting-lacquer",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-painting/production-painting-lacquer/",
+      "destination": "/production/production-painting/production-painting-lacquer",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-printing",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-printing/",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-printing/production-printing-ceramic",
+      "destination": "/production/production-ceramic-printing/production-printing-ceramic",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-printing/production-printing-ceramic/",
+      "destination": "/production/production-ceramic-printing/production-printing-ceramic",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-printing/production-printing-screen",
+      "destination": "/production/production-screen-printing/production-printing-screen",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-printing/production-printing-screen/",
+      "destination": "/production/production-screen-printing/production-printing-screen",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-printing/production-printing-uv",
+      "destination": "/production/production-uv-printing/production-printing-uv",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-printing/production-printing-uv/",
+      "destination": "/production/production-uv-printing/production-printing-uv",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-sandblast",
+      "destination": "/production/production-sandblast",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-sandblast/",
+      "destination": "/production/production-sandblast",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-sandblast/production-sandblast-full",
+      "destination": "/production/production-sandblast/production-sandblast-full",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-sandblast/production-sandblast-full/",
+      "destination": "/production/production-sandblast/production-sandblast-full",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-sandblast/production-sandblast-mirror-light",
+      "destination": "/production/production-mirror-light/production-sandblast-mirror-light",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-sandblast/production-sandblast-mirror-light/",
+      "destination": "/production/production-mirror-light/production-sandblast-mirror-light",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-sandblast/production-sandblast-pattern",
+      "destination": "/production/production-sandblast/production-sandblast-pattern",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/surface-decoration/production-sandblast/production-sandblast-pattern/",
+      "destination": "/production/production-sandblast/production-sandblast-pattern",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/",
+      "destination": "/production",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-bending",
+      "destination": "/production/production-bending",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-bending/",
+      "destination": "/production/production-bending",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-bending/production-bending-radius",
+      "destination": "/production/production-bending/production-bending-radius",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-bending/production-bending-radius/",
+      "destination": "/production/production-bending/production-bending-radius",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-bending/production-bending-shaped",
+      "destination": "/production/production-bending/production-bending-shaped",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-bending/production-bending-shaped/",
+      "destination": "/production/production-bending/production-bending-shaped",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-tempering",
+      "destination": "/production/production-tempering",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-tempering/",
+      "destination": "/production/production-tempering",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-tempering/production-tempering-curved",
+      "destination": "/production/production-bending-tempering/production-tempering-curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-tempering/production-tempering-curved/",
+      "destination": "/production/production-bending-tempering/production-tempering-curved",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-tempering/production-tempering-flat",
+      "destination": "/production/production-tempering/production-tempering-flat",
+      "statusCode": 301
+    },
+    {
+      "source": "/production/thermal-forming/production-tempering/production-tempering-flat/",
+      "destination": "/production/production-tempering/production-tempering-flat",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/bath-glazing",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-partition/showers-bath-partition-fixed",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/bath-glazing/",
+      "destination": "/catalog/showers/showers-bath/showers-bath-sauna/showers-bath-partition/showers-bath-partition-fixed",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/canopy-clamp-profile",
+      "destination": "/catalog/canopies/canopies-profile/canopies-profile-single/canopies-profile-single-door/canopies-profile-single-door-rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/canopy-clamp-profile/",
+      "destination": "/catalog/canopies/canopies-profile/canopies-profile-single/canopies-profile-single-door/canopies-profile-single-door-rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/canopy-rods",
+      "destination": "/catalog/canopies/canopies-rods/canopies-rods-single/canopies-rods-single-door/canopies-rods-single-door-rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/canopy-rods/",
+      "destination": "/catalog/canopies/canopies-rods/canopies-rods-single/canopies-rods-single-door/canopies-rods-single-door-rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/canopy-rods-sections",
+      "destination": "/catalog/canopies/canopies-rods/canopies-rods-multiple/canopies-rods-multiple-facade/canopies-rods-multiple-facade-equal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/canopy-rods-sections/",
+      "destination": "/catalog/canopies/canopies-rods/canopies-rods-multiple/canopies-rods-multiple-facade/canopies-rods-multiple-facade-equal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/door-sliding-pair",
+      "destination": "/catalog/doors/doors-sliding/doors-sliding-pair/doors-sliding-pair-opening",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/door-sliding-pair/",
+      "destination": "/catalog/doors/doors-sliding/doors-sliding-pair/doors-sliding-pair-opening",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/door-sliding-single",
+      "destination": "/catalog/doors/doors-sliding/doors-sliding-single/doors-sliding-single-wall",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/door-sliding-single/",
+      "destination": "/catalog/doors/doors-sliding/doors-sliding-single/doors-sliding-single-wall",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/door-swing-pair",
+      "destination": "/catalog/doors/doors-swing/doors-swing-pair/doors-swing-pair-equal/doors-swing-pair-equal-opening",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/door-swing-pair/",
+      "destination": "/catalog/doors/doors-swing/doors-swing-pair/doors-swing-pair-equal/doors-swing-pair-equal-opening",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/door-swing-single",
+      "destination": "/catalog/doors/doors-swing/doors-swing-single/doors-swing-single-opening",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/door-swing-single/",
+      "destination": "/catalog/doors/doors-swing/doors-swing-single/doors-swing-single-opening",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-aged",
+      "destination": "/catalog/mirrors/decorative/aged/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-aged/",
+      "destination": "/catalog/mirrors/decorative/aged/single",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-by-size",
+      "destination": "/catalog/mirrors/frameless/rectangular/polished-edge/portrait",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-by-size/",
+      "destination": "/catalog/mirrors/frameless/rectangular/polished-edge/portrait",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-ceiling",
+      "destination": "/catalog/mirrors/architecture/ceilings/square-grid",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-ceiling/",
+      "destination": "/catalog/mirrors/architecture/ceilings/square-grid",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-door",
+      "destination": "/catalog/mirrors/architecture/doors/swing",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-door/",
+      "destination": "/catalog/mirrors/architecture/doors/swing",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-dressing",
+      "destination": "/catalog/mirrors/with-light/dressing/makeup-zone/rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-dressing/",
+      "destination": "/catalog/mirrors/with-light/dressing/makeup-zone/rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-lighting",
+      "destination": "/catalog/mirrors/with-light/contour/rounded/round/frameless",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-lighting/",
+      "destination": "/catalog/mirrors/with-light/contour/rounded/round/frameless",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-metal-frame",
+      "destination": "/catalog/mirrors/framed/metal/slim/round",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-metal-frame/",
+      "destination": "/catalog/mirrors/framed/metal/slim/round",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-panel-bevel",
+      "destination": "/catalog/mirrors/panels/bevel/diamonds/regular/10-mm",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-panel-bevel/",
+      "destination": "/catalog/mirrors/panels/bevel/diamonds/regular/10-mm",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-panel-color",
+      "destination": "/catalog/mirrors/panels/coloured/single-tone/bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-panel-color/",
+      "destination": "/catalog/mirrors/panels/coloured/single-tone/bronze",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-pivot",
+      "destination": "/catalog/mirrors/pivot/wall/round",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-pivot/",
+      "destination": "/catalog/mirrors/pivot/wall/round",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-smart",
+      "destination": "/catalog/mirrors/smart/home/rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-smart/",
+      "destination": "/catalog/mirrors/smart/home/rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-soft-frame",
+      "destination": "/catalog/mirrors/with-light/dressing/full-length/soft-frame/leather",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-soft-frame/",
+      "destination": "/catalog/mirrors/with-light/dressing/full-length/soft-frame/leather",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-wall",
+      "destination": "/catalog/mirrors/panels/geometric/strips/vertical",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-wall/",
+      "destination": "/catalog/mirrors/panels/geometric/strips/vertical",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-wood-frame",
+      "destination": "/catalog/mirrors/framed/wood/grain/rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/mirror-wood-frame/",
+      "destination": "/catalog/mirrors/framed/wood/grain/rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-home-clear",
+      "destination": "/catalog/partitions/all-glass/home/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-home-clear/",
+      "destination": "/catalog/partitions/all-glass/home/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-home-framed",
+      "destination": "/catalog/partitions/framed/single/home/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-home-framed/",
+      "destination": "/catalog/partitions/framed/single/home/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-home-sliding",
+      "destination": "/catalog/partitions/all-glass/home/sliding/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-home-sliding/",
+      "destination": "/catalog/partitions/all-glass/home/sliding/slide",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-office-clear",
+      "destination": "/catalog/partitions/all-glass/office/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-office-clear/",
+      "destination": "/catalog/partitions/all-glass/office/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-office-framed",
+      "destination": "/catalog/partitions/framed/single/office/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/partition-office-framed/",
+      "destination": "/catalog/partitions/framed/single/office/fixed/line",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-mezzanine",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-mezzanine/stairs-railings-mezzanine-points/stairs-railings-mezzanine-points-with-handrail/stairs-railings-mezzanine-points-with-handrail-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-mezzanine/",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-mezzanine/stairs-railings-mezzanine-points/stairs-railings-mezzanine-points-with-handrail/stairs-railings-mezzanine-points-with-handrail-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-outdoor",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-outdoor/stairs-railings-outdoor-profile/stairs-railings-outdoor-profile-with-handrail/stairs-railings-outdoor-profile-with-handrail-metal/stairs-railings-outdoor-profile-with-handrail-metal-top-mount",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-outdoor/",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-outdoor/stairs-railings-outdoor-profile/stairs-railings-outdoor-profile-with-handrail/stairs-railings-outdoor-profile-with-handrail-metal/stairs-railings-outdoor-profile-with-handrail-metal-top-mount",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-second-light",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-second-light/stairs-railings-second-light-points/stairs-railings-second-light-points-with-handrail/stairs-railings-second-light-points-with-handrail-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-second-light/",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-second-light/stairs-railings-second-light-points/stairs-railings-second-light-points-with-handrail/stairs-railings-second-light-points-with-handrail-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-stairs-points",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-stair-flight/stairs-railings-stair-flight-points/stairs-railings-stair-flight-points-with-handrail/stairs-railings-stair-flight-points-with-handrail-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-stairs-points/",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-stair-flight/stairs-railings-stair-flight-points/stairs-railings-stair-flight-points-with-handrail/stairs-railings-stair-flight-points-with-handrail-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-stairs-posts",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-stair-flight/stairs-railings-stair-flight-posts/stairs-railings-stair-flight-posts-with-handrail/stairs-railings-stair-flight-posts-with-handrail-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-stairs-posts/",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-stair-flight/stairs-railings-stair-flight-posts/stairs-railings-stair-flight-posts-with-handrail/stairs-railings-stair-flight-posts-with-handrail-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-stairs-profile",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-stair-flight/stairs-railings-stair-flight-profile/stairs-railings-stair-flight-profile-with-handrail/stairs-railings-stair-flight-profile-with-handrail-metal/stairs-railings-stair-flight-profile-with-handrail-metal-top-mount",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/railing-stairs-profile/",
+      "destination": "/catalog/stairs/stairs-railings/stairs-railings-stair-flight/stairs-railings-stair-flight-profile/stairs-railings-stair-flight-profile-with-handrail/stairs-railings-stair-flight-profile-with-handrail-metal/stairs-railings-stair-flight-profile-with-handrail-metal-top-mount",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/shower-corner-swing",
+      "destination": "/catalog/showers/showers-corner/showers-corner-door/showers-corner-door-two-sides",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/shower-corner-swing/",
+      "destination": "/catalog/showers/showers-corner/showers-corner-door/showers-corner-door-two-sides",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/shower-fixed-screen",
+      "destination": "/catalog/showers/showers-open/showers-open-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/shower-fixed-screen/",
+      "destination": "/catalog/showers/showers-open/showers-open-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/shower-niche-sliding",
+      "destination": "/catalog/showers/showers-sliding/showers-niche-sliding/showers-niche-sliding-single",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/shower-niche-sliding/",
+      "destination": "/catalog/showers/showers-sliding/showers-niche-sliding/showers-niche-sliding-single",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/shower-niche-swing",
+      "destination": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-doors/showers-niche-swing-doors-single",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/shower-niche-swing/",
+      "destination": "/catalog/showers/showers-niche/showers-niche-swing/showers-niche-swing-doors/showers-niche-swing-doors-single",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/stairs-floating-glass",
+      "destination": "/catalog/stairs/stairs-complete/stairs-complete-floating/stairs-complete-floating-glass-rail",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/stairs-floating-glass/",
+      "destination": "/catalog/stairs/stairs-complete/stairs-complete-floating/stairs-complete-floating-glass-rail",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/stairs-glass-steps-parts",
+      "destination": "/catalog/stairs/stairs-glass-steps/stairs-glass-steps-individual/stairs-glass-steps-individual-rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/stairs-glass-steps-parts/",
+      "destination": "/catalog/stairs/stairs-glass-steps/stairs-glass-steps-individual/stairs-glass-steps-individual-rectangular",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/stairs-metal-glass-railing",
+      "destination": "/catalog/stairs/stairs-complete/stairs-complete-metal-rail/stairs-complete-metal-rail-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/stairs-metal-glass-railing/",
+      "destination": "/catalog/stairs/stairs-complete/stairs-complete-metal-rail/stairs-complete-metal-rail-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/stairs-metal-glass-steps",
+      "destination": "/catalog/stairs/stairs-complete/stairs-complete-metal-steps/stairs-complete-metal-steps-straight",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution/stairs-metal-glass-steps/",
+      "destination": "/catalog/stairs/stairs-complete/stairs-complete-metal-steps/stairs-complete-metal-steps-straight",
+      "statusCode": 301
+    }
   ]
 }

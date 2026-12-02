@@ -3,7 +3,10 @@ export const BLUE_ACTION_SELECTOR = [
   '.project-hero .project-actions .write-atelier.hc-trigger',
   '#catalogue.vg-clouds .vg-clouds__all-link',
   '.vg-section-action:not(.vg-section-action--secondary)',
-  '.vg-nav-heading .vg-nav-open'
+  '.vg-nav-heading .vg-nav-open',
+  '#main[data-vg-choice] .category-contact',
+  '#main[data-vg-choice] .choice-project-invite > .btn',
+  '#main[data-vg-family] .selection-footer > .btn'
 ].join(', ');
 
 const mounted = new WeakMap();

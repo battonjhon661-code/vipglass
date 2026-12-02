@@ -1053,7 +1053,7 @@ export const hardwareRealAssets = {
     ],
     "finishes": {
       "chrome": {
-        "src": "./assets/hardware-real/pauli-magnetic-wall-hinge.jpg",
+        "src": "./assets/hardware-real/pauli-magnetic-wall-hinge.webp",
         "width": 600,
         "height": 600,
         "photoFinishId": "chrome",
@@ -1071,7 +1071,7 @@ export const hardwareRealAssets = {
     ],
     "finishes": {
       "chrome": {
-        "src": "./assets/hardware-real/pauli-magnetic-glass-hinge.jpg",
+        "src": "./assets/hardware-real/pauli-magnetic-glass-hinge.webp",
         "width": 600,
         "height": 600,
         "photoFinishId": "chrome",
@@ -1087,7 +1087,7 @@ export const hardwareRealAssets = {
     ],
     "finishes": {
       "stainless-brushed": {
-        "src": "./assets/hardware-real/pauli-standoff.jpg",
+        "src": "./assets/hardware-real/pauli-standoff.webp",
         "width": 600,
         "height": 600,
         "photoFinishId": "stainless-brushed",
@@ -1103,7 +1103,7 @@ export const hardwareRealAssets = {
     ],
     "finishes": {
       "stainless-brushed": {
-        "src": "./assets/hardware-real/canopy-support-rod.jpg",
+        "src": "./assets/hardware-real/canopy-support-rod.webp",
         "width": 1000,
         "height": 1000,
         "photoFinishId": "stainless-brushed",
@@ -1193,7 +1193,7 @@ export const hardwareRealAssets = {
     "kind": "supplier-catalogue",
     "finishes": {
       "stainless-brushed": {
-        "src": "./assets/hardware-real/canopy-wall-glass-mount.jpg",
+        "src": "./assets/hardware-real/canopy-wall-glass-mount.webp",
         "width": 426,
         "height": 308,
         "photoFinishId": "stainless-brushed",
@@ -1211,7 +1211,7 @@ export const hardwareRealAssets = {
     "kind": "supplier-catalogue",
     "finishes": {
       "stainless-brushed": {
-        "src": "./assets/hardware-real/canopy-rod-glass-mount.jpg",
+        "src": "./assets/hardware-real/canopy-rod-glass-mount.webp",
         "width": 544,
         "height": 646,
         "photoFinishId": "stainless-brushed",
@@ -1229,7 +1229,7 @@ export const hardwareRealAssets = {
     "kind": "supplier-catalogue",
     "finishes": {
       "stainless-brushed": {
-        "src": "./assets/hardware-real/canopy-rod-wall-mount.jpg",
+        "src": "./assets/hardware-real/canopy-rod-wall-mount.webp",
         "width": 543,
         "height": 475,
         "photoFinishId": "stainless-brushed",

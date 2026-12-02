@@ -142,6 +142,17 @@
   object-position: center;
 }
 
+#main .vg-inner-stage-image--incoming {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 420ms ease-in-out;
+  pointer-events: none;
+}
+#main .vg-inner-stage-image--incoming.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  #main .vg-inner-stage-image--incoming { transition: none; }
+}
+
 #main .vg-inner-stage-caption {
   position: static;
   display: block;
@@ -590,4 +601,88 @@
 @media (prefers-reduced-motion: reduce) {
   #main .vg-inner-primary,
   #main .vg-inner-card-photo {transition: none}
+}
+
+/* A more deliberate ending for every guided product family. */
+#main .vg-inner-support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 34px;
+  margin: 45px 0 0;
+  padding: 27px 30px;
+  border: 1px solid #bed0fc;
+  border-left: 4px solid #2855de;
+  border-radius: 20px;
+  background: #eaf0ff;
+  color: #172541;
+  box-shadow: 0 8px 26px rgb(34 70 150 / 6%);
+}
+#main .vg-inner-support-copy h2 { margin: 0 0 5px; font: 650 clamp(22px, 1.8vw, 28px)/1.18 Manrope, Arial, sans-serif; letter-spacing: -.04em; }
+#main .vg-inner-support-copy p { margin: 0; color: #576986; font: 450 15px/1.5 Manrope, Arial, sans-serif; }
+#main .vg-inner-support-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; flex: none; }
+#main .vg-inner-support-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 20px; border-radius: 12px; font: 700 14px/1.35 Manrope, Arial, sans-serif; text-decoration: none; }
+#main .vg-inner-support .vg-inner-contact { margin: 0; border: 1px solid #2855de; background: linear-gradient(115deg, #6d8ef0, #2855de 70%); color: #fff; box-shadow: 0 6px 16px rgb(40 85 222 / 23%); }
+#main .vg-inner-support .vg-inner-contact:hover { background: #2046bf; }
+#main .vg-inner-support .vg-inner-support-secondary { border: 1px solid #aec4f5; background: #fff; color: #24416b; }
+#main .vg-inner-support .vg-inner-support-secondary:hover { background: #f7f9ff; }
+
+#main[data-vg-family] > .vg-inner-content { padding-top: clamp(52px, 5vw, 78px); }
+#main .vg-inner-directory { overflow: hidden; border: 0; border-radius: 23px; background: #111d2b; box-shadow: 0 14px 36px rgb(17 29 43 / 9%); }
+#main .vg-inner-directory-summary { min-height: 100px; padding: 25px 31px; color: #fff; font-size: clamp(23px, 2.2vw, 32px); font-weight: 580; letter-spacing: -.045em; }
+#main .vg-inner-directory-summary::after { content: "+"; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgb(255 255 255 / 48%); border-radius: 50%; color: #fff; font-size: 24px; font-weight: 350; line-height: 1; }
+#main .vg-inner-directory[open] > .vg-inner-directory-summary::after { content: "−"; }
+#main .vg-inner-directory-body { padding: 29px; border: 1px solid #e1e6eb; border-top: 0; border-radius: 0 0 23px 23px; background: #fff; }
+
+#main[data-vg-family] > .vg-inner-content > .choice-help { margin-top: 24px; overflow: hidden; border: 0; border-radius: 22px; background: #f2f5f7; }
+#main[data-vg-family] > .vg-inner-content > .choice-help > summary { min-height: 88px; padding: 23px 28px; color: #17212d; font-size: clamp(21px, 1.8vw, 27px); font-weight: 600; letter-spacing: -.035em; }
+#main[data-vg-family] > .vg-inner-content > .choice-help > summary > span { display: grid; place-items: center; width: 38px; height: 38px; margin-left: auto; border: 1px solid #bdc9d2; border-radius: 50%; background: #fff; color: #17212d; font-size: 22px; font-weight: 400; }
+#main[data-vg-family] > .vg-inner-content > .choice-help[open] > summary > span { transform: rotate(45deg); }
+#main[data-vg-family] > .vg-inner-content > .choice-help .choice-help-body { padding: 0 28px 28px; }
+#main[data-vg-family] > .vg-inner-content > .choice-help .consideration-grid { gap: 12px; }
+#main[data-vg-family] > .vg-inner-content > .choice-help .consideration-grid article { min-width: 0; padding: 21px; border: 1px solid #dfe6ea; border-radius: 15px; background: #fff; }
+
+#main[data-vg-family] > .vg-inner-content > .selection-footer { align-items: center; margin-top: 24px; padding: 24px 27px; border: 1px solid #e3e8ec; border-radius: 20px; background: #fbfcfd; }
+#main[data-vg-family] > .vg-inner-content > .selection-footer > p { max-width: 38ch; color: #24313d; font-size: 17px; font-weight: 590; line-height: 1.4; }
+#main[data-vg-family] > .vg-inner-content > .selection-footer > .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 20px; border: 1px solid #c9d4db; border-radius: 12px; background: #fff; color: #192b3a; box-shadow: none; font-size: 14px; font-weight: 650; text-decoration: none; }
+#main[data-vg-family] > .vg-inner-content > .selection-footer > .btn:hover { border-color: #7794ab; background: #f5f9fc; }
+
+#main[data-vg-family] > .vg-inner-content > .ff-other { margin-top: 72px; padding-top: 34px; border-top: 1px solid #dce3e8; }
+#main[data-vg-family] > .vg-inner-content > .ff-other h2 { margin-bottom: 25px; font-size: clamp(32px, 3.2vw, 48px); }
+#main[data-vg-family] > .vg-inner-content > .ff-other .ff-family-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+#main[data-vg-family] > .vg-inner-content > .ff-other .ff-family-links a { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 110px; padding: 20px; border: 1px solid #e0e5e9; border-radius: 17px; background: #f5f7f8; color: #18212b; font-size: 17px; font-weight: 610; line-height: 1.25; text-decoration: none; }
+#main[data-vg-family] > .vg-inner-content > .ff-other .ff-family-links a::after { content: "↗"; flex: none; color: #547196; font-size: 23px; font-weight: 400; line-height: 1; }
+#main[data-vg-family] > .vg-inner-content > .ff-other .ff-family-links a:hover { border-color: #9db8d1; background: #eaf1f8; }
+#main[data-vg-family] > .vg-inner-content > .ff-other .selection-map { margin-top: 17px; color: #244bc1; font-weight: 650; }
+
+#main[data-vg-family] > .vg-inner-content > .ff-other > .selection-map { display: none; }
+#main[data-vg-family] > .vg-inner-content > .selection-footer {
+  border: 1px solid #bed0fc; border-left: 4px solid #2855de;
+  background: #eaf0ff; box-shadow: 0 8px 26px rgb(34 70 150 / 6%);
+}
+#main[data-vg-family] > .vg-inner-content > .selection-footer > p { max-width: 46ch; color: #172541; font-size: clamp(19px, 1.6vw, 23px); font-weight: 650; }
+#main[data-vg-family] > .vg-inner-content > .selection-footer > .btn.clear {
+  min-height: 52px; border-color: #2855de; background: linear-gradient(115deg, #6d8ef0, #2855de 70%);
+  color: #fff; box-shadow: 0 6px 16px rgb(40 85 222 / 23%); font-weight: 700;
+}
+#main[data-vg-family] > .vg-inner-content > .selection-footer > .btn.clear:hover { border-color: #2046bf; background: #2046bf; color: #fff; }
+
+@media (max-width: 900px) {
+  body.vg-internal-page #main[data-section] { padding-top: max(72px, calc(env(safe-area-inset-top, 0px) + 64px)); }
+  #main[data-vg-family] .vg-inner-catalogue { padding-top: 20px; }
+  #main .vg-inner-support { align-items: flex-start; flex-direction: column; padding: 23px; }
+  #main .vg-inner-support-actions { width: 100%; }
+}
+@media (max-width: 600px) {
+  #main .vg-inner-support-actions { display: grid; grid-template-columns: 1fr; }
+  #main .vg-inner-directory-summary { min-height: 78px; padding: 19px; font-size: 22px; }
+  #main .vg-inner-directory-summary::after { width: 33px; height: 33px; font-size: 20px; }
+  #main .vg-inner-directory-body { padding: 17px; }
+  #main[data-vg-family] > .vg-inner-content > .choice-help > summary { min-height: 74px; padding: 18px; font-size: 20px; }
+  #main[data-vg-family] > .vg-inner-content > .choice-help .choice-help-body { padding: 0 18px 20px; }
+  #main[data-vg-family] > .vg-inner-content > .selection-footer { padding: 20px; }
+  #main[data-vg-family] > .vg-inner-content > .selection-footer > .btn { width: 100%; }
+  #main[data-vg-family] > .vg-inner-content > .ff-other { margin-top: 55px; }
+  #main[data-vg-family] > .vg-inner-content > .ff-other .ff-family-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main[data-vg-family] > .vg-inner-content > .ff-other .ff-family-links a { min-height: 105px; padding: 15px; font-size: 15px; }
 }

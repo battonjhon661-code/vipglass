@@ -2,7 +2,6 @@
 import {cp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {extractMedia} from './extract-media.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'dist');
@@ -24,8 +23,6 @@ const indexing = process.env.SITE_ALLOW_INDEXING === '1'
   && !['localhost', '127.0.0.1', '[::1]'].includes(destination.hostname);
 
 await rm(output, {recursive: true, force: true});
-await extractMedia({manifestPath: path.join(root, 'media', 'media-manifest.json'), outputDir: output});
-// Editable files in dist may override the verified base media library.
 await cp(source, output, {recursive: true});
 const textTypes = new Set(['.html', '.css', '.mjs', '.js', '.json', '.xml', '.txt', '.svg']);
 let files = 0;

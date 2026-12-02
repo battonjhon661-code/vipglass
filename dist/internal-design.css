@@ -558,3 +558,52 @@ body.vg-internal-page .vg-footer :is(p, a) { line-height: 1.55; }
     transition: none;
   }
 }
+
+/* Shared treatment for every nested category branch. */
+body.vg-internal-page #main[data-vg-choice] .choice-branch-stage [data-category-actions] > .category-contact {
+  border: 1px solid #2855de;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #6d8ef0, #2855de 70%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(40 85 222 / 23%);
+}
+body.vg-internal-page #main[data-vg-choice] .choice-branch-stage [data-category-actions] > .category-contact:hover { background: #2046bf; color: #fff; }
+body.vg-internal-page #main[data-vg-choice] .choice-project-invite {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px 30px;
+  margin: 32px 0 0; padding: 27px 30px; border: 1px solid #bed0fc;
+  border-left: 4px solid #2855de; border-radius: 20px;
+  background: #eaf0ff; color: #172541;
+  box-shadow: 0 8px 26px rgb(34 70 150 / 6%);
+}
+body.vg-internal-page #main[data-vg-choice] .choice-project-invite h2 { margin: 0 0 5px; font: 650 clamp(22px, 1.8vw, 28px)/1.18 Manrope,Arial,sans-serif; letter-spacing: -.04em; }
+body.vg-internal-page #main[data-vg-choice] .choice-project-invite p { margin: 0; color: #576986; font: 450 15px/1.5 Manrope,Arial,sans-serif; }
+body.vg-internal-page #main[data-vg-choice] .choice-project-invite > .btn.clear {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-height: 52px; padding: 12px 20px; border: 1px solid #2855de;
+  border-radius: 12px; background: linear-gradient(115deg, #6d8ef0, #2855de 70%);
+  color: #fff; box-shadow: 0 6px 16px rgb(40 85 222 / 23%);
+  font: 700 14px/1.35 Manrope,Arial,sans-serif; text-decoration: none;
+}
+body.vg-internal-page #main[data-vg-choice] .choice-project-invite > .btn.clear:hover { background: #2046bf; color: #fff; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq { margin-top: 40px; padding: 26px 30px; border-radius: 20px; background: #f2f5f7; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-intro { margin-bottom: 13px; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-intro .eyebrow { color: #607087; font-size: 12px; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq h2 { margin: 5px 0 0; font: 650 clamp(23px,2vw,30px)/1.2 Manrope,Arial,sans-serif; letter-spacing: -.04em; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-items details { border-top: 1px solid #d5dee6; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-items summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 0; cursor: pointer; list-style: none; font-size: 16px; line-height: 1.45; font-weight: 600; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-items summary::-webkit-details-marker { display: none; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-items summary::after { content: none; display: none; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-items summary span { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1px solid #c5d1db; border-radius: 50%; background: #fff; font-size: 19px; font-weight: 400; }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-items details[open] summary span { transform: rotate(45deg); }
+body.vg-internal-page #main[data-vg-choice] .choice-faq-items p { max-width: 76ch; margin: -4px 38px 20px 0; padding-top: 0; color: #4a5b6d; font-size: 15px; line-height: 1.6; }
+
+/* Lift the linked card as one surface without moving its neighbours. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.vg-internal-page #main :is(.choice-card,.vg-inner-card,.ff-family-links a,.partition-entry-card,.directory-group-heading,.portfolio-card,.resource-card) { transition: transform 230ms ease, box-shadow 230ms ease; transform-origin: center; }
+  body.vg-internal-page #main :is(.choice-card,.vg-inner-card,.ff-family-links a,.partition-entry-card,.directory-group-heading,.portfolio-card,.resource-card):is(:hover,:focus-visible) { position: relative; z-index: 2; transform: scale(1.018); box-shadow: 0 14px 28px rgb(20 37 58 / 13%); }
+}
+@media (max-width: 620px) {
+  body.vg-internal-page #main[data-vg-choice] .choice-project-invite { display: block; padding: 22px; }
+  body.vg-internal-page #main[data-vg-choice] .choice-project-invite > .btn.clear { width: 100%; margin-top: 18px; }
+  body.vg-internal-page #main[data-vg-choice] .choice-faq { padding: 21px; }
+}

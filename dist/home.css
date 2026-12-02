@@ -1061,7 +1061,7 @@
 
 /* VIP Glass: interior studio edition */
 
-.brand-mark{flex:none;width:1.65em;height:.8em;background:url("/atelier-media/mark.png") no-repeat center 18% / 108% auto;filter:grayscale(1) contrast(3);mix-blend-mode:multiply}
+.brand-mark{flex:none;width:1.65em;height:.8em;background:url("/atelier-media/mark.webp") no-repeat center 18% / 108% auto;filter:grayscale(1) contrast(3);mix-blend-mode:multiply}
 
 .arrow{position:relative;display:inline-block;flex:none;width:13px;height:13px;transition:transform .23s var(--ease)}
 

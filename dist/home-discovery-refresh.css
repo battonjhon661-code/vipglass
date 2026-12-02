@@ -98,38 +98,38 @@
    Their outline is static; positional transforms still belong to the cloud. */
 #catalogue.vg-clouds .vg-clouds__chip {
   border: 1.25px solid transparent;
-  color: #17375f;
+  color: #555d66;
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(110deg, #a8bedc 0%, #d3e0ef 24%, #6f93c6 47%, #c4d5eb 70%, #9ab6dc 100%) border-box;
+    linear-gradient(110deg, #c4cbd1 0%, #e1e5e8 24%, #aeb7bf 47%, #d7dce0 70%, #bbc3ca 100%) border-box;
   background-size: 100% 100%, 230% 100%;
   background-position: 0 0, 50% 0;
   background-repeat: no-repeat;
-  box-shadow: 0 3px 10px rgb(33 65 111 / .09), 0 1px 3px rgb(33 65 111 / .045);
+  box-shadow: 0 3px 10px rgb(48 56 64 / .09), 0 1px 3px rgb(48 56 64 / .045);
   font-weight: 630;
 }
 
 @media (hover: hover) and (pointer: fine) {
   #catalogue.vg-clouds .vg-clouds__chip:hover {
-    color: #102d58;
+    color: #3f4852;
     background:
-      linear-gradient(#f6f9ff, #f6f9ff) padding-box,
-      linear-gradient(110deg, #7296c8 0%, #c0d3ed 24%, #4e77b5 47%, #abc4e6 70%, #6d94c9 100%) border-box;
+      linear-gradient(#f3f5f6, #f3f5f6) padding-box,
+      linear-gradient(110deg, #aab3bb 0%, #d4d9dd 24%, #939ea8 47%, #c6cdd3 70%, #a6afb8 100%) border-box;
     background-size: 100% 100%, 230% 100%;
-    box-shadow: 0 4px 13px rgb(33 65 111 / .14), 0 1px 3px rgb(33 65 111 / .06);
+    box-shadow: 0 4px 13px rgb(48 56 64 / .14), 0 1px 3px rgb(48 56 64 / .06);
   }
 }
 
 #catalogue.vg-clouds .vg-clouds__chip:focus-visible {
   outline: 3px solid #244bc1;
   outline-offset: 4px;
-  color: #102d58;
-  box-shadow: 0 3px 12px rgb(33 65 111 / .12);
+  color: #3f4852;
+  box-shadow: 0 3px 12px rgb(48 56 64 / .12);
 }
 
 #catalogue.vg-clouds .vg-clouds__chip:active {
-  color: #102d58;
-  box-shadow: 0 1px 5px rgb(33 65 111 / .12);
+  color: #303840;
+  box-shadow: 0 1px 5px rgb(48 56 64 / .12);
 }
 
 /* Touch uses the existing tap-to-open control; chip destinations remain links. */

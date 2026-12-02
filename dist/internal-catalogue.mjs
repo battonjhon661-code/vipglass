@@ -190,18 +190,66 @@ export function renderInternalCatalogue(family) {
       </div>
     </section>
     ${moreMarkup(data)}
-    <p class="vg-inner-support">Нужна помощь с выбором? <a class="vg-inner-contact" href="https://t.me/VGRUSTA" target="_blank" rel="noopener">Обсудить проект</a></p>
+    <aside class="vg-inner-support" aria-label="Помощь с выбором">
+      <div class="vg-inner-support-copy"><h2>Нужна помощь с выбором?</h2><p>Подберём размеры и исполнение под ваше пространство.</p></div>
+      <div class="vg-inner-support-actions"><a class="vg-inner-contact" href="https://t.me/VGRUSTA" target="_blank" rel="noopener">Обсудить мой проект</a><a class="vg-inner-support-secondary" href="${escape(data.root.path)}#vg-inner-directory-${family}" data-scroll="vg-inner-directory-${family}">Все варианты</a></div>
+    </aside>
   </div>`;
 }
 
-function updateChoice(view, node) {
+const imageTransitions = new WeakMap();
+
+function updateChoice(view, node, animate = false) {
   const asset = media(node);
   const image = view.querySelector('.vg-inner-stage-image');
   if (image) {
-    if (image.getAttribute('src') !== asset.src) image.setAttribute('src', asset.src);
-    image.setAttribute('alt', asset.alt);
-    image.setAttribute('width', String(asset.width));
-    image.setAttribute('height', String(asset.height));
+    let transition = imageTransitions.get(image);
+    if (!transition) {
+      transition = {revision: 0, overlay: null, timer: null};
+      imageTransitions.set(image, transition);
+    }
+    const revision = ++transition.revision;
+    if (transition.overlay) {
+      if (Number(getComputedStyle(transition.overlay).opacity) >= .5) image.src = transition.overlay.src;
+      transition.overlay.remove();
+      transition.overlay = null;
+      clearTimeout(transition.timer);
+    }
+    const setImage = () => {
+      image.src = asset.src;
+      image.alt = asset.alt;
+      image.width = asset.width;
+      image.height = asset.height;
+    };
+    if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches || image.getAttribute('src') === asset.src) {
+      setImage();
+    } else {
+      const next = new Image();
+      next.src = asset.src;
+      next.decode().catch(() => {}).then(() => {
+        if (transition.revision !== revision || !image.isConnected) return;
+        if (!next.naturalWidth) { setImage(); return; }
+        const overlay = image.cloneNode(false);
+        overlay.src = asset.src;
+        overlay.alt = '';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.classList.add('vg-inner-stage-image--incoming');
+        image.after(overlay);
+        transition.overlay = overlay;
+        const finish = () => {
+          if (transition.revision !== revision || transition.overlay !== overlay) return;
+          setImage();
+          overlay.remove();
+          transition.overlay = null;
+          clearTimeout(transition.timer);
+        };
+        overlay.addEventListener('transitionend', finish, {once: true});
+        transition.timer = setTimeout(finish, 550);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (transition.revision === revision) overlay.classList.add('is-visible');
+        }));
+      });
+    }
   }
   for (const link of view.querySelectorAll('.vg-inner-stage-link, .vg-inner-primary')) {
     link.setAttribute('href', node.path);
@@ -227,7 +275,7 @@ function bindChooser(view, data) {
     const input = event.target;
     if (!input?.matches?.('.vg-inner-radio') || !input.checked) return;
     const choice = byPath.get(input.value);
-    if (choice) updateChoice(view, choice);
+    if (choice) updateChoice(view, choice, true);
   });
   // Keep the native details and all original subtype links. This shortcut only
   // opens their wrapper; the site's existing data-scroll handler does the scroll.
@@ -244,6 +292,7 @@ function preserveDirectory(page, family) {
   page.classList.add('vg-inner-content');
   page.querySelector(':scope > .ff-section-title')?.remove();
   page.querySelector(':scope > .ff-filter')?.classList.add('vg-inner-filter');
+  page.querySelector(':scope > .ff-other > .selection-map')?.remove();
   if (page.querySelector(':scope > .vg-inner-directory')) return;
   const groups = [...page.querySelectorAll(':scope > .catalog-directory, :scope > .choice-grid, :scope > .ff-root-gallery, :scope > .shower-catalog-layout, :scope > .partition-entry-grid, :scope > .partition-directory')];
   if (!groups.length) return;

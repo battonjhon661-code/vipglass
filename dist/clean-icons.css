@@ -15,12 +15,12 @@
 .vg-nav-host .vg-nav-step:enabled:hover { text-decoration: underline; }
 .vg-nav-host .vg-nav-toggle i { display: none; }
 .vg-nav-host .vg-nav-toggle::after {
-  content: "+";
+  content: none;
   font-size: 17px;
   line-height: 1;
   font-weight: 400;
 }
-.vg-nav-host .vg-nav-toggle[aria-expanded="true"]::after { content: "−"; }
+.vg-nav-host .vg-nav-toggle[aria-expanded="true"]::after { content: "×"; }
 .fit-directory nav a { grid-template-columns: clamp(42px, 4.35vw, 80px) 1fr; }
 .fit-directory nav i, .vcatalog-picker-field > span { display: none; }
 .study-frame .compare-rule > span { width: 24px; height: 36px; justify-content: center; }

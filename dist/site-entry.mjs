@@ -1,6 +1,8 @@
 // The editorial homepage is already rendered. Load the catalogue engine when
 // its search or navigation is requested, or immediately on a catalogue URL.
 import {mountStudioHome,rememberStudioHome} from './home-lifecycle.mjs?v=blue-actions-1';
+import './faq-motion.mjs?v=polish-v9';
+import './partners-tabs.mjs?v=polish-v10';
 
 const main = document.getElementById('main');
 document.addEventListener('click', event => {
@@ -29,7 +31,7 @@ document.addEventListener('click', event => {
 });
 const initialHome = location.pathname === '/' && !location.hash.startsWith('#/');
 if (!initialHome || !main.hasAttribute('data-studio-ssr')) {
-  await import('./app.mjs?v=blue-actions-1');
+  await import('./app.mjs?v=polish-v8');
 } else {
   mountStudioHome(main);
   try {
@@ -44,7 +46,7 @@ if (!initialHome || !main.hasAttribute('data-studio-ssr')) {
     pending = true;
     try {
       rememberStudioHome();
-      await import('./app.mjs?v=blue-actions-1');
+      await import('./app.mjs?v=polish-v8');
       events.abort();
       button?.click();
     } finally {

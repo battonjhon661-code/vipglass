@@ -78,7 +78,7 @@ function showHardwareExamples(section) {
     partitions: ['glass-u-profile-satin.webp', 'П-образный профиль для фиксации стекла'],
     doors: ['sliding-door-handle-black.webp', 'Ручка раздвижной стеклянной двери'],
     stairs: ['railing-standoff-stainless-brushed.webp', 'Точечное крепление стеклянного ограждения'],
-    canopies: ['canopy-support-rod.jpg', 'Опорная тяга стеклянного козырька']
+    canopies: ['canopy-support-rod.webp', 'Опорная тяга стеклянного козырька']
   };
   for (const card of section.querySelectorAll(':scope > .choice-grid > a')) {
     const url = new URL(card.href);

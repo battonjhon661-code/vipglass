@@ -1,12 +1,12 @@
-import './blue-action-motion.mjs?v=blue-actions-1';
-import {mountNavigation} from './atelier-nav.mjs?v=blue-actions-1';
+import './blue-action-motion.mjs?v=polish-v7';
+import {mountNavigation} from './atelier-nav.mjs?v=polish-v8';
 import {stylePage} from './atelier.mjs?v=blue-actions-1';
-import {enhanceInternalCatalogue} from './internal-catalogue.mjs?v=blue-actions-1';
+import {enhanceInternalCatalogue} from './internal-catalogue.mjs?v=polish-v7';
 import {studioMarkup} from './home-markup.mjs?v=blue-actions-1';
 import {mountStudioHome,leaveStudioHome} from './home-lifecycle.mjs?v=blue-actions-1';
 import { categories, solutions, sourceNotes, materialPolicy } from './catalog.mjs?v=blue-actions-1';
 import { catalogRoots, catalogNodes, nodesByPath, rootById, firstLeafBySolution, nodeTrail, solutionForNode, variantNote, searchCatalog } from './catalog-tree.mjs?v=blue-actions-1';
-import { createCatalogUI } from './catalog-ui.mjs?v=blue-actions-1';
+import { createCatalogUI } from './catalog-ui.mjs?v=polish-v7';
 import { photoMarkup, mediaForNode, mediaAssets } from './catalog-media.mjs?v=blue-actions-1';
 import {resourceNodes,resourceByPath,servicesRoot,materialsRoot,materialNodes,materialLeaves,serviceNodes,hardware,hardwareById,hardwareApplications,hardwareFor,hardwareTypeByPath,hardwareTypesFor,searchResources,resourcePhoto,resourceNote,hardwareNote,normalizeMaterialFilterParams} from './resource-catalog.mjs?v=blue-actions-1';
 import {createResourceUI} from './resource-ui.mjs?v=blue-actions-1';

@@ -625,3 +625,35 @@
     background:var(--vg-fallback); -webkit-backdrop-filter:none; backdrop-filter:none;
   }
 }
+
+/* Solid, legible controls on the partition and shower photographs. */
+.room-study[data-fitting] :is(.vgp-ready .vgp-dock,.vgp-ready .study-legend span,.vgp-ready .compare-rule span,.vg-shower .vgs-finish,.vg-shower .vgs-models) {
+  --vg-fill: #fff;
+  --vg-fallback: #fff;
+  background: #fff;
+  background-image: none;
+  border-color: #d7dce2;
+  box-shadow: 0 3px 14px rgb(15 25 37 / .15);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.vgp-ready .vgp-dock::before,
+.vg-shower :is(.vgs-finish,.vgs-models)::before { display: none; }
+.vgp-ready .vgp-options button { background: #fff; }
+
+/* Switch between complete fitting scenes as a single quiet crossfade. */
+#room .fitting-panel:not([hidden]) { view-transition-name: fitting-scene; }
+::view-transition-old(fitting-scene),
+::view-transition-new(fitting-scene) { animation-duration: 460ms; animation-timing-function: ease-in-out; }
+::view-transition-old(fitting-scene) { animation-name: fitting-fade-out; }
+::view-transition-new(fitting-scene) { animation-name: fitting-fade-in; }
+@keyframes fitting-fade-out { to { opacity: 0; } }
+@keyframes fitting-fade-in { from { opacity: 0; } }
+.fitting-panel--entering { animation: fitting-fade-in 460ms ease-in-out both; }
+.fitting-tabs button { transition: background-color 200ms ease, color 200ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(fitting-scene),
+  ::view-transition-new(fitting-scene),
+  .fitting-panel--entering { animation-duration: .01ms; }
+  .fitting-tabs button { transition: none; }
+}
