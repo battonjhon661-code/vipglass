@@ -949,6 +949,13 @@ main > .vg-nav-host:has(+ .project-hero) {
 <link rel="stylesheet" href="/mobile-redesign.css?v=mobile-4">
 <link rel="stylesheet" href="/partners-tabs.css?v=polish-v10">
 <style>
+#catalogue.vg-clouds .vg-clouds__heading{
+  grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;
+  row-gap:clamp(6px,.65vw,12px);
+}
+#catalogue.vg-clouds .vg-clouds__heading-title{font-size:clamp(36px,4.7vw,90px)}
+#catalogue.vg-clouds .vg-clouds__intro{max-width:none;text-wrap:balance}
+@media(max-width:340px){#catalogue.vg-clouds .vg-clouds__intro{font-size:14px}}
 #catalogue [data-cloud-family="mirrors"]{--tile-photo:url("/atelier-media/tiles-mirrors.webp");--tile-base:#233940}
 #catalogue [data-cloud-family="showers"]{--tile-photo:url("/atelier-media/tiles-showers.webp");--tile-base:#17362c}
 #catalogue [data-cloud-family="partitions"]{--tile-photo:url("/atelier-media/tiles-partitions.webp");--tile-base:#50352c}
@@ -1126,8 +1133,7 @@ main > .vg-nav-host:has(+ .project-hero) {
     <section id="catalogue" class="vg-clouds" aria-labelledby="catalogue-title">
   <header class="vg-clouds__heading">
     <h2 id="catalogue-title" class="vg-clouds__heading-title">Продукция.</h2>
-    <p class="vg-clouds__intro">Изделия из стекла и зеркал на заказ — по Вашим размерам и проекту.</p>
-    <a class="vg-clouds__all-link" href="/catalog">Вся продукция</a>
+    <p class="vg-clouds__intro">Изделия из стекла и зеркал на заказ&nbsp;— по Вашим размерам и проекту.</p>
   </header>
   <div class="vg-clouds__catalog"><div class="vg-clouds__grid">
 <article id="catalogue-mirrors" class="vg-clouds__cloud" data-cloud-family="mirrors" data-title="Зеркала" data-open="false" aria-labelledby="catalogue-mirrors-title">
