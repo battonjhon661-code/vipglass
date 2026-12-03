@@ -1130,7 +1130,10 @@ main > .project-hero::after{
 #ideas .vg-ideas__caption h2{max-width:min(47%,16ch);line-height:1.06}
 #ideas .vg-ideas__intro{max-width:min(44%,55ch);text-wrap:balance}
 #ideas .vg-ideas__controls{width:calc(100% - 32px);margin-inline:auto}
-@media(min-width:961px){#ideas .vg-ideas__caption{margin-bottom:28px}}
+@media(min-width:901px){
+  #ideas .vg-ideas__controls{margin-top:clamp(24px,2vw,36px);align-items:center}
+  #ideas .vg-ideas__categories{transform:none}
+}
 @media(max-width:760px){
   #ideas .vg-ideas__caption{background-position:left 36px,right 36px;background-size:19% auto}
   #ideas .vg-ideas__caption h2{max-width:62%;font-size:clamp(25px,7.4vw,42px)}
