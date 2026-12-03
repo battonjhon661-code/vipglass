@@ -79,22 +79,23 @@ export function mountCatalogClouds(section) {
   }, { signal });
 
   for (const [cloud, current] of state) {
-    cloud.addEventListener('pointerenter', event => {
+    const cover = cloud.querySelector('.vg-clouds__cover');
+    cover.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
       current.hovered = true;
       render();
     }, { signal });
-    cloud.addEventListener('pointerleave', () => {
+    cover.addEventListener('pointerleave', () => {
       current.hovered = false;
       render();
     }, { signal });
-    cloud.addEventListener('focusin', () => {
+    cover.addEventListener('focusin', () => {
       current.keyboard = lastInput === 'keyboard';
       render();
     }, { signal });
-    cloud.addEventListener('focusout', () => {
+    cover.addEventListener('focusout', () => {
       queueMicrotask(() => {
-        if (!signal.aborted && !cloud.contains(document.activeElement)) {
+        if (!signal.aborted && !cover.contains(document.activeElement)) {
           current.keyboard = false;
           render();
         }
