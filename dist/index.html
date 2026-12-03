@@ -1002,6 +1002,11 @@ main > .vg-nav-host:has(+ .project-hero) {
 @container vg-clouds-card (max-width:300px){
   #catalogue.vg-clouds .vg-clouds__cover .vg-clouds__enter{padding-inline:2px;letter-spacing:-.025em}
 }
+/* Set the space once at these section boundaries. */
+.project-hero + #catalogue.vg-clouds{padding-top:clamp(6px,.55vw,8px)}
+#ideas.vg-ideas,#optics.material-exhibit #about{padding-bottom:0}
+#ideas + #materials.vg-material-choices,
+#optics + #hardware.fittings{margin-top:clamp(48px,5vw,88px)}
 </style>
 </head>
 <body id="top">
