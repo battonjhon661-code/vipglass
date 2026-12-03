@@ -923,6 +923,41 @@ main > .vg-nav-host:has(+ .project-hero) {
 <link rel="stylesheet" href="/blue-action-motion.css?v=polish-v7">
 <link rel="stylesheet" href="/mobile-redesign.css?v=mobile-4">
 <link rel="stylesheet" href="/partners-tabs.css?v=polish-v10">
+<style>
+#catalogue.vg-clouds .vg-clouds__subcategories .vg-clouds__chip {
+  --thumb:clamp(32px,10.6cqw,46px);
+  width:max-content;gap:6px;padding:4px 9px 4px 4px;min-height:44px;
+  border:1px solid #c9cdd1;border-radius:12px;background:#fff;color:#202326;
+  box-shadow:0 4px 10px #18212b14,0 1px 3px #18212b0c;
+  font-size:clamp(13px,3.6cqw,15px);font-weight:630;
+  letter-spacing:-.02em;white-space:normal;
+}
+#catalogue .vg-clouds__chip img{
+  display:block;flex:none;width:var(--thumb);height:var(--thumb);
+  border-radius:7px;object-fit:cover;background:#f3f5f7;
+}
+#catalogue.vg-clouds .vg-clouds__subcategories .vg-clouds__chip:is(:hover,:focus-visible,:active){
+  border-color:#202326;box-shadow:0 5px 14px #18212b26;
+}
+#catalogue .vg-clouds__chip--bottom-left,
+#catalogue .vg-clouds__chip--bottom-right{top:92%;--ty:1.2cqw}
+@media(min-width:761px){
+  #catalogue .vg-clouds__grid{column-gap:64px}
+  #catalogue .vg-clouds__chip--left{top:39%;--anchor-x:calc(-100% - 4px);--tx:-1.7cqw}
+  #catalogue .vg-clouds__chip--right{top:55%;--anchor-x:4px;--tx:1.7cqw}
+  #catalogue .vg-clouds__chip--bottom-left{left:46%;--anchor-x:-100%}
+  #catalogue .vg-clouds__chip--bottom-right{left:49%;--anchor-x:0%}
+}
+@media(max-width:760px){
+  #catalogue .vg-clouds__cloud{min-height:500px}
+  #catalogue .vg-clouds__chip--top{--ty:-1cqw}
+  #catalogue .vg-clouds__chip--left,#catalogue .vg-clouds__chip--bottom-left{left:48%;--anchor-x:-100%;--tx:0cqw}
+  #catalogue .vg-clouds__chip--right,#catalogue .vg-clouds__chip--bottom-right{left:51%;--anchor-x:0%;--tx:0cqw}
+}
+@container vg-clouds-card (max-width:300px){
+  #catalogue.vg-clouds .vg-clouds__cover .vg-clouds__enter{padding-inline:2px;letter-spacing:-.025em}
+}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#title">К содержанию</a>
@@ -1050,11 +1085,11 @@ main > .vg-nav-host:has(+ .project-hero) {
       </a>
       <button type="button" class="vg-clouds__expand" aria-pressed="false" aria-label="Раскрыть фотоколлаж «Зеркала»"><span class="vg-clouds__expand-symbol" aria-hidden="true"></span></button>
     </div>
-    <nav class="vg-clouds__subcategories" aria-label="Подкатегории: Зеркала"><a class="vg-clouds__chip vg-clouds__chip--top" href="/catalog/mirrors/with-light" aria-label="Открыть раздел: Зеркала: С подсветкой"><span class="vg-clouds__chip-name">С подсветкой</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--left" href="/catalog/mirrors/framed" aria-label="Открыть раздел: Зеркала: В раме"><span class="vg-clouds__chip-name">В раме</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--right" href="/catalog/mirrors/frameless" aria-label="Открыть раздел: Зеркала: Без рамы"><span class="vg-clouds__chip-name">Без рамы</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--bottom-left" href="/catalog/mirrors/panels" aria-label="Открыть раздел: Зеркала: Панно"><span class="vg-clouds__chip-name">Панно</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--bottom-right" href="/catalog/mirrors/pivot" aria-label="Открыть раздел: Зеркала: Поворотные"><span class="vg-clouds__chip-name">Поворотные</span></a></nav>
+    <nav class="vg-clouds__subcategories" aria-label="Подкатегории: Зеркала"><a class="vg-clouds__chip vg-clouds__chip--top" href="/catalog/mirrors/with-light" aria-label="Открыть раздел: Зеркала: С подсветкой"><img src="/assets/interiors/mirror-backlit-round-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">С подсветкой</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--left" href="/catalog/mirrors/framed" aria-label="Открыть раздел: Зеркала: В раме"><img src="/assets/interiors/mirror-baguette-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">В раме</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--right" href="/catalog/mirrors/frameless" aria-label="Открыть раздел: Зеркала: Без рамы"><img src="/assets/interiors/mirror-frameless-round-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Без рамы</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--bottom-left" href="/catalog/mirrors/panels" aria-label="Открыть раздел: Зеркала: Панно"><img src="/assets/interiors/mirror-panel-bevel-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Панно</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--bottom-right" href="/catalog/mirrors/pivot" aria-label="Открыть раздел: Зеркала: Поворотные"><img src="/assets/interiors/mirror-pivot-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Поворотные</span></a></nav>
   </div>
 </article>
 <article id="catalogue-showers" class="vg-clouds__cloud" data-cloud-family="showers" data-title="Душевые" data-open="false" aria-labelledby="catalogue-showers-title">
@@ -1067,11 +1102,11 @@ main > .vg-nav-host:has(+ .project-hero) {
       </a>
       <button type="button" class="vg-clouds__expand" aria-pressed="false" aria-label="Раскрыть фотоколлаж «Душевые»"><span class="vg-clouds__expand-symbol" aria-hidden="true"></span></button>
     </div>
-    <nav class="vg-clouds__subcategories" aria-label="Подкатегории: Душевые"><a class="vg-clouds__chip vg-clouds__chip--top" href="/catalog/showers/showers-sliding" aria-label="Открыть раздел: Душевые: Раздвижные"><span class="vg-clouds__chip-name">Раздвижные</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--left" href="/catalog/showers/showers-niche" aria-label="Открыть раздел: Душевые: В нише"><span class="vg-clouds__chip-name">В нише</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--right" href="/catalog/showers/showers-corner" aria-label="Открыть раздел: Душевые: Угловые"><span class="vg-clouds__chip-name">Угловые</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--bottom-left" href="/catalog/showers/showers-open" aria-label="Открыть раздел: Душевые: Walk-in"><span class="vg-clouds__chip-name">Walk-in</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--bottom-right" href="/catalog/showers/showers-tub" aria-label="Открыть раздел: Душевые: На ванну"><span class="vg-clouds__chip-name">На ванну</span></a></nav>
+    <nav class="vg-clouds__subcategories" aria-label="Подкатегории: Душевые"><a class="vg-clouds__chip vg-clouds__chip--top" href="/catalog/showers/showers-sliding" aria-label="Открыть раздел: Душевые: Раздвижные"><img src="/assets/interiors/shower-corner-sliding-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Раздвижные</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--left" href="/catalog/showers/showers-niche" aria-label="Открыть раздел: Душевые: В нише"><img src="/assets/interiors/shower-niche-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">В нише</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--right" href="/catalog/showers/showers-corner" aria-label="Открыть раздел: Душевые: Угловые"><img src="/assets/interiors/shower-corner-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Угловые</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--bottom-left" href="/catalog/showers/showers-open" aria-label="Открыть раздел: Душевые: Walk-in"><img src="/assets/interiors/shower-open-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Walk-in</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--bottom-right" href="/catalog/showers/showers-tub" aria-label="Открыть раздел: Душевые: На ванну"><img src="/assets/interiors/shower-tub-screen-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">На ванну</span></a></nav>
   </div>
 </article>
 <article id="catalogue-partitions" class="vg-clouds__cloud" data-cloud-family="partitions" data-title="Перегородки" data-open="false" aria-labelledby="catalogue-partitions-title">
@@ -1084,10 +1119,10 @@ main > .vg-nav-host:has(+ .project-hero) {
       </a>
       <button type="button" class="vg-clouds__expand" aria-pressed="false" aria-label="Раскрыть фотоколлаж «Перегородки»"><span class="vg-clouds__expand-symbol" aria-hidden="true"></span></button>
     </div>
-    <nav class="vg-clouds__subcategories" aria-label="Подкатегории: Перегородки"><a class="vg-clouds__chip vg-clouds__chip--top" href="/catalog/partitions/all-glass" aria-label="Открыть раздел: Перегородки: Цельностеклянные"><span class="vg-clouds__chip-name">Цельностеклянные</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--left" href="/catalog/partitions/loft" aria-label="Открыть раздел: Перегородки: Лофт"><span class="vg-clouds__chip-name">Лофт</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--right" href="/catalog/partitions/framed" aria-label="Открыть раздел: Перегородки: Каркасные"><span class="vg-clouds__chip-name">Каркасные</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--bottom" href="/catalog/partitions/smart" aria-label="Открыть раздел: Перегородки: SMART"><span class="vg-clouds__chip-name">SMART</span></a></nav>
+    <nav class="vg-clouds__subcategories" aria-label="Подкатегории: Перегородки"><a class="vg-clouds__chip vg-clouds__chip--top" href="/catalog/partitions/all-glass" aria-label="Открыть раздел: Перегородки: Цельностеклянные"><img src="/assets/interiors/partition-clear-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Цельностеклянные</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--left" href="/catalog/partitions/loft" aria-label="Открыть раздел: Перегородки: Лофт"><img src="/assets/interiors/partition-loft-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Лофт</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--right" href="/catalog/partitions/framed" aria-label="Открыть раздел: Перегородки: Каркасные"><img src="/assets/interiors/partition-framed-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Каркасные</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--bottom" href="/catalog/partitions/smart" aria-label="Открыть раздел: Перегородки: SMART"><img src="/assets/interiors/partition-smart-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">SMART</span></a></nav>
   </div>
 </article>
 <article id="catalogue-stairs" class="vg-clouds__cloud" data-cloud-family="stairs" data-title="Лестницы" data-open="false" aria-labelledby="catalogue-stairs-title">
@@ -1100,11 +1135,11 @@ main > .vg-nav-host:has(+ .project-hero) {
       </a>
       <button type="button" class="vg-clouds__expand" aria-pressed="false" aria-label="Раскрыть фотоколлаж «Лестницы»"><span class="vg-clouds__expand-symbol" aria-hidden="true"></span></button>
     </div>
-    <nav class="vg-clouds__subcategories" aria-label="Подкатегории: Лестницы"><a class="vg-clouds__chip vg-clouds__chip--top" href="/catalog/stairs/stairs-complete" aria-label="Открыть раздел: Лестницы: Лестницы целиком"><span class="vg-clouds__chip-name">Лестницы целиком</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--left" href="/catalog/stairs/stairs-glass-steps" aria-label="Открыть раздел: Лестницы: Ступени"><span class="vg-clouds__chip-name">Ступени</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--right" href="/catalog/stairs/stairs-railings/stairs-railings-stair-flight" aria-label="Открыть раздел: Лестницы: Ограждения"><span class="vg-clouds__chip-name">Ограждения</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--bottom-left" href="/catalog/stairs/stairs-railings/stairs-railings-second-light" aria-label="Открыть раздел: Лестницы: Второй свет"><span class="vg-clouds__chip-name">Второй свет</span></a>
-<a class="vg-clouds__chip vg-clouds__chip--bottom-right" href="/catalog/stairs/stairs-railings/stairs-railings-outdoor" aria-label="Открыть раздел: Лестницы: Для террас"><span class="vg-clouds__chip-name">Для террас</span></a></nav>
+    <nav class="vg-clouds__subcategories" aria-label="Подкатегории: Лестницы"><a class="vg-clouds__chip vg-clouds__chip--top" href="/catalog/stairs/stairs-complete" aria-label="Открыть раздел: Лестницы: Лестницы целиком"><img src="/assets/interiors/stairs-glass-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Лестницы целиком</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--left" href="/catalog/stairs/stairs-glass-steps" aria-label="Открыть раздел: Лестницы: Ступени"><img src="/assets/interiors/glass-steps-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Ступени</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--right" href="/catalog/stairs/stairs-railings/stairs-railings-stair-flight" aria-label="Открыть раздел: Лестницы: Ограждения"><img src="/assets/interiors/railing-inclined-profile-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Ограждения</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--bottom-left" href="/catalog/stairs/stairs-railings/stairs-railings-second-light" aria-label="Открыть раздел: Лестницы: Второй свет"><img src="/assets/interiors/railing-landing-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Второй свет</span></a>
+<a class="vg-clouds__chip vg-clouds__chip--bottom-right" href="/catalog/stairs/stairs-railings/stairs-railings-outdoor" aria-label="Открыть раздел: Лестницы: Для террас"><img src="/assets/interiors/railing-outdoor-480.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="vg-clouds__chip-name">Для террас</span></a></nav>
   </div>
 </article>
   </div></div>
