@@ -1124,7 +1124,7 @@ main > .project-hero::after{
               url("/vg-ideas-right-v1.webp") right center no-repeat;
 }
 #ideas .vg-ideas__caption{background:var(--ideas-art);background-size:auto 100%}
-#ideas .vg-ideas__caption h2{max-width:min(47%,16ch);line-height:1.06}
+#ideas .vg-ideas__caption h2{max-width:100%;font-size:min(4.7vw,76px);line-height:1.12;text-wrap:nowrap}
 #ideas .vg-ideas__controls{width:calc(100% - 32px);max-width:940px;margin:22px auto 0}
 #ideas .vg-ideas__center{display:grid;gap:12px;min-width:0}
 #ideas .vg-ideas__intro{margin:0 auto;text-wrap:balance;line-height:1.4}
@@ -1134,7 +1134,7 @@ main > .project-hero::after{
     grid-template-columns:1fr minmax(0,360px) 1fr;
     column-gap:clamp(14px,1.25vw,24px);align-items:center;
   }
-  #ideas .vg-ideas__categories{display:flex;transform:translateY(-8px)}
+  #ideas .vg-ideas__categories{display:flex;transform:none}
 }
 @media(min-width:761px) and (max-width:900px){
   #ideas .vg-ideas__controls{grid-template-columns:auto minmax(0,340px) auto}
@@ -1142,13 +1142,13 @@ main > .project-hero::after{
   #ideas .vg-ideas__category{flex-basis:92px;width:92px;font-size:12px}
   #ideas .vg-ideas__intro{font-size:15px}
 }
-@media(min-width:1480px){
-  #ideas .vg-ideas__header{background:var(--ideas-art);background-size:min(calc(50% - 430px),520px) auto}
+@media(min-width:1280px){
+  #ideas .vg-ideas__header{background:var(--ideas-art);background-size:min(calc(50% - 430px),440px) auto}
   #ideas .vg-ideas__caption{background:none}
 }
 @media(max-width:760px){
-  #ideas .vg-ideas__caption{background-position:left 36px,right 36px;background-size:19% auto}
-  #ideas .vg-ideas__caption h2{max-width:62%;font-size:clamp(25px,7.4vw,42px)}
+  #ideas .vg-ideas__caption{background-position:left top,right top;background-size:auto 34px}
+  #ideas .vg-ideas__caption h2{font-size:min(7.4vw,42px)}
   #ideas .vg-ideas__controls{margin-top:12px}
   #ideas .vg-ideas__intro{max-width:42ch;line-height:1.5}
 }
@@ -1516,7 +1516,7 @@ main > .project-hero::after{
   <header class="vg-ideas__header">
     <div class="vg-ideas__caption">
     <p class="vg-ideas__eyebrow">Наше портфолио</p>
-    <h2 id="ideas-title">Стекло в&nbsp;вашем<br> интерьере</h2>
+    <h2 id="ideas-title">Стекло в вашем интерьере</h2>
     </div>
     <div class="vg-ideas__controls">
       <nav class="vg-ideas__categories vg-ideas__categories--left" aria-label="Примеры зеркал и душевых">
