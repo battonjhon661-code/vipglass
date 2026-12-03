@@ -1059,6 +1059,84 @@ main > .project-hero::after{
   #catalogue.vg-clouds .vg-clouds__intro{max-width:40ch}
 }
 </style>
+<style>
+#room .room-head{position:relative}
+#room .room-model{
+  position:absolute;top:calc(50% + 38px);translate:0 -50%;
+  width:min(22%,346px);height:calc(100% + 122px);
+  padding:0;border:0;background:none;cursor:pointer;mix-blend-mode:multiply;
+}
+#room .room-model[data-show="mirror"]{left:1%}
+#room .room-model[data-show="shower"]{right:1%}
+#room .room-model img{display:block;width:100%;height:100%;object-fit:contain}
+#room .room-model:focus-visible{outline:3px solid #2855de;outline-offset:2px;border-radius:12px}
+#room:not(:has(.fitting-tabs:not([hidden]))) .room-model{display:none}
+#room .room-head .room-intro{max-width:min(640px,50%)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #room .room-model img{transition:transform .32s ease}
+  #room .room-model:hover img{transform:translateY(-4px) scale(1.025)}
+}
+@media(max-width:960px){
+  #room .room-head{display:grid;grid-template-columns:22% 56% 22%;align-items:center}
+  #room .room-head h2{grid-area:1 / 2;font-size:clamp(23px,7vw,52px)}
+  #room .room-head .room-intro{grid-area:2 / 1 / 3 / -1;max-width:42ch}
+  #room .room-model{position:static;translate:none;width:100%;height:auto;aspect-ratio:500/439}
+  #room .room-model[data-show="mirror"]{grid-area:1 / 1}
+  #room .room-model[data-show="shower"]{grid-area:1 / 3}
+}
+</style>
+<style>
+#faq.vg-faq{
+  width:100%;grid-template-columns:minmax(0,1fr);
+  gap:clamp(26px,3vw,52px);padding-top:0;border:0;
+}
+#faq .vg-faq__intro{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:min(16vw,310px);text-align:center;
+  background:url("/vg-light-left-v1.webp") left center,
+             url("/vg-light-right-v1.webp") right center;
+  background-repeat:no-repeat;background-size:min(32%,610px) auto;
+}
+#faq .vg-faq__intro h2{font-size:clamp(30px,4.25vw,82px);line-height:1.1}
+#faq .vg-faq__description{
+  max-width:min(44%,560px);margin:16px auto 24px;
+  font-size:clamp(15px,1.1vw,19px);text-wrap:balance;
+}
+#faq .vg-faq__intro .vg-section-action{width:auto;min-width:170px}
+#faq .vg-faq__list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,76px);
+  align-items:start;width:min(1440px,89%);margin-inline:auto;
+}
+#faq .vg-faq__item summary{box-sizing:border-box;min-height:82px}
+@media(max-width:760px){
+  #faq .vg-faq__intro{padding-bottom:12px;background-position:left bottom,right bottom;background-size:min(29%,135px) auto}
+  #faq .vg-faq__intro h2{font-size:clamp(29px,7vw,42px)}
+  #faq .vg-faq__description{max-width:min(90%,42ch);margin:12px auto 24px;font-size:14px}
+  #faq .vg-faq__intro .vg-section-action{min-width:0;padding-inline:16px}
+  #faq .vg-faq__list{grid-template-columns:1fr;gap:0;width:calc(100% - 32px)}
+  #faq .vg-faq__column + .vg-faq__column .vg-faq__item:first-child{border-top:0}
+  #faq .vg-faq__item summary{min-height:64px}
+}
+</style>
+<style>
+#ideas .vg-ideas__header{width:100%}
+#ideas .vg-ideas__caption{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:min(16vw,310px);
+  background:url("/vg-ideas-left-v1.webp") left center,
+             url("/vg-ideas-right-v1.webp") right center;
+  background-repeat:no-repeat;background-size:min(27%,520px) auto;
+}
+#ideas .vg-ideas__caption h2{max-width:min(47%,16ch);line-height:1.06}
+#ideas .vg-ideas__intro{max-width:min(44%,55ch);text-wrap:balance}
+#ideas .vg-ideas__controls{width:calc(100% - 32px);margin-inline:auto}
+@media(min-width:961px){#ideas .vg-ideas__caption{margin-bottom:28px}}
+@media(max-width:760px){
+  #ideas .vg-ideas__caption{background-position:left 36px,right 36px;background-size:19% auto}
+  #ideas .vg-ideas__caption h2{max-width:62%;font-size:clamp(25px,7.4vw,42px)}
+  #ideas .vg-ideas__intro{max-width:min(90%,42ch)}
+}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#title">К содержанию</a>
@@ -1251,6 +1329,8 @@ main > .project-hero::after{
 
     <section class="room-study" id="room" aria-labelledby="room-title" data-fitting>
 <header class="room-head">
+  <button type="button" class="room-model" data-show="mirror" aria-label="Примерить зеркало" aria-controls="fitting-panel-mirror"><img src="/vg-vanity-v1.webp" width="500" height="439" loading="lazy" decoding="async" alt=""></button>
+  <button type="button" class="room-model" data-show="shower" aria-label="Примерить душевую" aria-controls="fitting-panel-shower"><img src="/vg-shower-v1.webp" width="500" height="435" loading="lazy" decoding="async" alt=""></button>
   <h2 id="room-title">Примерочная.</h2>
   <p class="room-intro">Оцените варианты исполнения в интерьере. Настройте форму, фактуру и подсветку для Вашего проекта.</p>
 </header>
@@ -1418,9 +1498,11 @@ main > .project-hero::after{
 
 <section class="vg-ideas" id="ideas" aria-labelledby="ideas-title" data-ideas-wall>
   <header class="vg-ideas__header">
+    <div class="vg-ideas__caption">
     <p class="vg-ideas__eyebrow">Наше портфолио</p>
-    <h2 id="ideas-title">Стекло в вашем интерьере</h2>
+    <h2 id="ideas-title">Стекло в&nbsp;вашем<br> интерьере</h2>
     <p class="vg-ideas__intro">Зеркала, перегородки, душевые и другие конструкции — под ваше пространство.</p>
+    </div>
     <div class="vg-ideas__controls">
       <nav class="vg-ideas__categories vg-ideas__categories--left" aria-label="Примеры зеркал и душевых">
         <a class="vg-ideas__category" href="/portfolio?product=mirrors">
@@ -1747,12 +1829,12 @@ main > .project-hero::after{
 
 <section class="vg-faq" id="faq" aria-labelledby="faq-title">
   <header class="vg-faq__intro">
-    <p class="vg-faq__eyebrow">Перед заказом</p>
-    <h2 id="faq-title">Вопросы<br> и ответы.</h2>
+    <h2 id="faq-title">Вопросы и ответы.</h2>
     <p class="vg-faq__description">С чего начать, как выбрать материал и что согласовать перед изготовлением.</p>
-    <button class="vg-section-action" type="button" data-project-contact data-contact-source="faq" aria-haspopup="dialog" aria-controls="hero-contact">Задать свой вопрос</button>
+    <button class="vg-section-action" type="button" data-project-contact data-contact-source="faq" aria-haspopup="dialog" aria-controls="hero-contact">Задать вопрос</button>
   </header>
   <div class="vg-faq__list">
+    <div class="vg-faq__column">
     <details class="vg-faq__item">
       <summary><span>Что можно заказать в VIP Glass?</span><span class="vg-faq__sign" aria-hidden="true"></span></summary>
       <div class="vg-faq__answer"><p>Зеркала, душевые ограждения, перегородки, двери и другие интерьерные конструкции. Каждое изделие создаём по индивидуальному заказу — под ваше пространство, размеры и замысел.</p></div>
@@ -1769,6 +1851,8 @@ main > .project-hero::after{
       <summary><span>Можно изготовить фигурную деталь с отверстиями?</span><span class="vg-faq__sign" aria-hidden="true"></span></summary>
       <div class="vg-faq__answer"><p>Изготавливаем прямые и фигурные детали. Контур, обработку края, отверстия и вырезы под фурнитуру можно согласовать отдельно — по вашим размерам и чертежу.</p></div>
     </details>
+    </div>
+    <div class="vg-faq__column">
     <details class="vg-faq__item">
       <summary><span>Что согласуется перед изготовлением?</span><span class="vg-faq__sign" aria-hidden="true"></span></summary>
       <div class="vg-faq__answer"><p>Размеры, контуры, расположение креплений, материал и комплектация. Перед изготовлением вы утверждаете чертёж и состав заказа.</p></div>
@@ -1785,6 +1869,7 @@ main > .project-hero::after{
       <summary><span>Как определяется стоимость?</span><span class="vg-faq__sign" aria-hidden="true"></span></summary>
       <div class="vg-faq__answer"><p>Стоимость каждого изделия определяется индивидуально и отражает уровень его исполнения. Для обсуждения подготовьте фотографии, размеры, эскиз или чертёж — они помогут уточнить материал, обработку и комплектацию.</p></div>
     </details>
+    </div>
   </div>
 </section>
 
@@ -2209,5 +2294,14 @@ stage.addEventListener("touchcancel",()=>{start=null});
 <script type="module" src="/mobile-material-tabs.mjs?v=mobile-3"></script>
 <script type="module" src="/faq-motion.mjs?v=polish-v10"></script>
 <script type="module" src="/partners-tabs.mjs?v=polish-v10"></script>
+<script>
+document.querySelectorAll('#room .room-model').forEach(button => {
+  button.addEventListener('click', () => {
+    const tab = document.getElementById('fitting-tab-' + button.dataset.show);
+    tab.click();
+    tab.focus({preventScroll:true});
+  });
+});
+</script>
 </body>
 </html>
