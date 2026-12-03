@@ -949,44 +949,40 @@ main > .vg-nav-host:has(+ .project-hero) {
 <link rel="stylesheet" href="/mobile-redesign.css?v=mobile-4">
 <link rel="stylesheet" href="/partners-tabs.css?v=polish-v10">
 <style>
-#catalogue [data-cloud-family="mirrors"]{--chip-tone:58 100 132;--chip-tab:#35aff2}
-#catalogue [data-cloud-family="showers"]{--chip-tone:47 109 86;--chip-tab:#26cc86}
-#catalogue [data-cloud-family="partitions"]{--chip-tone:161 75 47;--chip-tab:#ff913e}
-#catalogue [data-cloud-family="stairs"]{--chip-tone:112 84 148;--chip-tab:#aa71f3}
+#catalogue [data-cloud-family="mirrors"]{--chip-tone:58 100 132;--chip-rim:#35aff2}
+#catalogue [data-cloud-family="showers"]{--chip-tone:47 109 86;--chip-rim:#26cc86}
+#catalogue [data-cloud-family="partitions"]{--chip-tone:161 75 47;--chip-rim:#ff913e}
+#catalogue [data-cloud-family="stairs"]{--chip-tone:112 84 148;--chip-rim:#aa71f3}
 #catalogue.vg-clouds .vg-clouds__subcategories .vg-clouds__chip {
   --thumb:clamp(32px,10.6cqw,46px);
-  --tab-width:clamp(6px,1.95cqw,9px);
-  --tab-side:var(--tab-width);
   position:relative;isolation:isolate;transform:none;width:100%;max-width:none;min-width:0;
   justify-content:flex-start;gap:clamp(5px,2cqw,9px);min-height:44px;
-  padding:5px 6px 5px calc(var(--tab-width) + 4px);
+  padding:5px 7px 5px 5px;
   border:none;border-radius:12px;color:#000;background:#fff;
-  box-shadow:inset var(--tab-side) 0 var(--chip-tab),0 3px 8px rgb(var(--chip-tone) / .12);
+  box-shadow:0 3px 8px rgb(var(--chip-tone) / .12);
   font-size:clamp(13px,3.6cqw,15px);font-weight:720;
   letter-spacing:-.02em;white-space:normal;
 }
 #catalogue.vg-clouds .vg-clouds__subcategories .vg-clouds__chip:nth-child(even){
-  --tab-side:calc(-1 * var(--tab-width));
-  flex-direction:row-reverse;padding-inline:8px calc(var(--tab-width) + 4px);
+  flex-direction:row-reverse;padding-inline:7px 5px;
 }
-/* Clip a rotating highlight to the white panel, inside the fixed colour tab. */
+/* Clip a rotating highlight to the perimeter of the white button. */
 #catalogue .vg-clouds__chip-rim{
-  position:absolute;inset:0 0 0 var(--tab-width);z-index:-1;
+  position:absolute;inset:0;z-index:-1;
   pointer-events:none;border-radius:inherit;overflow:hidden;
 }
-#catalogue .vg-clouds__chip:nth-child(even) .vg-clouds__chip-rim{inset:0 var(--tab-width) 0 0}
 #catalogue .vg-clouds__chip-rim::before{
   content:"";position:absolute;top:50%;left:50%;width:125%;aspect-ratio:1;
   transform:translate(-50%,-50%);
-  background-color:var(--chip-tab);
-  background-image:conic-gradient(from -20deg,#ffffff00 0deg,#ffffffcc 66deg,#ffffff00 126deg 186deg,#ffffff76 245deg,#ffffff00 305deg);
+  background-color:var(--chip-rim);
+  background-image:conic-gradient(from -20deg,#ffffff00 0deg,#fffffff0 64deg 68deg,#ffffff00 126deg 186deg,#ffffff91 245deg,#ffffff00 305deg);
 }
 #catalogue .vg-clouds__chip-rim::after{
-  content:"";position:absolute;inset:1.35px;background:#fff;border-radius:10.65px;
+  content:"";position:absolute;inset:1.65px;background:#fff;border-radius:10.35px;
 }
 @media(prefers-reduced-motion:no-preference){
-  #catalogue .vg-clouds__chip-rim::before{animation:vg-chip-shine 7s linear infinite}
-  #catalogue .vg-clouds__chip:nth-child(even) .vg-clouds__chip-rim::before{animation-delay:-1.75s}
+  #catalogue .vg-clouds__chip-rim::before{animation:vg-chip-shine 5.5s linear infinite}
+  #catalogue .vg-clouds__chip:nth-child(even) .vg-clouds__chip-rim::before{animation-delay:-1.375s}
 }
 @keyframes vg-chip-shine{to{transform:translate(-50%,-50%) rotate(1turn)}}
 #catalogue .vg-clouds__chip img{
@@ -994,7 +990,7 @@ main > .vg-nav-host:has(+ .project-hero) {
   border-radius:7px;object-fit:cover;background:#fff;
 }
 #catalogue.vg-clouds .vg-clouds__subcategories .vg-clouds__chip:is(:hover,:focus-visible,:active){
-  box-shadow:inset var(--tab-side) 0 var(--chip-tab),0 4px 12px rgb(var(--chip-tone) / .24);
+  box-shadow:0 4px 12px rgb(var(--chip-tone) / .24);
 }
 #catalogue .vg-clouds__cloud{aspect-ratio:auto}
 #catalogue .vg-clouds__scene{position:relative;padding-top:calc(98cqw + 16px)}
