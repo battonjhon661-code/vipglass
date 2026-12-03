@@ -940,17 +940,20 @@ main > .vg-nav-host:has(+ .project-hero) {
 #catalogue.vg-clouds .vg-clouds__subcategories .vg-clouds__chip:is(:hover,:focus-visible,:active){
   border-color:#202326;box-shadow:0 5px 14px #18212b26;
 }
+#catalogue .vg-clouds__cloud{aspect-ratio:auto}
+#catalogue .vg-clouds__scene{position:relative;padding-top:calc(98cqw + 16px)}
+#catalogue .vg-clouds__orbit{height:110cqw}
+#catalogue .vg-clouds__cover{top:16cqw;height:82cqw}
 #catalogue .vg-clouds__subcategories{
-  inset:0 4%;display:grid;align-items:center;
+  position:relative;inset:auto;margin-inline:4%;display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-template-rows:24% 56% 20%;column-gap:8px;
+  grid-template-rows:repeat(2,1fr);gap:8px;
 }
-#catalogue .vg-clouds__chip:nth-child(n+3){grid-row:3}
 #catalogue .vg-clouds__chip-name{min-width:0;line-height:1.18;text-align:left;overflow-wrap:anywhere}
 #catalogue.vg-clouds .vg-clouds__catalog{padding-inline:clamp(14px,3vw,60px)}
 #catalogue .vg-clouds__grid{column-gap:clamp(18px,2vw,36px)}
 @container vg-clouds-card (max-width:340px){
-  #catalogue .vg-clouds__subcategories{inset-inline:0}
+  #catalogue .vg-clouds__subcategories{margin-inline:0}
 }
 @container vg-clouds-card (max-width:300px){
   #catalogue.vg-clouds .vg-clouds__cover .vg-clouds__enter{padding-inline:2px;letter-spacing:-.025em}
