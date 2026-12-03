@@ -1044,11 +1044,6 @@ main > .project-hero::after{
 #catalogue.vg-clouds{position:relative}
 #catalogue.vg-clouds .vg-clouds__heading-title{grid-area:1 / 1}
 #catalogue.vg-clouds .vg-clouds__intro{grid-area:2 / 1;max-width:44vw}
-#catalogue.vg-clouds .vg-clouds__all-link{
-  grid-area:1 / 1 / 3 / 2;justify-self:end;align-self:center;
-  min-width:clamp(148px,12vw,228px);min-height:clamp(46px,3.35vw,64px);
-  font-size:clamp(14px,1.08vw,20px);
-}
 @media (min-width:761px) and (max-width:1150px){
   main > .project-hero{--sheet-tail:calc(9vw + 15%)}
   main > .project-hero::after{width:36vw;height:142px}
@@ -1062,9 +1057,6 @@ main > .project-hero::after{
   }
   main > .project-hero::after{width:25vw;top:calc(100% - 10px);height:77px}
   #catalogue.vg-clouds .vg-clouds__intro{max-width:40ch}
-  #catalogue.vg-clouds .vg-clouds__all-link{
-    grid-area:3 / 1;justify-self:center;margin-top:6px;
-  }
 }
 </style>
 </head>
@@ -1181,7 +1173,6 @@ main > .project-hero::after{
   <header class="vg-clouds__heading">
     <h2 id="catalogue-title" class="vg-clouds__heading-title">Продукция.</h2>
     <p class="vg-clouds__intro">Изделия из стекла и зеркал на заказ&nbsp;— по Вашим размерам и проекту.</p>
-    <a class="vg-clouds__all-link" href="/catalog">Вся продукция</a>
   </header>
   <div class="vg-clouds__catalog"><div class="vg-clouds__grid">
 <article id="catalogue-mirrors" class="vg-clouds__cloud" data-cloud-family="mirrors" data-title="Зеркала" data-open="false" aria-labelledby="catalogue-mirrors-title">
