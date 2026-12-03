@@ -1119,30 +1119,38 @@ main > .project-hero::after{
 }
 </style>
 <style>
-#ideas .vg-ideas__header{width:100%}
-#ideas .vg-ideas__caption{
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  min-height:min(16vw,310px);
-  background:url("/vg-ideas-left-v1.webp") left center,
-             url("/vg-ideas-right-v1.webp") right center;
-  background-repeat:no-repeat;background-size:min(27%,520px) auto;
+#ideas .vg-ideas__header{width:100%;
+  --ideas-art:url("/vg-ideas-left-v1.webp") left center no-repeat,
+              url("/vg-ideas-right-v1.webp") right center no-repeat;
 }
+#ideas .vg-ideas__caption{background:var(--ideas-art);background-size:auto 100%}
 #ideas .vg-ideas__caption h2{max-width:min(47%,16ch);line-height:1.06}
-#ideas .vg-ideas__intro{max-width:min(44%,55ch);text-wrap:balance}
-#ideas .vg-ideas__controls{width:calc(100% - 32px);margin-inline:auto}
-@media(min-width:901px){
-  #ideas .vg-ideas__header{--ideas-center:clamp(410px,31vw,460px)}
-  #ideas .vg-ideas__intro{max-width:calc(var(--ideas-center) - 40px)}
+#ideas .vg-ideas__controls{width:calc(100% - 32px);max-width:940px;margin:22px auto 0}
+#ideas .vg-ideas__center{display:grid;gap:12px;min-width:0}
+#ideas .vg-ideas__intro{margin:0 auto;text-wrap:balance;line-height:1.4}
+#ideas .vg-ideas__actions{grid-area:auto;margin:0}
+@media(min-width:761px){
   #ideas .vg-ideas__controls{
-    grid-template-columns:minmax(0,1fr) var(--ideas-center) minmax(0,1fr);
-    column-gap:0;align-items:center;margin-top:clamp(24px,2vw,36px);
+    grid-template-columns:1fr minmax(0,360px) 1fr;
+    column-gap:clamp(14px,1.25vw,24px);align-items:center;
   }
-  #ideas .vg-ideas__categories{transform:none}
+  #ideas .vg-ideas__categories{display:flex;transform:none}
+}
+@media(min-width:761px) and (max-width:900px){
+  #ideas .vg-ideas__controls{grid-template-columns:auto minmax(0,340px) auto}
+  #ideas .vg-ideas__categories{gap:8px}
+  #ideas .vg-ideas__category{flex-basis:92px;width:92px;font-size:12px}
+  #ideas .vg-ideas__intro{font-size:15px}
+}
+@media(min-width:1480px){
+  #ideas .vg-ideas__header{background:var(--ideas-art);background-size:min(calc(50% - 430px),520px) auto}
+  #ideas .vg-ideas__caption{background:none}
 }
 @media(max-width:760px){
   #ideas .vg-ideas__caption{background-position:left 36px,right 36px;background-size:19% auto}
   #ideas .vg-ideas__caption h2{max-width:62%;font-size:clamp(25px,7.4vw,42px)}
-  #ideas .vg-ideas__intro{max-width:min(90%,42ch)}
+  #ideas .vg-ideas__controls{margin-top:12px}
+  #ideas .vg-ideas__intro{max-width:42ch;line-height:1.5}
 }
 </style>
 </head>
@@ -1509,7 +1517,6 @@ main > .project-hero::after{
     <div class="vg-ideas__caption">
     <p class="vg-ideas__eyebrow">Наше портфолио</p>
     <h2 id="ideas-title">Стекло в&nbsp;вашем<br> интерьере</h2>
-    <p class="vg-ideas__intro">Зеркала, перегородки, душевые и другие конструкции — под ваше пространство.</p>
     </div>
     <div class="vg-ideas__controls">
       <nav class="vg-ideas__categories vg-ideas__categories--left" aria-label="Примеры зеркал и душевых">
@@ -1522,9 +1529,12 @@ main > .project-hero::after{
           <span>Душевые</span>
         </a>
       </nav>
-      <div class="vg-ideas__actions">
+      <div class="vg-ideas__center">
+        <p class="vg-ideas__intro">Зеркала, перегородки, душевые и другие конструкции — под ваше пространство.</p>
+        <div class="vg-ideas__actions">
         <a class="vg-ideas__all" href="/portfolio">Все примеры</a>
         <button class="vg-ideas__pause" type="button" aria-pressed="false" aria-label="Остановить движение изображений" hidden>Пауза</button>
+        </div>
       </div>
       <nav class="vg-ideas__categories vg-ideas__categories--right" aria-label="Примеры перегородок и дверей">
         <a class="vg-ideas__category" href="/portfolio?product=partitions">
