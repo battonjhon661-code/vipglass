@@ -860,7 +860,48 @@ main > .vg-nav-host:has(+ .project-hero) {
 </style>
 <link rel="stylesheet" href="/quick-navigation.css?v=blue-actions-1">
 <link rel="stylesheet" href="/hero-contact.css?v=blue-actions-1">
-<link rel="stylesheet" href="/about-glass.css?v=block-order-1">
+<style>
+#optics,#optics #about{scroll-margin-top:90px}
+#optics .exhibit{
+  display:grid;position:relative;width:100%;max-width:1780px;margin:auto;
+  grid-template-columns:5% 24% 42% 24% 5%;
+  grid-template-rows:auto 1fr clamp(150px,15vw,260px) 1fr auto;
+}
+.optics-heading{grid-area:1/3;text-align:center;padding-bottom:12px}
+.optics-heading p{margin:0 0 8px;color:#193da6;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.18em}
+.optics-heading h2,.optics-note h3{margin:0;font-size:clamp(19px,1.56vw,28px);line-height:1.18;letter-spacing:-.035em;font-weight:750;text-wrap:balance}
+#optics .stage{grid-area:2/1/5/-1}
+.optics-note{position:relative;z-index:2;max-width:23em;font-size:clamp(14px,1.04vw,18px);line-height:1.48}
+.optics-note::before{content:"";display:block;width:48px;height:2px;margin-bottom:15px;background:#2143b7}
+.optics-note p{margin:10px 0 0;text-wrap:pretty}
+.optics-note--place{grid-area:1/2/3;align-self:start;margin-top:26px}
+.optics-note--precision{grid-area:1/4/3;align-self:start;margin-top:26px}
+.optics-note--material{grid-area:4/2/6;align-self:end;margin-bottom:48px}
+.optics-note--mount{grid-area:4/4/6;align-self:end;margin-bottom:48px}
+#optics .shelf{grid-area:5/3;display:flex;flex-direction:column;gap:24px;width:100%;margin:0}
+#optics .choices{width:min(100%,410px)}
+#optics .reading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#optics .exhibit-actions{display:flex;flex-flow:row wrap;align-items:center;justify-content:center;gap:12px 25px}
+#optics .exhibit-primary{background:#173bb6;color:white;border:0;min-height:46px;padding:12px 22px;cursor:pointer;font-size:15px}
+#optics .exhibit-primary:hover{background:#102c8c}
+.optics-materials{color:#193da6;font-weight:650;font-size:15px;padding-block:10px}
+.optics-materials:hover{text-decoration:underline}
+@media(max-width:1050px){
+  #optics .exhibit{grid-template-columns:5% 43% 4% 43% 5%;grid-template-rows:auto}
+  .optics-heading,#optics .shelf{grid-column:2/5;grid-row:auto}
+  .optics-heading h2{font-size:clamp(23px,3vw,32px)}
+  #optics .stage{grid-column:1/-1;grid-row:auto}
+  .optics-note{grid-area:auto;grid-column:2;align-self:start;font-size:16px;margin:32px 0 0}
+  .optics-note--precision,.optics-note--mount{grid-column:4}
+  #optics .shelf{margin-top:16px}
+}
+@media(max-width:600px){
+  .optics-note{grid-column:2/5;max-width:none;margin-top:26px}
+  .optics-note::before{width:32px;margin-bottom:10px}
+  #optics .exhibit-actions{gap:6px 14px}
+  #optics .exhibit-primary{padding-inline:15px}
+}
+</style>
 <link rel="stylesheet" href="/hardware-banner.css?v=blue-actions-1">
 <link rel="stylesheet" href="/ideas-wall.css?v=polish-v9">
 <link rel="stylesheet" href="/fitting/room.css?v=polish-v6">
@@ -1211,50 +1252,7 @@ main > .vg-nav-host:has(+ .project-hero) {
 </section>
     <div class="vg-page-surface vg-page-surface--before" aria-hidden="true"></div>
 
-<section class="vg-glass" id="about" aria-labelledby="company-title">
-  <div class="vg-glass__sheet">
-    <div class="vg-glass__content">
-      <header class="vg-glass__header">
-        <p class="vg-glass__eyebrow">О компании</p>
-        <h2 class="vg-glass__title" id="company-title"><span>За пределами</span> <span>серийного производства</span></h2>
-      </header>
-      <div class="vg-glass__intro">
-        <p><strong>VIP Glass — мастерская стекла и зеркал, г. Москва.</strong> Создаём зеркала, душевые ограждения, перегородки, двери и другие интерьерные конструкции по индивидуальному заказу — под ваше пространство, размеры и замысел.</p>
-        <p>Мы не стремимся к массовой доступности, отдавая приоритет исключительному качеству, уникальности и вниманию к каждой детали. Подбираем материал, обработку и фурнитуру так, чтобы изделие точно соответствовало вашей идее.</p>
-        <p>Стоимость каждого изделия определяется индивидуально и отражает уровень его исполнения.</p>
-      </div>
-      <p class="vg-glass__mobile-lead">От замысла до монтажа. Создаём стекло и зеркала по вашим размерам — с точностью в каждой детали.</p>
-      <div class="vg-glass__mobile-benefits" aria-label="Преимущества мастерской">
-        <details open><summary><span>01</span>Индивидуальное исполнение</summary><p>Любые размеры и формы: учитываем проёмы, примыкания, отверстия и вырезы.</p></details>
-        <details><summary><span>02</span>Внимание к материалу</summary><p>Подбираем стекло, обработку кромки, фактуру и фурнитуру под ваш интерьер.</p></details>
-        <details><summary><span>03</span>Точность в деталях</summary><p>Согласуем контуры, размеры, крепления и комплектацию до изготовления.</p></details>
-        <details><summary><span>04</span>От детали до монтажа</summary><p>Изготовим деталь по чертежу или готовую конструкцию с доставкой и установкой.</p></details>
-      </div>
-      <div class="vg-glass__benefits" aria-label="Преимущества мастерской">
-        <article class="vg-glass__benefit">
-          <h3>Индивидуальное исполнение</h3>
-          <p>Не ограничиваемся стандартными размерами. Изготавливаем прямые и фигурные детали, учитываем проёмы, примыкания, отверстия и вырезы.</p>
-        </article>
-        <article class="vg-glass__benefit">
-          <h3>Внимание к материалу</h3>
-          <p>Прозрачное, осветлённое, матовое, тонированное и рифлёное стекло. Подбираем обработку кромки, фактуру и фурнитуру под ваш интерьер.</p>
-        </article>
-        <article class="vg-glass__benefit">
-          <h3>Точность в деталях</h3>
-          <p>До изготовления согласуем размеры, контуры, расположение креплений и комплектацию. Вы понимаете, каким будет изделие ещё до начала работы.</p>
-        </article>
-        <article class="vg-glass__benefit">
-          <h3>От детали до монтажа</h3>
-          <p>Можно заказать отдельную деталь по чертежу, комплект для самостоятельной сборки или готовую конструкцию с доставкой и монтажом.</p>
-        </article>
-      </div>
-      <div class="vg-glass__actions">
-        <button class="vg-glass__cta" type="button" data-project-contact aria-haspopup="dialog" aria-controls="hero-contact">Обсудить проект</button>
-        <p class="vg-glass__location"><span>г. Москва</span><span aria-hidden="true">·</span><a href="/location">Как добраться</a></p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <div class="vg-page-surface vg-page-surface--after">
 <section class="atelier-story" id="workshop" aria-labelledby="workshop-title">
@@ -1440,7 +1438,8 @@ main > .vg-nav-host:has(+ .project-hero) {
   <p class="vg-material-choices__note">Визуализации образцов. Оттенок, фактуру и состав согласуем по материалу.</p>
 </section>
 
-<section id="optics" class="viewer material-exhibit" aria-label="Как меняется стекло"><div class="exhibit">
+<section id="optics" class="viewer material-exhibit" aria-labelledby="company-title"><div class="exhibit" id="about">
+  <header class="optics-heading"><p>О компании</p><h2 id="company-title">За пределами серийного производства</h2></header>
   <section class="stage" aria-labelledby="optics-title">
     <h2 class="statement" id="optics-title"><span class="first">Сквозь</span> <span class="last">стекло.</span></h2>
     <figure class="specimen" aria-label="Визуализация образца стекла">
@@ -1460,8 +1459,15 @@ main > .vg-nav-host:has(+ .project-hero) {
       <h2>Рифленое стекло</h2>
       <p>Вертикальные рёбра разбивают контур дуги на полосы.</p>
     </div>
-    <div class="exhibit-actions"><a class="exhibit-primary" href="#materials">Все материалы </a></div>
+    <div class="exhibit-actions">
+      <button class="exhibit-primary" type="button" data-project-contact aria-haspopup="dialog" aria-controls="hero-contact">Обсудить проект</button>
+      <a class="optics-materials" href="#materials">Все материалы</a>
+    </div>
   </div>
+  <article class="optics-note optics-note--place"><h3>Мастерская в Москве</h3><p>VIP Glass создаёт зеркала, душевые ограждения, перегородки и двери по индивидуальному заказу — под ваше пространство, размеры и замысел.</p></article>
+  <article class="optics-note optics-note--precision"><h3>Точность в деталях</h3><p>Изготавливаем прямые и фигурные детали с нужными отверстиями и вырезами. До начала работы согласуем размеры, контуры, крепления и комплектацию.</p></article>
+  <article class="optics-note optics-note--material"><h3>Внимание к материалу</h3><p>Прозрачное, осветлённое, матовое, тонированное и рифлёное стекло. Подбираем фактуру, обработку кромки и фурнитуру под ваш интерьер.</p></article>
+  <article class="optics-note optics-note--mount"><h3>От детали до монтажа</h3><p>Отдельная деталь по чертежу, комплект для самостоятельной сборки или готовая конструкция с доставкой и монтажом. Стоимость рассчитывается индивидуально.</p></article>
   </div>
   </section>
 
