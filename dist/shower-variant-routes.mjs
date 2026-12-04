@@ -7,7 +7,7 @@ export function variantPath(node,typeId,glassId,finishId) {
   const query = new URLSearchParams({glass_type:typeId});
   if(glassId) query.set('glass',glassId);
   if(finishId) query.set('hardware_color',finishId);
-  return node.path+'/?'+query.toString();
+  return node.path+'?'+query.toString();
 }
 
 export function resolveShowerVariant(path, routeParams) {

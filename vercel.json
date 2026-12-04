@@ -365,13 +365,19 @@
     {
       "source": "/catalog/showers/showers-u/",
       "destination": "/catalog/showers/showers-u/index.html"
-    },
-    {
-      "source": "/catalog/showers/:path*",
-      "destination": "/catalog/showers/index.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+/index.html",
+      "destination": "/:path+",
+      "permanent": true
+    },
     {
       "source": "/catalog/canopies/profile",
       "destination": "/catalog/canopies/canopies-profile",
@@ -3402,5 +3408,17 @@
       "destination": "/catalog/stairs/stairs-complete/stairs-complete-metal-steps/stairs-complete-metal-steps-straight",
       "statusCode": 301
     }
-  ]
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noimageindex, nosnippet"
+        }
+      ]
+    }
+  ],
+  "trailingSlash": false
 }

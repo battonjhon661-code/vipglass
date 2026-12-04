@@ -19,7 +19,7 @@ if (section && 'IntersectionObserver' in window) {
   stage.className = 'vg-ideas__stage';
   stage.hidden = true;
 
-  sequences.forEach(indices => {
+  function appendColumn(indices) {
     const column = document.createElement('div');
     column.className = 'vg-ideas__column';
     const track = document.createElement('div');
@@ -38,9 +38,10 @@ if (section && 'IntersectionObserver' in window) {
     }
     column.append(track);
     stage.append(column);
-  });
+  }
   viewport.append(stage);
 
+  let nearViewport = false;
   let inView = false;
   let userPaused = false;
 
@@ -50,6 +51,10 @@ if (section && 'IntersectionObserver' in window) {
 
   const updateMode = () => {
     const animated = !reducedMotion.matches;
+    if (animated && nearViewport && !stage.childElementCount) {
+      sequences.forEach(appendColumn);
+      stage.querySelectorAll('.vg-ideas__card').forEach(card => cardObserver.observe(card));
+    }
     section.classList.toggle('is-enhanced', animated);
     originalGrid.hidden = animated;
     stage.hidden = !animated;
@@ -85,7 +90,15 @@ if (section && 'IntersectionObserver' in window) {
     });
   }, {root: viewport, threshold: [0, .35, .75, 1]});
 
-  stage.querySelectorAll('.vg-ideas__card').forEach(card => cardObserver.observe(card));
+  // The animated tracks extend well beyond their clipped window. Native
+  // lazy loading alone can fetch these offscreen clones on the first screen.
+  const proximityObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    nearViewport = true;
+    proximityObserver.disconnect();
+    updateMode();
+  }, {rootMargin: '900px 0px'});
+  proximityObserver.observe(viewport);
   document.addEventListener('visibilitychange', updateVisibility);
   reducedMotion.addEventListener('change', updateMode);
   updateMode();

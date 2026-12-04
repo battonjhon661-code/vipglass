@@ -26,11 +26,9 @@ import {resolveShowerVariant,variantPath} from './shower-variant-routes.mjs?v=bl
 import {glassVariantsFor} from './shower-variants.mjs?v=blue-actions-1';
 import {getStraightScreenState,isStraightScreenNode,isShowerProductNode} from './straight-screen-state.mjs?v=blue-actions-1';
 import {createStraightScreenUI} from './straight-screen-ui.mjs?v=blue-actions-1';
-import {straightScreenMetadata} from './straight-screen-meta.mjs?v=blue-actions-1';
 import {straightVisual} from './straight-screen-visual.mjs?v=blue-actions-1';
 import {showerVisual} from './shower-visual.mjs?v=blue-actions-1';
 import {renderShowerOrderForm} from './shower-order-form.mjs?v=blue-actions-1';
-import {showerBranchMetadata} from './shower-branch-meta.mjs?v=blue-actions-1';
 import { normalizeSearch, searchSolutions, filterSolutions, makeProjectText, makeZip } from './project-utils.mjs?v=blue-actions-1';
 import {normalizeSavedProject,retiredHardwareRoutes} from './project-state.mjs?v=blue-actions-1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -92,25 +90,53 @@ function legacyGroupNode(c,g){
 }
 function parseRoute(){const raw=location.hash?.startsWith('#/')?location.hash.slice(1):(location.pathname||'/')+(location.search||'');const [rawPath,query='']=raw.split('?'),normalized=rawPath.replace(/\/+$/,'')||'/',path=retiredHardwareRoutes[normalized]||normalized;if(path!==normalized&&window.history?.replaceState)window.history.replaceState({},'',path);return {path,parts:path.split('/').filter(Boolean),params:new URLSearchParams(path===normalized?query:'')}}
 function canonicalRoutePath(r){const variant=resolveShowerVariant(r.path,r.params);if(variant)return variant.path;const node=nodesByPath.get(r.path)||resourceByPath.get(r.path);if(node)return node.path;const [first,second,third]=r.parts;if(first==='solution')return firstLeafBySolution.get(second)?.path||r.path;if(first==='catalog'&&r.parts.length===3){const category=cats.get(second),group=category?.groups.find(x=>x.id===third);if(group)return legacyGroupNode(category,group).path;}if(first==='production'&&second==='materials')return '/materials'+(r.parts.length>2?'/'+r.parts.slice(2).join('/'):'');return r.path;}
-function routeMetadata(r,title,html){
- const straight=getStraightScreenState(r.path,r.params),showerBranch=nodesByPath.get(r.path);if(straight||showerBranch?.category==='showers'&&!showerBranch.isLeaf){const meta=straight?straightScreenMetadata(straight,{origin:location.origin||undefined}):showerBranchMetadata(showerBranch,{origin:location.origin||undefined});document.title=meta.title;const desc=$('meta[name=description]');if(desc)desc.content=meta.description;const canonical=$('link[rel=canonical]');if(canonical)canonical.href=meta.url;const schema=$('script[type="application/ld+json"]');if(schema)schema.textContent=JSON.stringify(meta.structured);return;}
+// Use the same head on a direct visit and after client-side navigation.
+// Configuration and tracking parameters never create a second search document.
+const routeHeadSelector = 'title, meta[name="description"], meta[name="robots"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"]';
+const routeHeads = new Map();
+const initialCanonical = document.head.querySelector('link[rel="canonical"]');
+const siteOrigin = initialCanonical ? new URL(initialCanonical.href).origin : location.origin;
+let activeHead = initialCanonical ? new URL(initialCanonical.href).pathname : location.pathname;
+const readHead = head => [...head.querySelectorAll(routeHeadSelector)].map(el => el.cloneNode(true));
+routeHeads.set(activeHead, readHead(document.head));
 
- const path=canonicalRoutePath(r),variant=resolveShowerVariant(path),node=nodesByPath.get(path)||resourceByPath.get(path),h=hardware.find(x=>x.path===path),app=hardwareApplications.find(x=>path==='/hardware/'+x.id),hwType=hardwareTypeByPath.get(path);
- let trail=[{path:'/',title:'Главная'}],intro='';
- if(variant){trail.push(...variant.trail);intro=variant.intro;title=variant.title;}
- else if(node){if(node.category)trail.push({path:'/catalog',title:'Продукция'});trail.push(...node.ancestors.map(p=>nodesByPath.get(p)||resourceByPath.get(p)),node);intro=node.intro||'';title=node.title;}
- else if(hwType){trail.push({path:'/hardware',title:'Фурнитура конструкций'},{path:'/hardware/'+hwType.category,title:hwType.applicationTitle},hwType);intro=hwType.intro;title=hwType.title;}
- else if(h||app){trail.push({path:'/hardware',title:'Фурнитура конструкций'},h||{...app,path});intro=(h||app).intro;title=(h||app).title;}
- else if(path!=='/'){if(path.startsWith('/portfolio/'))trail.push({path:'/portfolio',title:'Портфолио'});else if(path.startsWith('/journal/'))trail.push({path:'/journal',title:'Журнал'});else if(path.startsWith('/stories/'))trail.push({path:'/stories',title:'Истории'});else if(path.startsWith('/reels/'))trail.push({path:'/reels',title:'Рилс'});if(path==='/production/request')trail.push({path:'/production',title:'Производство'});trail.push({path,title});}
- else intro="Стеклянные перегородки, душевые, двери и зеркала по размерам проекта. Сравните материалы в одном интерьере и соберите свою конфигурацию VIP Glass.";
- const labels=trail.slice(1).map(n=>n.title),parents=labels.slice(0,-1).filter(x=>x!=='Продукция');
- const appearanceFamily=variant?nodesByPath.get(variant.node.ancestors[1])?.title||'Душевые':'';
- const pageTitle='VIP Glass — '+title+(variant?' · '+appearanceFamily:parents.length?' · '+parents.reverse().join(' / '):'');
- intro=intro||String(html.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]||title).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
- const description=title+'. '+intro+(variant?' Раздел: '+appearanceFamily+'.':labels.length>1?' Раздел: '+labels.slice(0,-1).join(' / ')+'.':'');
- document.title=pageTitle;const desc=$('meta[name=description]');if(desc)desc.content=description;
- const origin=location.origin,canonical=$('link[rel=canonical]');if(canonical)canonical.href=origin+path;
- const schema=$('script[type="application/ld+json"]');if(schema)schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':(variant?.children.length||node?.children.length)?'CollectionPage':'WebPage',url:origin+path,name:title,description,inLanguage:'ru'},{'@type':'BreadcrumbList',itemListElement:trail.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.title,item:origin+x.path}))}]});
+function applyHead(nodes) {
+  for (const el of document.head.querySelectorAll(routeHeadSelector)) el.remove();
+  document.head.append(...nodes.map(el => document.importNode(el, true)));
+}
+
+async function routeMetadata(r, title) {
+  const path = canonicalRoutePath(r).split('?')[0].replace(/\/+$/, '') || '/';
+  if (path === activeHead) return;
+  activeHead = path;
+  if (routeHeads.has(path)) {
+    applyHead(routeHeads.get(path));
+    return;
+  }
+  // Do not leave another page's schema or indexing permission on screen
+  // while loading the new route, or if its response fails validation.
+  const robots = document.createElement('meta');
+  robots.name = 'robots';
+  robots.content = 'noindex,nofollow';
+  applyHead([robots]);
+  document.title = 'VIP Glass — ' + title;
+  try {
+    const target = new URL(path, location.origin);
+    if (target.origin !== location.origin) return;
+    const response = await fetch(target, {mode: 'same-origin'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const source = (await response.text()).split(/<\/head>/i, 1)[0];
+    const head = new DOMParser().parseFromString(source + '</head>', 'text/html').head;
+    if (head.querySelector('link[rel="canonical"]')?.href !== siteOrigin + path ||
+        !head.querySelector('meta[name="robots"]')) throw new Error('Unexpected page');
+    const nodes = readHead(head);
+    if (routeHeads.size >= 32) routeHeads.delete(routeHeads.keys().next().value);
+    routeHeads.set(path, nodes);
+    if (path === activeHead) applyHead(nodes);
+  } catch (error) {
+    if (path === activeHead) activeHead = null;
+    console.warn('Could not load page metadata:', path, error.message);
+  }
 }
 function cleanInternalLinks(){
  for(const a of $$('a[href^="#/"], a[href^="/catalog/showers/"][href*="/glass/"]')){
