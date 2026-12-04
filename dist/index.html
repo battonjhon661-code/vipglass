@@ -1241,7 +1241,7 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
     mask-image:linear-gradient(#000 89%,transparent 100%);
   }
   main > .project-hero .project-intro{
-    left:6.8vw;top:calc(50% + 10px);transform:translateY(-50%);
+    left:calc(6.8vw + clamp(0px, 5.2vw - 47px, 52px));top:calc(50% + 10px + clamp(5px, 3.9vw - 30px, 44px));transform:translateY(-50%);
     width:min(24vw,450px);max-width:none;text-align:left;
   }
   main > .project-hero .project-intro h1{
@@ -1252,6 +1252,13 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
     max-width:32ch;font-size:clamp(13px,.95vw,18px);line-height:1.4;margin-top:12px;
   }
   main > .project-hero .project-actions{justify-content:flex-start;margin-top:18px}
+  main > .project-hero .project-intro :is(h1,p){text-shadow:0 1px 5px #001831e6,0 0 14px #001831aa}
+}
+@media(min-width:901px) and (max-width:1450px){
+  main > .project-hero .project-intro .project-actions{flex-wrap:nowrap;gap:6px;margin-top:10px}
+  main > .project-hero .project-intro .project-actions :is(a,button){min-width:0!important;width:auto!important;min-height:40px!important;height:40px;padding:0 1vw!important;font-size:clamp(12px,1vw,14px)!important;white-space:nowrap}
+  main > .project-hero .project-intro .project-offer{margin-top:7px}
+  main > .project-hero .project-intro .project-origin{margin-bottom:5px}
 }
 </style>
 </head>
@@ -1350,7 +1357,7 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
       </div>
       <div class="project-intro">
         <p class="project-origin">г. Москва</p>
-        <h1 id="title" tabindex="-1">Стекло и зеркала<br>на заказ.</h1>
+        <h1 id="title" tabindex="-1">Стекло и зеркала<br> на&nbsp;заказ.</h1>
         <p class="project-offer">Изготовим по вашим размерам, подберём фурнитуру и установим.</p>
         <div class="project-actions">
           <button class="write-atelier hc-trigger" type="button" data-project-contact aria-haspopup="dialog" aria-controls="hero-contact">
