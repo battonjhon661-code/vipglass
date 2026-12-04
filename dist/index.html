@@ -684,7 +684,7 @@ dialog,input,summary{font:inherit;color:inherit}
   .atelier-story__scene{display:grid;grid-template-areas:"intro" "specimen";grid-template-columns:minmax(0,1fr);aspect-ratio:auto;min-height:0;overflow:visible;border-radius:0;background:transparent;color:var(--ink,#101113)}
   .atelier-story__copy{grid-area:intro;position:static;width:auto;padding:0 0 16px}
   .atelier-story__copy p{max-width:43ch;margin:11px 0 0}
-  .atelier-scene-link{min-height:44px;margin-top:12px;background:#171818;color:white}
+  .atelier-scene-link{min-height:44px;margin-top:14px;background:#171818;color:white}
   .atelier-scene-link:hover{background:#36383a}
   .atelier-story__photo{grid-area:specimen;position:static;aspect-ratio:1.5;overflow:hidden;border-radius:15px;z-index:auto}
   .atelier-story__photo img{position:static;object-position:56% 50%}
@@ -1232,6 +1232,27 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
   }
 }
 </style>
+<style id="mirror-dining-hero">
+@media(min-width:901px){
+  .project-hero .hero-room-picture::after{
+    display:none!important;
+    -webkit-mask-image:linear-gradient(#000 89%,transparent 100%);
+    mask-image:linear-gradient(#000 89%,transparent 100%);
+  }
+  main > .project-hero .project-intro{
+    left:6.8vw;top:calc(50% + 10px);transform:translateY(-50%);
+    width:min(24vw,450px);max-width:none;text-align:left;
+  }
+  main > .project-hero .project-intro h1{
+    font-size:clamp(27px,2.52vw,48px);line-height:1.04;letter-spacing:-.055em;
+  }
+  main > .project-hero .project-origin{font-size:clamp(12px,.8vw,15px);margin-bottom:10px}
+  main > .project-hero .project-intro .project-offer{
+    max-width:32ch;font-size:clamp(13px,.95vw,18px);line-height:1.4;margin-top:12px;
+  }
+  main > .project-hero .project-actions{justify-content:flex-start;margin-top:18px}
+}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#title">К содержанию</a>
@@ -1322,12 +1343,13 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
       <div class="hero-scene">
         <picture class="hero-room-picture">
           <source media="(max-width: 900px)" srcset="/atelier-media/river-sky-close-1.webp" width="1352" height="600">
+          <source media="(min-width: 901px)" srcset="/atelier-media/hero-mirror-combined.webp" width="1905" height="616">
           <img class="hero-room-photo" src="/atelier-media/river-sky-1.webp" width="2172" height="724" alt="Визуализация гостиной с видом на Москву-реку. Слева — стеклянная перегородка, за синим диваном — прозрачное ограждение, справа — подвесное зеркало с отражением лестницы." fetchpriority="high">
         </picture>
       </div>
       <div class="project-intro">
         <p class="project-origin">г. Москва</p>
-        <h1 id="title" tabindex="-1">Стекло<br> и зеркала<br> на заказ.</h1>
+        <h1 id="title" tabindex="-1">Стекло и зеркала<br>на заказ.</h1>
         <p class="project-offer">Изготовим по вашим размерам, подберём фурнитуру и установим.</p>
         <div class="project-actions">
           <button class="write-atelier hc-trigger" type="button" data-project-contact aria-haspopup="dialog" aria-controls="hero-contact">
