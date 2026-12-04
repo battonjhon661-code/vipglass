@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="vip-glass-build" content="mobile-v4">
-  <link rel="preload" as="image" href="/atelier-media/penthouse-day-1.webp" media="(min-width: 901px)" fetchpriority="high">
-  <link rel="preload" as="image" href="/atelier-media/penthouse-day-close-1.webp" media="(max-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/atelier-media/river-sky-1.webp" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/atelier-media/river-sky-close-1.webp" media="(max-width: 900px)" fetchpriority="high">
   <link rel="preload" as="font" href="/atelier-media/manrope-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta name="description" content="VIP Glass, мастерская стекла и зеркал, г. Москва. Зеркала, душевые, перегородки, двери, лестницы и козырьки по размерам вашего пространства. Подбор материала, фурнитуры и обработка по чертежам.">
   <title>VIP Glass — стекло и зеркала по вашему размеру</title>
@@ -341,7 +341,7 @@ dialog,input,summary{font:inherit;color:inherit}
   min-height:44px;display:inline-flex;align-items:center;gap:0;white-space:nowrap;color:white;
   text-shadow:0 1px 4px #0e1013;font-size:13px;font-weight:640;letter-spacing:-.015em
 }
-.mark-mirror{--x:39%;--y:39%}.mark-partition{--x:61%;--y:57%}.mark-rail{--x:91%;--y:45%;flex-direction:row-reverse;transform:translate(calc(-100% + 12px),-50%)}
+.mark-mirror{--x:89%;--y:34%}.mark-partition{--x:33%;--y:45%}.mark-rail{--x:75.7%;--y:58%;flex-direction:row-reverse;transform:translate(calc(-100% + 12px),-50%)}
 .hero-mark span:last-child{padding:5px 8px;background:#1b1d20dc;border-radius:0 20px 20px 0}
 .mark-rail span:last-child{border-radius:20px 0 0 20px}
 .mark-dot{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:25px;height:25px;margin-right:-2px;border:1px solid #fff;border-radius:50%;background:#f7f9fc;color:#15171a;text-shadow:none;font:18px/1 Arial,sans-serif;box-shadow:0 1px 8px #1c1e2126;transition:transform .2s ease}
@@ -1152,13 +1152,27 @@ main > .project-hero::after{
   #ideas .vg-ideas__intro{max-width:42ch;line-height:1.5}
 }
 </style>
-<style id="penthouse-day">
-main > .project-hero, main > .project-hero .hero-scene {background:#f3efe9;color:#181b20}
-main > .project-hero .project-intro :is(h1,p){color:#181b20;text-shadow:none;opacity:1}
+<style id="river-sky">
+.project-hero .hero-room-picture{
+  display:block;position:absolute;inset:0;
+  --fade:linear-gradient(to bottom,#000 78%,rgba(0,0,0,.97) 81%,rgba(0,0,0,.82) 85%,rgba(0,0,0,.5) 89%,rgba(0,0,0,.18) 94%,rgba(0,0,0,.03) 98%,transparent);
+  -webkit-mask-image:var(--fade);mask-image:var(--fade)
+}
+.project-hero .mark-mirror{flex-direction:row-reverse;transform:translate(calc(-100% + 12px),-50%)}
+.project-hero .mark-mirror span:last-child{border-radius:20px 0 0 20px}
+.project-hero .mark-mirror .mark-dot{margin:0 0 0 -2px}
+@media(min-width:901px){
+  main > .project-hero{--hero-ink:#fff}
+  main > .project-hero .project-intro h1{font-size:min(4.65vw,9.5svh,94px)}
+  main > .project-hero .project-intro .project-offer{max-width:min(23vw,33ch);text-wrap:balance}
+}
+
+main > .project-hero, main > .project-hero .hero-scene {background:#fff;color:#181b20;box-shadow:none;border-bottom-left-radius:0;border-bottom-right-radius:0}
+main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text-shadow:none;opacity:1}
 .project-hero :is(a,button):focus-visible {outline:3px solid #2448b8;outline-offset:3px}
 @media(min-width:901px){
-  main > .project-hero .hero-scene{--photo-x:44%;height:clamp(min(36vw,440px), min(36vw,69svh,100svh - 220px),700px)}
-  .project-hero .hero-room-picture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.23),rgba(255,255,255,.19) 22%,transparent 33%)}
+  main > .project-hero .hero-scene{--photo-x:31%;height:clamp(min(36vw,440px), min(36vw,69svh,100svh - 220px),700px)}
+  .project-hero .hero-room-picture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,29,60,.73),rgba(3,30,62,.65) 21%,transparent 34%)}
   .project-hero .hero-products{z-index:2;pointer-events:none}
   .project-hero .hero-mark{pointer-events:auto}
 }
@@ -1180,12 +1194,12 @@ main > .project-hero .project-intro :is(h1,p){color:#181b20;text-shadow:none;opa
 }
 @media(max-width:900px){
   main > .project-hero{display:block;aspect-ratio:auto;min-height:0;overflow:hidden}
-  main > .project-hero .hero-scene{--photo-x:50%;height:auto;min-height:0;max-height:none;aspect-ratio:1.92;border-radius:0;box-shadow:none}
+  main > .project-hero .hero-scene{--photo-x:50%;height:auto;min-height:0;max-height:none;aspect-ratio:2.15;border-radius:0;box-shadow:none}
   main > .project-hero .project-intro{position:static;transform:none;background:none;max-width:none;padding:20px}
   main > .project-hero .project-actions .browse-works{color:#17212c;background:#fff;border:1px solid #a8b3c5}
-  .project-hero .mark-mirror{--x:13%;--y:35%}
-  .project-hero .mark-partition{--x:44%;--y:74%;margin:0}
-  .project-hero .mark-rail{--x:90%;--y:37%;margin:0}
+  .project-hero .mark-mirror{--x:88%;--y:29%}
+  .project-hero .mark-partition{--x:10%;--y:35%;margin:0}
+  .project-hero .mark-rail{--x:69%;--y:65%;margin:0}
 }
 </style>
 </head>
@@ -1277,13 +1291,13 @@ main > .project-hero .project-intro :is(h1,p){color:#181b20;text-shadow:none;opa
     <section class="project-hero" aria-labelledby="title">
       <div class="hero-scene">
         <picture class="hero-room-picture">
-          <source media="(max-width: 900px)" srcset="/atelier-media/penthouse-day-close-1.webp" width="1200" height="580">
-          <img class="hero-room-photo" src="/atelier-media/penthouse-day-1.webp" width="2172" height="724" alt="Визуализация светлого пентхауса: панорама города в настенном зеркале, раздвижная стеклянная перегородка и прозрачное ограждение лестницы." fetchpriority="high">
+          <source media="(max-width: 900px)" srcset="/atelier-media/river-sky-close-1.webp" width="1352" height="600">
+          <img class="hero-room-photo" src="/atelier-media/river-sky-1.webp" width="2172" height="724" alt="Визуализация гостиной с видом на Москву-реку. Слева — стеклянная перегородка, за синим диваном — прозрачное ограждение, справа — подвесное зеркало с отражением лестницы." fetchpriority="high">
         </picture>
         <nav class="hero-products" aria-label="Изделия в интерьере">
-          <a class="hero-mark mark-mirror" data-x=".39" data-y=".39" href="/catalog/mirrors/frameless"><span class="mark-dot" aria-hidden="true">+</span><span>Зеркало</span></a>
-          <a class="hero-mark mark-partition" data-x=".61" data-y=".57" href="/catalog/partitions"><span class="mark-dot" aria-hidden="true">+</span><span>Перегородка</span></a>
-          <a class="hero-mark mark-rail" data-x=".91" data-y=".45" href="/catalog/stairs/stairs-railings"><span class="mark-dot" aria-hidden="true">+</span><span>Ограждение</span></a>
+          <a class="hero-mark mark-mirror" data-x=".89" data-y=".34" href="/catalog/mirrors/frameless"><span class="mark-dot" aria-hidden="true">+</span><span>Зеркало</span></a>
+          <a class="hero-mark mark-partition" data-x=".33" data-y=".45" href="/catalog/partitions"><span class="mark-dot" aria-hidden="true">+</span><span>Перегородка</span></a>
+          <a class="hero-mark mark-rail" data-x=".757" data-y=".58" href="/catalog/stairs/stairs-railings"><span class="mark-dot" aria-hidden="true">+</span><span>Ограждение</span></a>
         </nav>
       </div>
       <div class="project-intro">
@@ -2208,9 +2222,9 @@ stage.addEventListener("touchcancel",()=>{start=null});
     const renderedHeight = naturalHeight * scale;
     const offsetX = (width-renderedWidth) * parseFloat(getComputedStyle(scene).getPropertyValue('--photo-x')) / 100;
     const mobilePoints = {
-      'mark-mirror': [.15, .35],
-      'mark-partition': [.44, .74],
-      'mark-rail': [.87, .37]
+      'mark-mirror': [.865, .29],
+      'mark-partition': [.112, .35],
+      'mark-rail': [.68, .65]
     };
     for (const mark of marks) {
       const point = matchMedia('(max-width: 900px)').matches
