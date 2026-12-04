@@ -1203,6 +1203,31 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
   main > .project-hero .project-intro{position:static;transform:none;background:none;max-width:none;padding:20px}
   main > .project-hero .project-actions .browse-works{color:#17212c;background:#fff;border:1px solid #a8b3c5}
 }
+
+@media(min-width:901px){
+  main > .project-hero, main > .project-hero .hero-scene{overflow:visible}
+  .project-hero .hero-room-picture{
+    --tail:min(5.8vw,110px);
+    bottom:calc(-1 * var(--tail));overflow:hidden;border-radius:inherit;pointer-events:none;
+    /* Fade the margins at the subtitle, the middle at the title. */
+    --fade:linear-gradient(#000 70%,#000e 75%,#000b 81%,#0007 87%,#0003 93%,#0001 97%,transparent),
+      radial-gradient(ellipse 50% calc(var(--tail) * 1.9) at 50% 100%,transparent 40%,#0001 47%,#0004 57%,#000a 72%,#000e 87%,#000);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
+  }
+  .project-hero .hero-room-picture .hero-room-photo,
+  .project-hero .hero-room-picture::before{height:calc(100% - var(--tail))}
+  /* Match the exact crop at the join and extend only the floor reflections. */
+  .project-hero .hero-room-picture::before{
+    content:"";position:absolute;inset:0;
+    background:url("/atelier-media/river-sky-1.webp") var(--photo-x) 50% / cover no-repeat;
+    transform-origin:center 89%;transform:scaleY(2.85);
+    clip-path:inset(88% 0 0);
+  }
+  .project-hero .hero-room-photo{
+    -webkit-mask-image:linear-gradient(#000 88%,transparent 90%);
+    mask-image:linear-gradient(#000 88%,transparent 90%);
+  }
+}
 </style>
 </head>
 <body id="top">
