@@ -1083,14 +1083,13 @@ main > .project-hero::after{
 <style>
 #faq.vg-faq{
   width:100%;grid-template-columns:minmax(0,1fr);
-  gap:clamp(26px,3vw,52px);padding-top:0;border:0;
+  gap:16px;padding-top:0;border:0;
 }
 #faq .vg-faq__intro{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:min(16vw,310px);text-align:center;
-  background:url("/vg-light-left-v1.webp") left center,
-             url("/vg-light-right-v1.webp") right center;
-  background-repeat:no-repeat;background-size:min(32%,610px) auto;
+  box-sizing:border-box;min-height:min(24vw,528px);text-align:center;
+  padding: min(3.6vw,79px) 0 min(7.2vw,158px);
+  background:url("/faq-sapphire.webp") center bottom / min(100%,2200px) auto no-repeat;
 }
 #faq .vg-faq__intro h2{font-size:clamp(30px,4.25vw,82px);line-height:1.1}
 #faq .vg-faq__description{
@@ -1104,7 +1103,7 @@ main > .project-hero::after{
 }
 #faq .vg-faq__item summary{box-sizing:border-box;min-height:82px}
 @media(max-width:760px){
-  #faq .vg-faq__intro{padding-bottom:12px;background-position:left bottom,right bottom;background-size:min(29%,135px) auto}
+  #faq .vg-faq__intro{padding:0 0 14vw}
   #faq .vg-faq__intro h2{font-size:clamp(29px,7vw,42px)}
   #faq .vg-faq__description{max-width:min(90%,42ch);margin:12px auto 24px;font-size:14px}
   #faq .vg-faq__intro .vg-section-action{min-width:0;padding-inline:16px}
