@@ -999,7 +999,11 @@ main > .vg-nav-host:has(+ .project-hero) {
   #catalogue.vg-clouds .vg-clouds__cover .vg-clouds__enter{padding-inline:2px;letter-spacing:-.025em}
 }
 /* Set the space once at these section boundaries. */
-.project-hero + #catalogue.vg-clouds{padding-top:clamp(6px,.55vw,8px)}
+.project-hero + #catalogue.vg-clouds{margin-top:0;padding-top:0}
+@media(min-width:901px){
+  /* Align the capital letters with the end of the panorama's white fade. */
+  .project-hero + #catalogue.vg-clouds{position:relative;margin-top:max(-16px,-.84vw)}
+}
 #ideas.vg-ideas,#optics.material-exhibit #about{padding-bottom:0}
 #ideas + #materials.vg-material-choices,
 #optics + #hardware.fittings{margin-top:clamp(48px,5vw,88px)}
