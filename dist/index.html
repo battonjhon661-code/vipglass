@@ -1203,6 +1203,14 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
   main > .project-hero .project-intro{position:static;transform:none;background:none;max-width:none;padding:20px}
   main > .project-hero .project-actions .browse-works{color:#17212c;background:#fff;border:1px solid #a8b3c5}
 }
+
+@media(min-width:901px){
+  /* The photograph remains untouched above the floor. Soften its lower side edges into white. */
+  main > .project-hero .hero-scene::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:radial-gradient(ellipse 30% 23% at 0% 100%,#fff 0%,rgba(255,255,255,.92) 28%,transparent 100%),radial-gradient(ellipse 30% 23% at 100% 100%,#fff 0%,rgba(255,255,255,.92) 28%,transparent 100%);
+  }
+}
 </style>
 </head>
 <body id="top">
