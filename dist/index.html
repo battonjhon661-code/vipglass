@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="vip-glass-build" content="mobile-v4">
-  <link rel="preload" as="image" href="/atelier-media/river-sky-1.webp" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/atelier-media/hero-mirror-coherent-v2.webp" media="(min-width: 901px)" fetchpriority="high">
   <link rel="preload" as="image" href="/atelier-media/river-sky-close-1.webp" media="(max-width: 900px)" fetchpriority="high">
   <link rel="preload" as="font" href="/atelier-media/manrope-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta name="description" content="VIP Glass, мастерская стекла и зеркал, г. Москва. Зеркала, душевые, перегородки, двери, лестницы и козырьки по размерам вашего пространства. Подбор материала, фурнитуры и обработка по чертежам.">
@@ -1233,6 +1233,7 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
 }
 </style>
 <style id="mirror-dining-hero">
+@media(min-width:901px){.project-hero .hero-room-picture::before{display:none!important}.project-hero .hero-room-picture .hero-room-photo{height:calc(100% - var(--tail))!important;-webkit-mask-image:linear-gradient(#000 70%,transparent 100%)!important;mask-image:linear-gradient(#000 70%,transparent 100%)!important}}
 @media(min-width:901px){
   .project-hero .hero-room-picture::after{
     display:none!important;
@@ -1343,7 +1344,7 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
       <div class="hero-scene">
         <picture class="hero-room-picture">
           <source media="(max-width: 900px)" srcset="/atelier-media/river-sky-close-1.webp" width="1352" height="600">
-          <source media="(min-width: 901px)" srcset="/atelier-media/hero-mirror-combined.webp" width="1905" height="616">
+          <source media="(min-width: 901px)" srcset="/atelier-media/hero-mirror-coherent-v2.webp" width="1905" height="616">
           <img class="hero-room-photo" src="/atelier-media/river-sky-1.webp" width="2172" height="724" alt="Визуализация гостиной с видом на Москву-реку. Слева — стеклянная перегородка, за синим диваном — прозрачное ограждение, справа — подвесное зеркало с отражением лестницы." fetchpriority="high">
         </picture>
       </div>
