@@ -43,6 +43,9 @@ body:has(#hero-contact[open]) .vg-floating-call { visibility: hidden; }
   70% { transform: translateY(-4px); }
   80% { transform: translateY(0); }
 }
+@media (min-width: 701px) {
+  .vg-site-footer__bottom { padding-inline-end: 82px; }
+}
 @media (max-width: 700px) {
   .vg-floating-call {
     right: max(16px, env(safe-area-inset-right));
