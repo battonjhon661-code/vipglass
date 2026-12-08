@@ -1,4 +1,4 @@
-import {createCatalogDrill} from './catalog-drill.mjs?v=gallery-menu-3';
+import {createCatalogDrill} from './catalog-drill.mjs?v=gallery-menu-4';
 
 function pageFamily() {
   if (location.pathname === '/') {
@@ -13,7 +13,7 @@ export function connectCatalogMenu(host) {
   if (!document.querySelector('link[data-internal-theme="catalog-gallery"]')) {
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = '/catalog-gallery.css?v=gallery-menu-3';
+    styles.href = '/catalog-gallery.css?v=gallery-menu-4';
     styles.dataset.internalTheme = 'catalog-gallery';
     document.head.append(styles);
   }
@@ -81,7 +81,7 @@ export function connectCatalogMenu(host) {
     if (next) {
       panel.querySelector('.vg-nav-body').scrollTop=0;
       if (selected) reveal(selected,'instant');
-      updateSteps();
+      if (selected) updateSteps();
       (selected || title).focus({preventScroll:true});
     } else {
       drill.cancel();

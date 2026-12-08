@@ -1,5 +1,5 @@
-import {renderMenuGallery} from './catalog-gallery.mjs?v=gallery-menu-3';
-import {bindGalleryDisclosures} from './catalog-gallery-disclosure.mjs?v=gallery-menu-3';
+import {renderMenuGallery} from './catalog-gallery.mjs?v=gallery-menu-4';
+import {bindGalleryDisclosures} from './catalog-gallery-disclosure.mjs?v=gallery-menu-4';
 
 const documents = new Map();
 const requests = new Map();
@@ -202,7 +202,7 @@ function catalogOverview() {
   const region = element('div', 'vg-menu-directory__content');
   directory.append(summary, region);
   overview.append(template.content, directory);
-  bindGalleryDisclosures(overview.querySelector('.vg-photo-gallery--menu'), () => menuData('overview'));
+  const closeDetails = bindGalleryDisclosures(overview.querySelector('.vg-photo-gallery--menu'), () => menuData('overview'));
 
   let pending = false;
   let loaded = false;
@@ -229,7 +229,7 @@ function catalogOverview() {
     }
   }
   directory.addEventListener('toggle', () => { if (directory.open) load(); });
-  return overview;
+  return {node: overview, reset() { closeDetails(); directory.open = false; }};
 }
 
 export function createCatalogDrill(host, onContext) {
@@ -254,6 +254,7 @@ export function createCatalogDrill(host, onContext) {
 
   let generation = 0;
   let current;
+  let overviewView;
   const overviewLink = element('button', null, 'Продукция');
   overviewLink.type = 'button';
   overviewLink.dataset.drillPath = '/catalog';
@@ -280,8 +281,12 @@ export function createCatalogDrill(host, onContext) {
     let next;
     try {
       if (overview) {
-        next = catalogOverview();
+        overviewView ??= catalogOverview();
+        next = overviewView.node;
+        // Start fetching the small index at menu open, not at the first hover.
+        Promise.resolve(menuData('overview')).catch(() => {});
       } else {
+        overviewView?.reset();
         const data = await menuData(key);
         if (ticket !== generation) return;
         next = columns(treeChildren(data, data.root), false);
@@ -305,7 +310,7 @@ export function createCatalogDrill(host, onContext) {
     pageLink.setAttribute('aria-label', overview ? 'Весь каталог продукции' : pageLink.textContent + ' «' + entry.title + '»');
     if (overview) trail.replaceChildren();
     else trail.replaceChildren(overviewLink);
-    content.replaceChildren(next);
+    if (content.firstElementChild !== next) content.replaceChildren(next);
     content.inert = false;
     content.removeAttribute('aria-busy');
     if (path) next.querySelector('button[data-drill-path="' + CSS.escape(path) + '"]')?.click();
@@ -313,5 +318,5 @@ export function createCatalogDrill(host, onContext) {
     if (focus && host.hasAttribute('data-vg-expanded')) title.focus({preventScroll: true});
   }
 
-  return {show, cancel() { ++generation; }};
+  return {show, cancel() { ++generation; overviewView?.reset(); }};
 }

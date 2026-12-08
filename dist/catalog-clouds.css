@@ -107,7 +107,7 @@
   opacity: calc(var(--alpha) * .48);
   filter: grayscale(.78) saturate(.35) brightness(1.1);
   transform: translate(-50%, -50%) rotate(var(--rot));
-  transition: transform .72s var(--vg-clouds-ease), opacity .6s ease, filter .65s ease;
+  transition: transform .72s var(--vg-clouds-ease), opacity .6s ease;
   animation: vg-clouds-drift var(--float-time, 5.5s) ease-in-out var(--float-delay, -3s) infinite alternate;
 }
 @keyframes vg-clouds-drift {
@@ -124,6 +124,11 @@
 .vg-clouds[data-page-hidden="true"] .vg-clouds__photo,
 .vg-clouds__cloud[data-offscreen="true"] .vg-clouds__photo { animation-play-state: paused; }
 .vg-clouds:not([data-ready="true"]) .vg-clouds__photo { animation: none; }
+/* Keep drift on the foreground photos; the rest still fan out on selection. */
+.vg-clouds__photo:nth-child(n + 5) { animation: none; }
+@media (max-width: 700px) {
+  .vg-clouds__photo:nth-child(n + 3) { animation: none; }
+}
 .vg-clouds__photo img {
   display: block;
   width: 100%;

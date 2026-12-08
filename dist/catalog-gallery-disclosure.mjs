@@ -138,4 +138,5 @@ export function bindGalleryDisclosures(gallery, loadOverview) {
     if (!active || !event.relatedTarget || !active.card.contains(event.target) || active.card.contains(event.relatedTarget)) return;
     if (active.pinned || !active.card.matches(':hover')) close();
   });
+  return close;
 }

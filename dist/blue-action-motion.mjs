@@ -111,17 +111,35 @@ export function mountBlueActionMotion(doc = globalThis.document) {
     }, {threshold: .01});
   }
 
+  // Photo reveals and slider labels generate frequent mutations. Only changes
+  // that can add/remove an eligible action or alter one already tracked matter.
+  const affectsTracked = target => tracked.has(target)
+    || [...tracked.keys()].some(element => target.contains(element));
+  const hasAction = node => node.nodeType === 1
+    && (node.matches(BLUE_ACTION_SELECTOR) || !!node.querySelector(BLUE_ACTION_SELECTOR));
   if (typeof view.MutationObserver === 'function') {
     mutationObserver = new view.MutationObserver(records => {
       if (destroyed) return;
-      if (records.some(record => record.attributeName === 'data-motion-paused')) syncPause();
-      scheduleSync();
+      const pauseChanged = records.some(record => record.attributeName === 'data-motion-paused');
+      if (pauseChanged) syncPause();
+      if (records.some(record => {
+        if (record.type === 'childList') {
+          return [...record.addedNodes].some(hasAction)
+            || [...record.removedNodes].some(node => node.nodeType === 1 && affectsTracked(node));
+        }
+        if (record.attributeName === 'data-motion-paused') return false;
+        if (record.attributeName === 'class' || record.attributeName.startsWith('data-vg-')) {
+          return affectsTracked(record.target) || hasAction(record.target);
+        }
+        return affectsTracked(record.target);
+      })) scheduleSync();
     });
     mutationObserver.observe(root, {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['class', 'disabled', 'aria-disabled', 'hidden', 'inert', 'aria-hidden', 'data-motion-paused']
+      attributeFilter: ['class', 'disabled', 'aria-disabled', 'hidden', 'inert', 'aria-hidden',
+        'data-motion-paused', 'data-vg-choice', 'data-vg-family']
     });
   }
 

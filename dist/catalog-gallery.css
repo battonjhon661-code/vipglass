@@ -269,7 +269,6 @@
   box-shadow: 0 12px 28px #17191c2a;
 }
 .vg-menu-family:nth-child(3n) .vg-menu-family__panel { inset-inline: auto 0; }
-.vg-menu-family:nth-child(n + 4) .vg-menu-family__panel { top: auto; bottom: calc(100% - 1px); }
 .vg-menu-family__title { margin: 0 0 6px; font-size: 15px; font-weight: 750; }
 .vg-menu-family__links ul {
   display: grid;
@@ -318,4 +317,30 @@
     width: 100%;
     max-width: none;
   }
+}
+
+/* Opening the populated drawer must not reflow the grid on every frame. */
+.vg-nav-host[data-drill-overview] .vg-nav-shell {
+  transition-property: box-shadow, border-color;
+}
+.vg-nav-host[data-drill-overview] .vg-nav-detail {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vg-nav-host[data-drill-overview][data-vg-expanded] .vg-menu-overview {
+    animation: vg-drawer-fade .18s ease-out backwards;
+  }
+  @keyframes vg-drawer-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+/* The page is behind an overlay: preserve its effects without rendering them. */
+html:has(.vg-nav-host[data-vg-expanded]) :is(.vg-clouds__photo, .vg-ideas__track, .vg-floating-call),
+html:has(.vg-nav-host[data-vg-expanded]) .vg-floating-call::before,
+html:has(.vg-nav-host[data-vg-expanded]) .vg-floating-call::after {
+  animation-play-state: paused !important;
+}
+html:has(.vg-nav-host[data-vg-expanded]) main [data-blue-action],
+html:has(.vg-nav-host[data-vg-expanded]) main [data-blue-action]::after,
+html:has(.vg-nav-host[data-vg-expanded]) #catalogue .vg-clouds__enter::after {
+  animation-play-state: paused !important;
 }

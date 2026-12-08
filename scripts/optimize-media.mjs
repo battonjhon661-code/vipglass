@@ -23,9 +23,9 @@ async function bundleStyles(html, output) {
   return html;
 }
 
-// The static wall and its animated copies share the same <img> elements.
-// Native auto-sizing accounts for both layouts and the visitor's pixel ratio.
-const sizes = 'auto, (max-width: 700px) 47vw, (min-width: 1940px) 22vw, clamp(248px, 26vw, 420px)';
+// The wall starts hidden in animated mode. An explicit width avoids choosing
+// the intrinsic full-resolution source before the grid has a layout.
+const sizes = '(max-width: 700px) 47vw, (min-width: 1940px) 22vw, clamp(248px, 26vw, 420px)';
 
 export async function optimizeMedia(output) {
   const file = path.join(output, 'index.html');
