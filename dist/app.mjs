@@ -1,7 +1,7 @@
 import './blue-action-motion.mjs?v=polish-v7';
 import {mountNavigation} from './atelier-nav.mjs?v=polish-v8';
 import {stylePage} from './atelier.mjs?v=blue-actions-1';
-import {enhanceInternalCatalogue} from './internal-catalogue.mjs?v=polish-v7';
+import {enhanceInternalCatalogue} from './internal-catalogue.mjs?v=gallery-1';
 import {studioMarkup} from './home-markup.mjs?v=blue-actions-1';
 import {mountStudioHome,leaveStudioHome} from './home-lifecycle.mjs?v=blue-actions-1';
 import { categories, solutions, sourceNotes, materialPolicy } from './catalog.mjs?v=blue-actions-1';
@@ -150,7 +150,7 @@ function navigate(url,{replace=false}={}){const path=String(url).replace(/^#/,''
 function render({scroll=true}={}){
  const r=parseRoute();routeState=r;if(r.path==='/'){location.reload();return;}if(window.history&&'scrollRestoration' in window.history)window.history.scrollRestoration=getStraightScreenState(r.path,r.params)?'manual':'auto';const [first,second,third]=r.parts;let html,title="стекло и зеркала на заказ — г. Москва";
  document.body.classList.toggle('vg-internal-page',Boolean(first));
- for(const name of ['internal-design','internal-catalogue']){
+ for(const name of ['internal-design','internal-catalogue', ...(second === 'mirrors' && !third ? ['catalog-gallery'] : [])]){
   if(!document.querySelector(`link[data-internal-theme="${name}"]`)){
    const link=document.createElement('link');link.rel='stylesheet';link.href=`/${name}.css?v=blue-actions-1`;link.dataset.internalTheme=name;document.head.append(link);
   }

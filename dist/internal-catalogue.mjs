@@ -1,3 +1,4 @@
+import {renderMirrorGallery} from './catalog-gallery.mjs?v=gallery-1';
 import {rootById} from './catalog-tree.mjs?v=blue-actions-1';
 import {mediaForNode} from './catalog-media.mjs?v=blue-actions-1';
 
@@ -164,6 +165,7 @@ function moreMarkup(data) {
  * browser enhancer. This function has no document/window dependency.
  */
 export function renderInternalCatalogue(family) {
+  if (family === 'mirrors') return renderMirrorGallery();
   const data = catalogue(family);
   if (!data) return '';
   const {copy, options} = data;
