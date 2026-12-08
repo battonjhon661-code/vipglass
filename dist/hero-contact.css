@@ -161,39 +161,53 @@ html:has(#hero-contact[open]) { overflow: hidden; }
   @keyframes hc-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes hc-shade { from { background: rgb(13 18 25 / 0); } to { background: rgb(13 18 25 / .43); } }
 }
+/* Secondary contact: a text link under the two main hero actions. */
 .project-hero .hero-call {
-  position: absolute;
-  z-index: 3;
-  right: max(12px, 2.1%);
-  bottom: max(12px, 7.5%);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: .7em;
-  padding-right: .7em;
-  height: clamp(44px, 2.85vw, 62px);
-  border-radius: .85em;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.7);
-  background: linear-gradient(165deg, #23485deb, #163448ef);
-  box-shadow: 0 8px 20px -6px #183b5359, inset 0 1px #ffffff38;
-  color: #fff;
-  font-size: clamp(16px, 1.38vw, 30px);
-  font-weight: 540;
-  letter-spacing: -.018em;
-  line-height: 1;
+  justify-self: start;
+  width: fit-content;
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 2px;
+  gap: .55em;
+  color: #17212c;
+  font: 600 clamp(14px, 1.05vw, 17px)/1.2 Manrope, Arial, sans-serif;
   white-space: nowrap;
   text-decoration: none;
+  pointer-events: auto;
 }
-.hero-call span {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  width: 2.45em;
-  background: repeating-linear-gradient(90deg, #051c3c69, #8edbff38 2px, transparent 5px),
-              linear-gradient(115deg, #235169, #07567b 55%, #143f56);
+.hero-call__number {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
 }
-.hero-call svg { width: 1.36em; height: 1.36em; }
-.project-hero a.hero-call:focus-visible { outline: 3px solid #2954df; outline-offset: 3px; }
+.hero-call svg {
+  display: block;
+  width: 1.16em;
+  height: 1.16em;
+}
+.project-hero a.hero-call:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 @media (hover: hover) {
-  .hero-call:hover span { filter: brightness(1.22); }
+  .hero-call:hover .hero-call__number { text-decoration-thickness: 2px; }
+}
+@media (min-width: 901px) {
+  .project-hero .hero-call {
+    min-height: 34px;
+    margin-top: 7px;
+    color: #fff;
+    text-shadow: 0 1px 5px #001831;
+  }
+  .hero-call svg { filter: drop-shadow(0 1px 2px #001831); }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .project-hero .hero-call {
+    grid-column: 2;
+    grid-row: 4;
+  }
 }
