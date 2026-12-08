@@ -101,11 +101,13 @@ async function loadBelowFold() {
     '#partners .vg-partners__art img',
     '#order .vg-workflow__art img'
   ].join(', '))];
-  const limit = connection?.effectiveType === '3g' ? 8 : images.length;
-  for (let index = 0; index < limit && index < images.length; index += 2) {
+  let index = 0;
+  while (index < images.length) {
     await backgroundSlot();
-    const pair = images.slice(index, Math.min(index + 2, limit));
-    await Promise.all(pair.map(warmImage));
+    const batchSize = connection?.effectiveType === '3g' ? 1 : 2;
+    const batch = images.slice(index, index + batchSize);
+    await Promise.all(batch.map(warmImage));
+    index += batchSize;
   }
 }
 
