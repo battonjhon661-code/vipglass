@@ -23,7 +23,19 @@ function tile({title, src, href, compact = false, primary = false, showArrow = f
 export function renderMenuGallery() {
   return `<nav class="vg-photo-gallery vg-photo-gallery--menu" aria-label="Разделы каталога">
   <div class="vg-photo-gallery__grid">
-${families.map(([title, image, path], i) => tile({title, src: art + image + '.webp', href: '/catalog/' + path, compact: i >= 3})).join('\n')}
+${families.map(([title, image, path], i) => `    <div class="vg-menu-family" data-family="${path}">
+      <div class="vg-menu-family__cover">
+${tile({title, src: art + image + '.webp', href: '/catalog/' + path, compact: i >= 3})}
+      <button class="vg-menu-family__toggle" type="button" aria-label="Подкатегории: ${title}" aria-expanded="false" aria-controls="vg-menu-family-${path}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      </div>
+      <div class="vg-menu-family__panel" id="vg-menu-family-${path}" hidden>
+        <p class="vg-menu-family__title">${title}</p>
+        <div class="vg-menu-family__links" data-family-links></div>
+        <a class="vg-menu-family__all" href="/catalog/${path}">В раздел «${title}»</a>
+      </div>
+    </div>`).join('\n')}
   </div>
 </nav>`;
 }

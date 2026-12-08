@@ -1,4 +1,5 @@
-import {renderMenuGallery} from './catalog-gallery.mjs?v=gallery-menu-2';
+import {renderMenuGallery} from './catalog-gallery.mjs?v=gallery-menu-3';
+import {bindGalleryDisclosures} from './catalog-gallery-disclosure.mjs?v=gallery-menu-3';
 
 const documents = new Map();
 const requests = new Map();
@@ -201,6 +202,7 @@ function catalogOverview() {
   const region = element('div', 'vg-menu-directory__content');
   directory.append(summary, region);
   overview.append(template.content, directory);
+  bindGalleryDisclosures(overview.querySelector('.vg-photo-gallery--menu'), () => menuData('overview'));
 
   let pending = false;
   let loaded = false;

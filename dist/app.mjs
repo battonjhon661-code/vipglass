@@ -1,5 +1,5 @@
 import './blue-action-motion.mjs?v=polish-v7';
-import {mountNavigation} from './atelier-nav.mjs?v=gallery-menu-2';
+import {mountNavigation} from './atelier-nav.mjs?v=gallery-menu-3';
 import {stylePage} from './atelier.mjs?v=blue-actions-1';
 import {enhanceInternalCatalogue} from './internal-catalogue.mjs?v=gallery-1';
 import {studioMarkup} from './home-markup.mjs?v=blue-actions-1';
