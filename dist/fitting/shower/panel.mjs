@@ -1,3 +1,4 @@
+import {mountSegmentMotion} from '../segment-motion.mjs?v=segments-1';
 import { mountGlassEdges } from '../glass-edge.mjs?v=blue-actions-1';
 
 const assets = '/fitting/shower/';
@@ -198,12 +199,14 @@ export function mountShower(root) {
   const toggle = select('satin');
   const slider = select('travel');
   const action = select('action');
-  const buttons = [...panel.querySelectorAll('[data-shower-model]')];
+  const modelList = panel.querySelector('.vgs-models');
+  const buttons = [...modelList.querySelectorAll('[data-shower-model]')];
   const error = panel.querySelector('.vgs-error');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const prefix = 'vg-shower-' + ++serial;
   const positions = {walkin: 0, niche: 0, corner: 0};
   let frame = 0, request = 0, setDrawing, active = panel.dataset.model, satin = false;
+  const slideModel = mountSegmentMotion(modelList, buttons, buttons.find(button => button.dataset.showerModel === active));
   let destination = null;
   const stop = () => { cancelAnimationFrame(frame); frame = 0; destination = null; };
 
@@ -265,6 +268,7 @@ export function mountShower(root) {
     plan.innerHTML = planDrawing(key,prefix + '-plan');
     setDrawing = planController(plan, scrub);
     buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.showerModel === key)));
+    slideModel(buttons.find(button => button.dataset.showerModel === key));
     reflectFinish();
     display(positions[active]);
   }
