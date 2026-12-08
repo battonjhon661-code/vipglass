@@ -3,33 +3,29 @@ const interiors = '/assets/interiors/';
 const mirrorRoot = '/catalog/mirrors';
 const arrow = '<span class="vg-photo-gallery__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span>';
 
-const home = [
-  ['mirrors', 'Зеркала', 'mirror-oval', 'mirrors'],
-  ['showers', 'Душевые', 'shower', 'showers'],
-  ['partitions', 'Перегородки', 'partition', 'partitions'],
-  ['doors', 'Двери', 'doors', 'doors'],
-  ['stairs', 'Лестницы и ограждения', 'stairs', 'stairs'],
-  ['canopies', 'Козырьки и навесы', 'canopies', 'canopies'],
+const families = [
+  ['Зеркала', 'mirror-wide', 'mirrors'],
+  ['Душевые', 'shower', 'showers'],
+  ['Перегородки', 'partition', 'partitions'],
+  ['Двери', 'doors', 'doors'],
+  ['Лестницы и ограждения', 'stairs', 'stairs'],
+  ['Козырьки и навесы', 'canopies', 'canopies'],
 ];
 
-function tile({title, src, href, id = '', compact = false, primary = false, reveal = false, showArrow = false}) {
+function tile({title, src, href, compact = false, primary = false, showArrow = false}) {
   const hasGeneratedArt = src.startsWith(art);
-  return `<a class="vg-photo-gallery__tile${compact ? ' vg-photo-gallery__tile--small' : ''}" href="${href}"${id ? ` id="${id}"` : ''}${reveal ? ' data-home-reveal' : ''}>
+  return `<a class="vg-photo-gallery__tile${compact ? ' vg-photo-gallery__tile--small' : ''}" href="${href}">
   <img src="${src}" alt=""${hasGeneratedArt ? ' width="508" height="337"' : ''} ${primary ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async">
   <span class="vg-photo-gallery__label">${title}</span>${showArrow ? arrow : ''}
 </a>`;
 }
 
-export function renderHomeGallery() {
-  return `<section class="vg-photo-gallery vg-photo-gallery--home" id="catalogue" aria-labelledby="catalogue-title">
-  <header class="vg-photo-gallery__heading" data-home-reveal>
-    <h2 id="catalogue-title">Продукция.</h2>
-    <p>Стекло и зеркала по вашим размерам</p>
-  </header>
+export function renderMenuGallery() {
+  return `<nav class="vg-photo-gallery vg-photo-gallery--menu" aria-label="Разделы каталога">
   <div class="vg-photo-gallery__grid">
-${home.map(([id, title, image, path], i) => tile({title, src: art + image + '.webp', href: '/catalog/' + path, id: 'catalogue-' + id, compact: i >= 3, reveal: true})).join('\n')}
+${families.map(([title, image, path], i) => tile({title, src: art + image + '.webp', href: '/catalog/' + path, compact: i >= 3})).join('\n')}
   </div>
-</section>`;
+</nav>`;
 }
 
 const mirrorGroups = [

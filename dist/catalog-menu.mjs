@@ -1,4 +1,4 @@
-import {createCatalogDrill} from './catalog-drill.mjs?v=blue-actions-1';
+import {createCatalogDrill} from './catalog-drill.mjs?v=gallery-menu-2';
 
 function pageFamily() {
   if (location.pathname === '/') {
@@ -10,6 +10,13 @@ function pageFamily() {
 
 export function connectCatalogMenu(host) {
   if (!host || host.hasAttribute('data-vg-ready')) return;
+  if (!document.querySelector('link[data-internal-theme="catalog-gallery"]')) {
+    const styles = document.createElement('link');
+    styles.rel = 'stylesheet';
+    styles.href = '/catalog-gallery.css?v=gallery-menu-2';
+    styles.dataset.internalTheme = 'catalog-gallery';
+    document.head.append(styles);
+  }
   const shell = host.querySelector('.vg-nav-shell');
   const bar = host.querySelector('.vg-nav-bar');
   const panel = host.querySelector('#vg-nav-panel');
