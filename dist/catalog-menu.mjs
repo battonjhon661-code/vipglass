@@ -13,7 +13,7 @@ export function connectCatalogMenu(host) {
   if (!document.querySelector('link[data-internal-theme="catalog-gallery"]')) {
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = '/catalog-gallery.css?v=gallery-menu-4';
+    styles.href = '/catalog-gallery.css?v=gallery-white-1';
     styles.dataset.internalTheme = 'catalog-gallery';
     document.head.append(styles);
   }

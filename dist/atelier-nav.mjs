@@ -1,4 +1,4 @@
-import {connectCatalogMenu} from './catalog-menu.mjs?v=gallery-menu-4';
+import {connectCatalogMenu} from './catalog-menu.mjs?v=gallery-white-1';
 
 export function mountNavigation() {
   const legacy = document.querySelector("body > header.header,body > header[data-static-nav]");

@@ -288,9 +288,13 @@
   border-radius: 6px;
   font-size: 13px;
   line-height: 1.28;
-  background: #f3f4f6;
+  border: 1px solid #dfe3e8;
+  background: #fff;
 }
-.vg-nav-shell .vg-menu-family__links a:is(:hover, :focus-visible) { background: #e8edfb; color: #173c9c; }
+.vg-nav-shell .vg-menu-family__links a:is(:hover, :focus-visible) {
+  border-color: #9cafe7;
+  color: #173c9c;
+}
 .vg-nav-shell .vg-menu-family__all {
   display: inline-flex;
   align-items: center;
