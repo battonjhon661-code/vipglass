@@ -2,7 +2,6 @@ const dialog = document.querySelector('#hero-contact');
 
 if (dialog) {
   const close = dialog.querySelector('[data-contact-close]');
-  const qrSwitches = [...dialog.querySelectorAll('.hc-qr-switch')];
   const title = dialog.querySelector('#hc-title');
   const instructions = dialog.querySelector('.hc-instructions');
   const contextBlock = dialog.querySelector('[data-contact-context]');
@@ -14,10 +13,6 @@ if (dialog) {
     title: title?.textContent || 'Обсудить проект',
     instructions: instructions?.textContent || 'Откройте чат или наведите камеру на QR-код.'
   };
-  const channels = ['telegram', 'whatsapp'].flatMap(channel => {
-    const link = dialog.querySelector(`.hc-channel[data-channel="${channel}"] .hc-chat[href]`);
-    return link ? [{link, href: link.getAttribute('href')}] : [];
-  });
   let startedOnBackdrop = false;
   let opener;
   let draft = '';
@@ -110,8 +105,7 @@ if (dialog) {
     if (title) title.textContent = context?.title || defaults.title;
     if (instructions) {
       instructions.textContent = context
-        ? 'В Telegram и WhatsApp будет подготовлен ваш запрос. QR-код открывает чат без текста' +
-          (copyButton || draftField ? ' — запрос можно скопировать ниже.' : '.')
+        ? 'Скопируйте запрос и вставьте его в чат MAX.'
         : defaults.instructions;
     }
     if (contextBlock) contextBlock.hidden = !context;
@@ -131,18 +125,6 @@ if (dialog) {
       copyStatus.textContent = '';
       copyStatus.hidden = !context;
     }
-    for (const {link, href} of channels) {
-      link.setAttribute('href', href);
-      if (!draft) continue;
-      try {
-        const url = new URL(href, location.href);
-        url.searchParams.set('text', draft);
-        link.setAttribute('href', url.href);
-      } catch {
-        // An invalid optional channel must not block opening the contact dialog.
-      }
-    }
-    for (const button of qrSwitches) button.setAttribute('aria-expanded', 'false');
     startedOnBackdrop = false;
   }
 
@@ -182,7 +164,7 @@ if (dialog) {
       ? 'Запрос скопирован. Вставьте его в чат.'
       : draftField
         ? 'Не удалось скопировать автоматически. Текст выделен — скопируйте его вручную.'
-        : 'Не удалось скопировать. Откройте чат кнопкой Telegram или WhatsApp — текст запроса уже подготовлен.';
+        : 'Не удалось скопировать. Напишите запрос в MAX.';
     copyButton.disabled = false;
     if (copied) copyButton.focus({preventScroll: true});
   });
@@ -190,7 +172,6 @@ if (dialog) {
   close?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     revision += 1;
-    for (const button of qrSwitches) button.setAttribute('aria-expanded', 'false');
     dialog.scrollTop = 0;
     if (opener?.isConnected) opener.focus({preventScroll: true});
   });
@@ -209,13 +190,4 @@ if (dialog) {
     if (startedOnBackdrop && backdropHit(event)) dialog.close();
     startedOnBackdrop = false;
   });
-
-  for (const button of qrSwitches) {
-    button.addEventListener('click', () => {
-      const opening = button.getAttribute('aria-expanded') !== 'true';
-      for (const other of qrSwitches) {
-        other.setAttribute('aria-expanded', String(opening && other === button));
-      }
-    });
-  }
 }

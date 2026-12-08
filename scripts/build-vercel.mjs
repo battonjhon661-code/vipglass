@@ -86,7 +86,11 @@ async function prepare(directory) {
     files++;
     if (!textTypes.has(path.extname(entry.name))) continue;
     const before = await readFile(filename, 'utf8');
-    let after = before.replaceAll(oldOrigin, origin);
+    // Update voice calls in the export and browser templates before generating
+    // metadata. WhatsApp still uses the original mobile number.
+    let after = before.replaceAll(oldOrigin, origin)
+      .replaceAll('tel:+79154664444', 'tel:+74959990099')
+      .replaceAll('+7 (915) 466-44-44', '+7 (495) 999-00-99');
     if (entry.name.endsWith('.html')) {
       if (entry.name !== 'index.html') throw new Error('Unclassified HTML: '+filename);
       after = preparePage(after, '/'+path.relative(output, directory).split(path.sep).join('/'));

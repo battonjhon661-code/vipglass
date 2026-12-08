@@ -843,7 +843,7 @@ main > .vg-nav-host:has(+ .project-hero) {
 }
 </style>
 <link rel="stylesheet" href="/quick-navigation.css?v=blue-actions-1">
-<link rel="stylesheet" href="/hero-contact.css?v=blue-actions-1">
+<link rel="stylesheet" href="/hero-contact.css?v=max-1">
 <style>
 #ideas.vg-ideas{margin-top:clamp(56px,5vw,80px)}
 #workshop .atelier-story__copy{container-type:inline-size}
@@ -1260,6 +1260,7 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
   main > .project-hero .project-intro .project-origin{margin-bottom:5px}
 }
 </style>
+<link rel="stylesheet" href="/floating-call.css">
 </head>
 <body id="top">
   <a class="skip" href="#title">К содержанию</a>
@@ -1353,6 +1354,10 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
           <source media="(min-width: 901px)" srcset="/atelier-media/hero-mirror-coherent-v2.webp" width="1905" height="616">
           <img class="hero-room-photo" src="/atelier-media/river-sky-1.webp" width="2172" height="724" alt="Визуализация гостиной с видом на Москву-реку. Слева — стеклянная перегородка, за синим диваном — прозрачное ограждение, справа — подвесное зеркало с отражением лестницы." fetchpriority="high">
         </picture>
+        <a class="hero-call" href="tel:+74959990099" aria-label="Позвонить в мастерскую +7 (495) 999-00-99">
+          <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M6.4 2.3c.5-.3 1-.2 1.3.3l2.6 4c.3.5.2 1-.2 1.4l-2 1.8a16 16 0 0 0 6.1 6.1l1.8-2c.4-.4.9-.5 1.4-.2l4 2.6c.5.3.6.8.3 1.3l-1.4 2.2c-.8 1.3-2.2 2-3.7 1.6A23 23 0 0 1 2.6 7.4c-.4-1.5.3-2.9 1.6-3.7Z"/></svg></span>
+          +7 (495) 999-00-99
+        </a>
       </div>
       <div class="project-intro">
         <p class="project-origin">г. Москва</p>
@@ -2027,7 +2032,7 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
       </div>
       <div class="vg-site-footer__group vg-site-footer__contacts">
         <h2>На связи</h2>
-        <a class="vg-site-footer__phone" href="tel:+79154664444">+7 (915) 466-44-44</a>
+        <a class="vg-site-footer__phone" href="tel:+74959990099">+7 (495) 999-00-99</a>
         <div class="vg-site-footer__messengers">
           <a href="https://t.me/VGRUSTA" target="_blank" rel="noopener">Telegram</a>
           <a href="https://wa.me/79154664444" target="_blank" rel="noopener">WhatsApp</a>
@@ -2342,42 +2347,21 @@ stage.addEventListener("touchcancel",()=>{start=null});
         <p class="hc-context__status" data-contact-copy-status role="status"></p>
       </div>
     </div>
-    <div class="hc-channels">
-      <div class="hc-channel" data-channel="telegram">
-        <a class="hc-chat" href="https://t.me/VGRUSTA" target="_blank" rel="noopener" aria-label="Открыть чат в Telegram">
-          <img src="/contact-assets/telegram.svg" width="18" height="18" alt="">Telegram
-        </a>
-        <button class="hc-qr-switch" type="button" aria-controls="hc-code-telegram" aria-expanded="false" aria-label="QR-код Telegram">QR-код</button>
-        <div class="hc-qr-frame" id="hc-code-telegram">
-          <img class="hc-qr" src="/contact-assets/telegram-qr.webp" width="144" height="144" alt="QR-код чата Telegram" loading="lazy">
-        </div>
+    <div class="hc-channel" data-channel="max">
+      <div class="hc-qr-frame">
+        <img class="hc-qr" src="/contact-assets/max-qr.webp" width="180" height="180" alt="QR-код чата в MAX" loading="lazy">
       </div>
-      <div class="hc-channel" data-channel="max" aria-disabled="true">
-        <span class="hc-chat hc-chat-inactive">
-          <img src="/contact-assets/max.svg" width="18" height="18" alt="">MAX
-        </span>
-        <div class="hc-unavailable">
-          <img src="/contact-assets/max.svg" width="31" height="31" alt="">
-          <span>Пока недоступен</span>
-        </div>
-      </div>
-      <div class="hc-channel" data-channel="whatsapp">
-        <a class="hc-chat" href="https://wa.me/79154664444" target="_blank" rel="noopener" aria-label="Открыть чат в WhatsApp">
-          <img src="/contact-assets/whatsapp.svg" width="18" height="18" alt="">WhatsApp
-        </a>
-        <button class="hc-qr-switch" type="button" aria-controls="hc-code-whatsapp" aria-expanded="false" aria-label="QR-код WhatsApp">QR-код</button>
-        <div class="hc-qr-frame" id="hc-code-whatsapp">
-          <img class="hc-qr" src="/contact-assets/whatsapp-qr.webp" width="144" height="144" alt="QR-код чата WhatsApp" loading="lazy">
-        </div>
-      </div>
+      <a class="hc-chat" href="https://max.ru/u/f9LHodD0cOKTn4PQ9z5ERTyoGrq0Ddn74JO4IACOB6oEzDpbF2Yc5gl6AOI" target="_blank" rel="noopener noreferrer">
+        <img src="/contact-assets/max.svg" alt="" width="19" height="19">Открыть MAX
+      </a>
     </div>
     <div class="hc-phone-row">
-      <span>Телефон мастерской</span>
-      <a class="hc-phone" href="tel:+79154664444">+7 (915) 466-44-44</a>
+      <span>Телефон для связи</span>
+      <a class="hc-phone" href="tel:+74959990099">+7 (495) 999-00-99</a>
     </div>
   </div>
 </dialog>
-<script type="module" src="/hero-contact.mjs?v=blue-actions-1"></script>
+<script type="module" src="/hero-contact.mjs?v=max-1"></script>
 <!-- hero-contact:end -->
 <script type="module" src="/fitting/room.mjs?v=polish-v6"></script>
 <script type="module" src="/ideas-wall.mjs?v=blue-actions-1"></script>
@@ -2402,5 +2386,8 @@ roomModels.forEach(button => {
   });
 });
 </script>
+<button class="vg-floating-call" type="button" data-project-contact aria-label="Связаться с мастерской" aria-haspopup="dialog" aria-controls="hero-contact">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 2.8a1.5 1.5 0 0 1 1.7-.4l3.1 1.5a1.5 1.5 0 0 1 .8 1.6l-.5 2.9a15.7 15.7 0 0 0 5.3 5.3l2.9-.5a1.5 1.5 0 0 1 1.6.8l1.5 3.1a1.5 1.5 0 0 1-.4 1.7l-2 1.7a2.6 2.6 0 0 1-2.3.5A21.6 21.6 0 0 1 2.3 7.1a2.6 2.6 0 0 1 .5-2.3z"/></svg>
+</button>
 </body>
 </html>
