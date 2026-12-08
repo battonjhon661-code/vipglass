@@ -1,6 +1,6 @@
 @keyframes home-section-enter {
   from {
-    opacity: .28;
+    opacity: var(--home-reveal-start-opacity, .28);
     translate: 0 28px;
   }
   to {
@@ -11,6 +11,8 @@
 
 @supports (animation-timeline: view()) and (animation-range: entry 0px entry 220px) {
   @media (prefers-reduced-motion: no-preference) {
+    #faq { --home-reveal-start-opacity: 1; }
+
     :is([data-home-reveal], #catalogue) {
       animation-name: home-section-enter;
       animation-duration: auto;
