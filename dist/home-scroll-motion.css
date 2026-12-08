@@ -1,44 +1,7 @@
-@keyframes home-section-enter {
-  from {
-    opacity: var(--home-reveal-start-opacity, .28);
-    translate: 0 28px;
-  }
-  to {
-    opacity: 1;
-    translate: none;
-  }
-}
-
-@supports (animation-timeline: view()) and (animation-range: entry 0px entry 220px) {
-  @media (prefers-reduced-motion: no-preference) {
-    #faq { --home-reveal-start-opacity: 1; }
-
-    :is([data-home-reveal], #catalogue) {
-      animation-name: home-section-enter;
-      animation-duration: auto;
-      animation-timing-function: cubic-bezier(.32,.16,.27,1);
-      animation-fill-mode: backwards;
-      animation-timeline: view(block 0px);
-      animation-range: entry clamp(64px, 10svh, 105px) entry clamp(284px, calc(10svh + 220px), 325px);
-    }
-
-    @media (min-width: 1360px) {
-      #catalogue {
-        animation-range: entry clamp(215px, 33svh, 360px) entry clamp(420px, 67svh, 720px);
-      }
-
-      #catalogue :is(.vg-clouds__heading, .vg-clouds__cloud) {
-        animation-name: none;
-      }
-    }
-
-    @media (max-width: 1359px) {
-      #catalogue { animation-name: none; }
-    }
-
-    :is([data-home-reveal], #catalogue):is(:focus-within, :target),
-    :is([data-home-reveal], #catalogue):has(:target) {
-      animation-name: none;
-    }
+/* Progressive enhancement: content starts readable without JS or motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-vg-enter]:not(:is(:focus-within, :target, :has(:target))) {
+    opacity: var(--vg-enter-alpha, 1);
+    translate: 0 var(--vg-enter-y, 0px);
   }
 }
