@@ -161,53 +161,111 @@ html:has(#hero-contact[open]) { overflow: hidden; }
   @keyframes hc-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes hc-shade { from { background: rgb(13 18 25 / 0); } to { background: rgb(13 18 25 / .43); } }
 }
-/* Secondary contact: a text link under the two main hero actions. */
-.project-hero .hero-call {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  width: fit-content;
-  min-height: 44px;
-  max-width: 100%;
-  margin-top: 2px;
-  gap: .55em;
-  color: #17212c;
-  font: 600 clamp(14px, 1.05vw, 17px)/1.2 Manrope, Arial, sans-serif;
-  white-space: nowrap;
+/* The home contact has one live control: a hero pill that docks on scroll. */
+.hero-call-slot {
+  position: absolute;
+  right: max(12px, 2%);
+  bottom: max(9px, 7.5%);
+  width: clamp(246px, 20vw, 368px);
+  height: clamp(48px, 3.2vw, 65px);
+}
+.hero-call {
+  --vg-call-mix: 0%;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  color: #0c2143;
+  background: #fff;
+  box-shadow: 0 10px 24px -6px rgb(23 39 61 / .32);
   text-decoration: none;
-  pointer-events: auto;
+  font: 700 clamp(16px, 1.4vw, 28px)/1 Manrope, Arial, sans-serif;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.hero-call::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgb(255 255 255 / .82);
+  background: linear-gradient(145deg,#376bfd 0%,#1c49d1 72%,#1438ad 100%);
+  opacity: var(--vg-call-blue, 0);
+}
+.hero-call__icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: var(--vg-call-icon-x, 14%);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(224 240 252 / var(--vg-call-icon-bg, 1));
+  color: #164be3;
+  color: color-mix(in srgb, #164be3, #fff var(--vg-call-mix));
+}
+.hero-call__icon svg {
+  display: block;
+  width: calc(clamp(20px, 1.48vw, 30px) * (1 - var(--vg-call-blue, 0)) + var(--vg-dock-glyph, 29px) * var(--vg-call-blue, 0));
+  height: auto;
 }
 .hero-call__number {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .25em;
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  transform: translateY(-50%);
+  opacity: var(--vg-call-number, 1);
 }
-.hero-call svg {
-  display: block;
-  width: 1.16em;
-  height: 1.16em;
-}
-.project-hero a.hero-call:focus-visible {
-  outline: 2px solid currentColor;
+.hero-call:focus-visible {
+  outline: 3px solid #2448b8;
   outline-offset: 3px;
-  border-radius: 2px;
 }
 @media (hover: hover) {
-  .hero-call:hover .hero-call__number { text-decoration-thickness: 2px; }
+  .hero-call:hover .hero-call__number { text-decoration: underline; text-underline-offset: .23em; }
 }
-@media (min-width: 901px) {
-  .project-hero .hero-call {
-    min-height: 34px;
-    margin-top: 7px;
-    color: #fff;
-    text-shadow: 0 1px 5px #001831;
-  }
-  .hero-call svg { filter: drop-shadow(0 1px 2px #001831); }
+.hero-call-dock, .hero-call[data-call-phase] {
+  --vg-dock-size: 66px;
+  --vg-dock-right: max(24px, env(safe-area-inset-right, 0px));
+  --vg-dock-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  right: var(--vg-dock-right);
+  bottom: var(--vg-dock-bottom);
+  width: var(--vg-dock-size);
+  height: var(--vg-dock-size);
 }
-@media (min-width: 701px) and (max-width: 900px) {
-  .project-hero .hero-call {
-    grid-column: 2;
-    grid-row: 4;
+.hero-call-dock { visibility: hidden; pointer-events: none; }
+.hero-call[data-call-phase] { z-index: 980; }
+.hero-call[data-call-phase="moving"] {
+  left: 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  width: var(--vg-call-w);
+  height: var(--vg-call-h);
+  transform: translate3d(var(--vg-call-x), var(--vg-call-y), 0);
+}
+.hero-call[data-call-phase="docked"] {
+  --vg-call-blue: 1;
+  --vg-call-icon-bg: 0;
+  --vg-call-mix: 100%;
+  --vg-call-icon-x: 50%;
+  --vg-call-number: 0;
+  box-shadow: 0 12px 26px rgb(19 54 143 / .28);
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .hero-call-slot { width: 224px; height: 45px; }
+  .hero-call-dock, .hero-call[data-call-phase] {
+    --vg-dock-size: 58px;
+    --vg-dock-glyph: 26px;
+    --vg-dock-right: max(16px, env(safe-area-inset-right, 0px));
+    --vg-dock-bottom: max(16px, env(safe-area-inset-bottom, 0px));
   }
 }
