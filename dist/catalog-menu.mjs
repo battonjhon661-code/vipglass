@@ -13,7 +13,7 @@ export function connectCatalogMenu(host) {
   if (!document.querySelector('link[data-internal-theme="catalog-gallery"]')) {
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = '/catalog-gallery.css?v=gallery-white-1';
+    styles.href = '/catalog-gallery.css?v=gallery-smooth-1';
     styles.dataset.internalTheme = 'catalog-gallery';
     document.head.append(styles);
   }
@@ -84,6 +84,7 @@ export function connectCatalogMenu(host) {
       if (selected) updateSteps();
       (selected || title).focus({preventScroll:true});
     } else {
+      host.removeAttribute('data-vg-opening');
       drill.cancel();
       if (restore) {
         opener.focus({preventScroll:true});
@@ -132,9 +133,22 @@ export function connectCatalogMenu(host) {
     rail.scrollBy({left:stride*count*Number(step.dataset.vgStep),behavior:motion.matches?'instant':'smooth'});
   });
   toggle.addEventListener('click',()=>{
-    if (!expanded) drill.show('overview');
+    if (!expanded) {
+      if (!motion.matches) {
+        const height = shell.getBoundingClientRect().height;
+        const radius = getComputedStyle(shell).borderTopLeftRadius;
+        shell.style.setProperty('--vg-drawer-start', height + 'px');
+        shell.style.setProperty('--vg-drawer-radius', radius);
+        host.setAttribute('data-vg-opening', '');
+      }
+      drill.show('overview');
+    }
     setOpen(!expanded,toggle,expanded);
   });
+  const finishOpening = event => {
+    if (event.target === shell && event.animationName === 'vg-drawer-reveal') host.removeAttribute('data-vg-opening');
+  };
+  shell.addEventListener('animationend',finishOpening);
   shell.addEventListener('click',event=>{
     if (expanded && !event.defaultPrevented && event.target.closest('a[href]') &&
         !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) setOpen(false);

@@ -332,10 +332,14 @@
   z-index: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .vg-nav-host[data-drill-overview][data-vg-expanded] .vg-menu-overview {
-    animation: vg-drawer-fade .18s ease-out backwards;
+  .vg-nav-host[data-vg-opening][data-drill-overview][data-vg-expanded] .vg-nav-shell {
+    animation: vg-drawer-reveal .34s cubic-bezier(.22, .72, .24, 1);
   }
-  @keyframes vg-drawer-fade { from { opacity: 0; } to { opacity: 1; } }
+  /* Reveal the final-size panel from the closed bar, without animating layout. */
+  @keyframes vg-drawer-reveal {
+    from { clip-path: inset(0 0 calc(100% - var(--vg-drawer-start, var(--vg-bar))) 0 round var(--vg-drawer-radius, 20px)); }
+    to { clip-path: inset(0 0 0 0 round var(--vg-drawer-radius, 20px)); }
+  }
 }
 /* The page is behind an overlay: preserve its effects without rendering them. */
 html:has(.vg-nav-host[data-vg-expanded]) :is(.vg-clouds__photo, .vg-ideas__track, .vg-floating-call),
