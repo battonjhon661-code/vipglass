@@ -1,15 +1,19 @@
 import {mountMirror} from './mirror/panel.mjs?v=blue-actions-1';
 import {mountPartition} from './partition/panel.mjs?v=blue-actions-1';
-import {mountShower} from './shower/panel.mjs?v=blue-actions-1';
+import {mountShower} from './shower/panel.mjs?v=segments-1';
+import {mountSegmentMotion} from './segment-motion.mjs?v=segments-1';
 
 const room = document.querySelector('#room[data-fitting]');
 if (room) {
-  const tabs = [...room.querySelectorAll('[role="tab"]')];
+  const tabList = room.querySelector('[role="tablist"]');
+  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+  const slideTab = mountSegmentMotion(tabList, tabs);
   const sections = {mirror: mountMirror, partition: mountPartition, shower: mountShower};
   const mounted = new Set();
   const catalogue = room.querySelector('[data-fitting-catalog]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let activeTab = null;
+  let requestedTab = null;
   let viewTransition = null;
   let selectionRevision = 0;
 
@@ -30,21 +34,27 @@ if (room) {
     }
     catalogue.href = tab.dataset.catalog;
     catalogue.textContent = tab.dataset.catalogLabel;
+    slideTab(tab);
     activeTab = tab;
   }
 
   function select(tab) {
-    if (tab === activeTab) return;
+    if (tab === requestedTab) return;
+    requestedTab = tab;
     const revision = ++selectionRevision;
     const hadActive = Boolean(activeTab);
     viewTransition?.skipTransition();
-    if (hadActive && !reducedMotion.matches && document.startViewTransition) {
+    if (hadActive && tab !== activeTab && !reducedMotion.matches && document.startViewTransition) {
+      document.documentElement.classList.add('fitting-scene-transition');
       viewTransition = document.startViewTransition(() => {
         if (revision === selectionRevision) applySelection(tab);
       });
       const current = viewTransition;
       const clear = () => {
-        if (viewTransition === current) viewTransition = null;
+        if (viewTransition === current) {
+          viewTransition = null;
+          document.documentElement.classList.remove('fitting-scene-transition');
+        }
       };
       current.finished.then(clear, clear);
     } else {
@@ -74,7 +84,7 @@ if (room) {
       select(tabs[destination]);
     });
   }
-  room.querySelector('[role="tablist"]').hidden = false;
+  tabList.hidden = false;
   const initialMode = new URLSearchParams(location.search).get('room');
   const initialTab = tabs.find(tab => tab.dataset.mode === initialMode);
   select(initialTab || tabs.find(tab => tab.dataset.mode === 'partition'));

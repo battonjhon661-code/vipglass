@@ -529,11 +529,14 @@
 }
 .room-study[data-fitting] .room-head h2 { margin: 0; }
 .fitting-tabs {
+  position: relative;
   grid-area: 2 / 2;
   display: inline-grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 4px;
-  background: #eff0f1;
+  background: #fff;
+  border: 1px solid rgb(24 25 27 / .06);
+  box-shadow: 0 2px 9px rgb(18 25 33 / .09);
   border-radius: 30px;
 }
 .fitting-tabs[hidden], .fitting-panel[hidden] { display: none; }
@@ -656,4 +659,54 @@
   ::view-transition-new(fitting-scene),
   .fitting-panel--entering { animation-duration: .01ms; }
   .fitting-tabs button { transition: none; }
+}
+
+/* The tab bar stays live while the fitting scene crossfades. */
+html.fitting-scene-transition { view-transition-name: none; }
+
+.room-study [data-slide-ready] {
+  isolation: isolate;
+}
+.fitting-segment-indicator {
+  display: none;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--segment-width);
+  height: var(--segment-height);
+  transform: translate3d(var(--segment-x), var(--segment-y), 0);
+  border-radius: 999px;
+  background: #18191b;
+  pointer-events: none;
+}
+.room-study [data-slide-ready] > .fitting-segment-indicator { display: block; }
+.room-study :is(.fitting-tabs,.vg-shower .vgs-models)[data-slide-ready] > button,
+.room-study :is(.fitting-tabs,.vg-shower .vgs-models)[data-slide-ready] > button:hover {
+  position: relative;
+  background: transparent;
+  color: #fff;
+}
+.room-study [data-slide-ready] .fitting-segment-label {
+  /* Maintain contrast as the dark indicator crosses the label, not just at rest. */
+  display: inline-block;
+  mix-blend-mode: difference;
+}
+@media (hover: hover) {
+  .room-study [data-slide-ready] > :is(button[aria-selected="false"],button[aria-pressed="false"]):hover .fitting-segment-label {
+    text-decoration: underline;
+    text-underline-offset: .17em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fitting-segment-indicator[data-slide-motion] {
+    transition: transform 340ms cubic-bezier(.22,.74,.24,1), width 340ms cubic-bezier(.22,.74,.24,1), height 340ms cubic-bezier(.22,.74,.24,1);
+  }
+}
+@media (forced-colors: active) {
+  .room-study [data-slide-ready] > .fitting-segment-indicator { display: none; }
+  .room-study [data-slide-ready] .fitting-segment-label { mix-blend-mode: normal; }
+  .room-study :is(.fitting-tabs,.vg-shower .vgs-models)[data-slide-ready] > button:is([aria-selected="true"],[aria-pressed="true"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
 }
