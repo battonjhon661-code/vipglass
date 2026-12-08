@@ -1,0 +1,42 @@
+@keyframes home-section-enter {
+  from {
+    opacity: .28;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0px entry 220px) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-home-reveal], #catalogue) {
+      animation-name: home-section-enter;
+      animation-duration: auto;
+      animation-timing-function: cubic-bezier(.32,.16,.27,1);
+      animation-fill-mode: backwards;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0px entry 220px;
+    }
+
+    @media (min-width: 1360px) {
+      #catalogue {
+        animation-range: entry clamp(100px, 22svh, 240px) entry clamp(360px, 62svh, 660px);
+      }
+
+      #catalogue :is(.vg-clouds__heading, .vg-clouds__cloud) {
+        animation-name: none;
+      }
+    }
+
+    @media (max-width: 1359px) {
+      #catalogue { animation-name: none; }
+    }
+
+    :is([data-home-reveal], #catalogue):is(:focus-within, :target),
+    :is([data-home-reveal], #catalogue):has(:target) {
+      animation-name: none;
+    }
+  }
+}

@@ -1,53 +1,3 @@
-function enableEntrances() {
-  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
-
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const targets = document.querySelectorAll('main [data-scroll-reveal]');
-  const active = new Map();
-  const viewportHeight = document.documentElement.clientHeight;
-
-  const reveal = new IntersectionObserver(entries => {
-    let cardIndex = 0;
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-
-      const target = entry.target;
-      reveal.unobserve(target);
-      if (reducedMotion.matches || target.matches(':focus-within')) continue;
-
-      const kind = target.dataset.scrollReveal;
-      const visual = kind === 'photo' ? target.querySelector('img') : target;
-      if (!visual) continue;
-
-      const animation = visual.animate([
-        { opacity: kind === 'photo' ? 0.6 : 0.38, translate: '0 18px' },
-        { opacity: 1, translate: '0 0' }
-      ], {
-        id: 'vg-scroll-reveal',
-        duration: 540,
-        delay: kind === 'card' ? Math.min(cardIndex++, 3) * 40 : 0,
-        easing: 'cubic-bezier(.22,.72,.25,1)',
-        fill: 'backwards'
-      });
-      active.set(target, animation);
-      const clear = () => active.delete(target);
-      animation.finished.then(clear, clear);
-    }
-  }, { rootMargin: '0px 0px -24px 0px' });
-
-  // Content already on screen on page load or history restoration is left visible.
-  for (const target of targets) {
-    if (target.getBoundingClientRect().top >= viewportHeight) reveal.observe(target);
-  }
-
-  reducedMotion.addEventListener('change', ({ matches }) => {
-    if (matches) for (const animation of active.values()) animation.cancel();
-  });
-  document.addEventListener('focusin', ({ target }) => {
-    active.get(target.closest('[data-scroll-reveal]'))?.cancel();
-  });
-}
-
 function backgroundSlot() {
   return new Promise(resolve => {
     const schedule = () => {
@@ -111,5 +61,4 @@ async function loadBelowFold() {
   }
 }
 
-enableEntrances();
 loadBelowFold();
