@@ -5,7 +5,7 @@
     to { opacity: 1; translate: 0 0; scale: 1; }
   }
 
-  .project-intro:not(:focus-within) > :is(.project-origin, h1, .project-offer, .project-actions) {
+  .project-intro:not([data-vg-intro-ready]):not(:focus-within) > :is(.project-origin, h1, .project-offer, .project-actions) {
     animation: vg-home-intro 900ms cubic-bezier(.16, 1, .3, 1) var(--vg-intro-delay, 0ms) backwards;
     transform-origin: left center;
   }
@@ -16,7 +16,7 @@
 
   html:has(:target) .project-intro > * { animation: none !important; }
 
-  [data-vg-reveal="pending"]:not(:is(:focus-within, :target, :has(:target))) {
+  [data-vg-reveal="pending"]:not(:focus-within) {
     opacity: 0;
     pointer-events: none;
   }
