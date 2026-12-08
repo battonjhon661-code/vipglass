@@ -17,12 +17,12 @@
       animation-timing-function: cubic-bezier(.32,.16,.27,1);
       animation-fill-mode: backwards;
       animation-timeline: view(block 0px);
-      animation-range: entry 0px entry 220px;
+      animation-range: entry clamp(64px, 10svh, 105px) entry clamp(284px, calc(10svh + 220px), 325px);
     }
 
     @media (min-width: 1360px) {
       #catalogue {
-        animation-range: entry clamp(100px, 22svh, 240px) entry clamp(360px, 62svh, 660px);
+        animation-range: entry clamp(215px, 33svh, 360px) entry clamp(420px, 67svh, 720px);
       }
 
       #catalogue :is(.vg-clouds__heading, .vg-clouds__cloud) {
