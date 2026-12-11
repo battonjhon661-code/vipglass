@@ -243,12 +243,31 @@
   }
 }
 .vg-photo-gallery--menu .vg-photo-gallery__tile img,
-.vg-photo-gallery--menu .vg-photo-gallery__tile:hover img {
-  transform: none;
-  transition: none;
+.vg-photo-gallery--menu .vg-photo-gallery__tile:hover img { transform: none; }
+.vg-photo-gallery--menu .vg-photo-gallery__tile img { transition: none; }
+
+/* Let the already-positioned cards follow the drawer down in reading order. */
+@media (prefers-reduced-motion: no-preference) {
+  .vg-nav-host[data-drill-overview][data-vg-expanded] .vg-menu-family__cover {
+    animation: vg-menu-cover-enter 245ms cubic-bezier(.27, .62, .28, 1) var(--vg-cover-delay, 48ms) backwards;
+  }
+  .vg-photo-gallery--menu .vg-menu-family:nth-child(2) { --vg-cover-delay: 69ms; }
+  .vg-photo-gallery--menu .vg-menu-family:nth-child(3) { --vg-cover-delay: 90ms; }
+  .vg-photo-gallery--menu .vg-menu-family:nth-child(4) { --vg-cover-delay: 118ms; }
+  .vg-photo-gallery--menu .vg-menu-family:nth-child(5) { --vg-cover-delay: 139ms; }
+  .vg-photo-gallery--menu .vg-menu-family:nth-child(6) { --vg-cover-delay: 160ms; }
+  .vg-photo-gallery--menu .vg-photo-gallery__tile img {
+    opacity: 0;
+    transition: opacity 160ms ease-out;
+  }
+  .vg-photo-gallery--menu .vg-photo-gallery__tile img[data-family-image-ready] { opacity: 1; }
+  @media (hover: hover) {
+    .vg-menu-family__panel:not([hidden]) { animation: vg-family-appear 120ms ease-out both; }
+  }
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .vg-menu-family__panel:not([hidden]) { animation: vg-family-appear 120ms ease-out both; }
+@keyframes vg-menu-cover-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes vg-family-appear {
   from { opacity: 0; }

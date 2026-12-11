@@ -52,6 +52,12 @@ export function bindGalleryDisclosures(gallery, loadOverview) {
   for (const card of gallery.querySelectorAll('[data-family]')) {
     const family = card.dataset.family;
     const tile = card.querySelector('.vg-photo-gallery__tile');
+    const image = tile.querySelector('img');
+    if (image) {
+      const revealImage = () => image.setAttribute('data-family-image-ready', '');
+      if (image.complete && image.naturalWidth) revealImage();
+      else image.addEventListener('load', revealImage, {once: true});
+    }
     const button = card.querySelector('.vg-menu-family__toggle');
     const panel = card.querySelector('.vg-menu-family__panel');
     const links = card.querySelector('[data-family-links]');
