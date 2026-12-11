@@ -161,53 +161,159 @@ html:has(#hero-contact[open]) { overflow: hidden; }
   @keyframes hc-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes hc-shade { from { background: rgb(13 18 25 / 0); } to { background: rgb(13 18 25 / .43); } }
 }
-/* Secondary contact: a text link under the two main hero actions. */
-.project-hero .hero-call {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  width: fit-content;
-  min-height: 44px;
-  max-width: 100%;
-  margin-top: 2px;
-  gap: .55em;
-  color: #17212c;
-  font: 600 clamp(14px, 1.05vw, 17px)/1.2 Manrope, Arial, sans-serif;
-  white-space: nowrap;
+/* The home contact has one live control: a hero pill that docks on scroll. */
+.hero-call-slot {
+  --hero-call-height: clamp(48px, 3.2vw, 65px);
+  --hero-call-pad: 7px;
+  position: absolute;
+  right: max(12px, 2%);
+  bottom: max(9px, 7.5%);
+  width: calc(clamp(246px, 20vw, 368px) - clamp(7px, 1.15vw, 22px));
+  height: var(--hero-call-height);
+}
+.hero-call {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  color: #0c2143;
+  background: #fff;
+  box-shadow: 0 10px 24px -6px rgb(23 39 61 / .32);
   text-decoration: none;
-  pointer-events: auto;
+  font: 700 clamp(16px, 1.4vw, 28px)/1 Manrope, Arial, sans-serif;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.hero-call__fill {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgb(255 255 255 / .82);
+  background: linear-gradient(145deg,#376bfd 0%,#1c49d1 72%,#1438ad 100%);
+  opacity: 0;
+}
+.hero-call__icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: calc(var(--hero-call-pad, 7px) + var(--hero-call-height, 48px) * .39);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e0f0fc;
+  color: #164be3;
+}
+.hero-call__icon svg {
+  display: block;
+  width: clamp(20px, 1.48vw, 30px);
+  height: auto;
 }
 .hero-call__number {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .25em;
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  transform: translateY(-50%);
 }
-.hero-call svg {
-  display: block;
-  width: 1.16em;
-  height: 1.16em;
-}
-.project-hero a.hero-call:focus-visible {
-  outline: 2px solid currentColor;
+.hero-call:focus-visible {
+  outline: 3px solid #2448b8;
   outline-offset: 3px;
-  border-radius: 2px;
 }
 @media (hover: hover) {
-  .hero-call:hover .hero-call__number { text-decoration-thickness: 2px; }
+  .hero-call:hover .hero-call__number { text-decoration: underline; text-underline-offset: .23em; }
 }
-@media (min-width: 901px) {
-  .project-hero .hero-call {
-    min-height: 34px;
-    margin-top: 7px;
-    color: #fff;
-    text-shadow: 0 1px 5px #001831;
+/* Keep the pulse local to the handset and number; the pill stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-call-slot { --hero-call-beat: 2s ease-in-out .12s infinite; }
+  .hero-call-slot .hero-call__icon svg {
+    transform-origin: 50% 56%;
+    animation: hero-handset-nudge var(--hero-call-beat);
   }
-  .hero-call svg { filter: drop-shadow(0 1px 2px #001831); }
+  .hero-call-slot .hero-call__number {
+    animation: hero-number-lift var(--hero-call-beat);
+  }
 }
-@media (min-width: 701px) and (max-width: 900px) {
-  .project-hero .hero-call {
-    grid-column: 2;
-    grid-row: 4;
+@keyframes hero-handset-nudge {
+  0%, 32%, 100% { transform: none; }
+  6% { transform: rotate(-13deg) scale(1.06); }
+  12% { transform: rotate(11deg) scale(1.04); }
+  18% { transform: rotate(-7deg); }
+  24% { transform: rotate(4deg); }
+}
+@keyframes hero-number-lift {
+  0%, 15%, 32%, 100% { transform: translateY(-50%); }
+  8% { transform: translateY(calc(-50% - 1.75px)) scale(1.015); }
+  22% { transform: translateY(calc(-50% - .8px)) scale(1.008); }
+}
+.hero-call-dock, .hero-call[data-call-phase] {
+  --vg-dock-size: 66px;
+  --vg-dock-right: max(24px, env(safe-area-inset-right, 0px));
+  --vg-dock-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  right: var(--vg-dock-right);
+  bottom: var(--vg-dock-bottom);
+  width: var(--vg-dock-size);
+  height: var(--vg-dock-size);
+}
+.hero-call-dock { visibility: hidden; pointer-events: none; }
+.hero-call[data-call-phase] { z-index: 980; }
+.hero-call-flight {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 980;
+  pointer-events: none;
+  filter: drop-shadow(0 7px 10px rgb(23 39 61 / .22));
+  will-change: transform;
+}
+.hero-call[data-call-phase="moving"] {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  z-index: auto;
+  pointer-events: auto;
+  contain: layout paint;
+  box-shadow: none;
+}
+.hero-call[data-call-phase="moving"] .hero-call__icon {
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  transform-origin: 0 0;
+}
+.hero-call[data-call-phase="moving"] .hero-call__icon svg { width: 24px; }
+.hero-call[data-call-phase="moving"] .hero-call__number { top: 0; }
+.hero-call[data-call-phase="moving"]:focus-visible { outline-offset: -3px; }
+.hero-call[data-call-phase="docked"] {
+  box-shadow: 0 12px 26px rgb(19 54 143 / .28);
+  cursor: pointer;
+}
+.hero-call[data-call-phase="docked"] .hero-call__fill { opacity: 1; }
+.hero-call[data-call-phase="docked"] .hero-call__icon {
+  left: 50%;
+  color: #fff;
+  background: transparent;
+}
+.hero-call[data-call-phase="docked"] .hero-call__icon svg { width: var(--vg-dock-glyph, 29px); }
+.hero-call[data-call-phase="docked"] .hero-call__number { opacity: 0; }
+@media (max-width: 700px) {
+  .hero-call-slot { --hero-call-height: 45px; width: 217px; }
+  .hero-call-dock, .hero-call[data-call-phase] {
+    --vg-dock-size: 58px;
+    --vg-dock-glyph: 26px;
+    --vg-dock-right: max(16px, env(safe-area-inset-right, 0px));
+    --vg-dock-bottom: max(16px, env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* The floating contact should never cover controls inside the product drawer. */
+body:has(.vg-nav-host[data-vg-expanded]) > :is(.hero-call-flight, .hero-call[data-call-phase="docked"]) {
+  visibility: hidden;
 }
