@@ -170,7 +170,6 @@ html:has(#hero-contact[open]) { overflow: hidden; }
   height: clamp(48px, 3.2vw, 65px);
 }
 .hero-call {
-  --vg-call-mix: 0%;
   display: block;
   position: relative;
   isolation: isolate;
@@ -186,34 +185,32 @@ html:has(#hero-contact[open]) { overflow: hidden; }
   white-space: nowrap;
   touch-action: manipulation;
 }
-.hero-call::before {
-  content: "";
+.hero-call__fill {
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
   border: 1px solid rgb(255 255 255 / .82);
   background: linear-gradient(145deg,#376bfd 0%,#1c49d1 72%,#1438ad 100%);
-  opacity: var(--vg-call-blue, 0);
+  opacity: 0;
 }
 .hero-call__icon {
   position: absolute;
   display: grid;
   place-items: center;
-  left: var(--vg-call-icon-x, 14%);
+  left: 14%;
   top: 50%;
   transform: translate(-50%, -50%);
   width: auto;
   height: 78%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgb(224 240 252 / var(--vg-call-icon-bg, 1));
+  background: #e0f0fc;
   color: #164be3;
-  color: color-mix(in srgb, #164be3, #fff var(--vg-call-mix));
 }
 .hero-call__icon svg {
   display: block;
-  width: calc(clamp(20px, 1.48vw, 30px) * (1 - var(--vg-call-blue, 0)) + var(--vg-dock-glyph, 29px) * var(--vg-call-blue, 0));
+  width: clamp(20px, 1.48vw, 30px);
   height: auto;
 }
 .hero-call__number {
@@ -221,7 +218,6 @@ html:has(#hero-contact[open]) { overflow: hidden; }
   top: 50%;
   right: 6%;
   transform: translateY(-50%);
-  opacity: var(--vg-call-number, 1);
 }
 .hero-call:focus-visible {
   outline: 3px solid #2448b8;
@@ -247,19 +243,21 @@ html:has(#hero-contact[open]) { overflow: hidden; }
   top: 0;
   right: auto;
   bottom: auto;
-  width: var(--vg-call-w);
-  height: var(--vg-call-h);
-  transform: translate3d(var(--vg-call-x), var(--vg-call-y), 0);
+  contain: layout;
+  will-change: transform;
 }
 .hero-call[data-call-phase="docked"] {
-  --vg-call-blue: 1;
-  --vg-call-icon-bg: 0;
-  --vg-call-mix: 100%;
-  --vg-call-icon-x: 50%;
-  --vg-call-number: 0;
   box-shadow: 0 12px 26px rgb(19 54 143 / .28);
   cursor: pointer;
 }
+.hero-call[data-call-phase="docked"] .hero-call__fill { opacity: 1; }
+.hero-call[data-call-phase="docked"] .hero-call__icon {
+  left: 50%;
+  color: #fff;
+  background: transparent;
+}
+.hero-call[data-call-phase="docked"] .hero-call__icon svg { width: var(--vg-dock-glyph, 29px); }
+.hero-call[data-call-phase="docked"] .hero-call__number { opacity: 0; }
 @media (max-width: 700px) {
   .hero-call-slot { width: 224px; height: 45px; }
   .hero-call-dock, .hero-call[data-call-phase] {

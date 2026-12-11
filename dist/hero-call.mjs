@@ -1,117 +1,147 @@
 const slot = document.querySelector('.hero-call-slot');
 const link = slot?.querySelector('.hero-call');
 const contact = document.querySelector('#hero-contact');
+const icon = link?.querySelector('.hero-call__icon');
+const glyph = icon?.querySelector('svg');
+const number = link?.querySelector('.hero-call__number');
 
-if (link && slot && contact && typeof contact.showModal === 'function') {
-  const dock = document.createElement('span');
-  dock.className = 'hero-call-dock';
-  dock.setAttribute('aria-hidden', 'true');
-  document.body.append(dock);
+if (slot && link && icon && glyph && number && typeof contact?.showModal === 'function') {
+  const box = document.createElement('span');
+  box.className = 'hero-call-dock';
+  box.setAttribute('aria-hidden', 'true');
+  document.body.append(box);
+
+  const fill = document.createElement('span');
+  fill.className = 'hero-call__fill';
+  fill.setAttribute('aria-hidden', 'true');
+  link.prepend(fill);
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 700px)');
   const numberLabel = link.getAttribute('aria-label');
-  const mix = (from, to, p) => from + (to - from) * p;
-  const clamp = n => Math.max(0, Math.min(1, n));
+  const scrolled = () => scrollY >= 1;
+  let docked = false;
+  let action = false;
+  let running;
   let frame = 0;
-  let phase = 'hero';
-  let opensDialog = false;
-  let progress;
-  let lastFrame;
-  const ease = n => n * n * (3 - 2 * n);
 
-  function setPhase(next) {
-    if (phase === next) return;
-    phase = next;
-    const target = next === 'hero' ? slot : document.body;
-    if (link.parentNode !== target) {
-      const focused = document.activeElement === link;
-      target.append(link);
-      if (focused && !contact.open) link.focus({preventScroll: true});
-    }
-    if (next === 'hero') delete link.dataset.callPhase;
-    else link.dataset.callPhase = next;
-    if (next !== 'moving') link.removeAttribute('style');
-  }
-
-  function setAction(docked) {
-    if (opensDialog === docked) return;
-    opensDialog = docked;
-    link.toggleAttribute('data-project-contact', docked);
-    link.setAttribute('aria-label', docked ? 'Связаться с мастерской' : numberLabel);
+  function setAction(next) {
+    if (action === next) return;
+    action = next;
+    link.toggleAttribute('data-project-contact', next);
+    link.setAttribute('aria-label', next ? 'Связаться с мастерской' : numberLabel);
     for (const [name, value] of [['role','button'], ['aria-haspopup','dialog'], ['aria-controls','hero-contact']]) {
-      if (docked) link.setAttribute(name, value);
+      if (next) link.setAttribute(name, value);
       else link.removeAttribute(name);
     }
   }
 
-  function render(now) {
-    frame = 0;
-    const y = Math.max(0, scrollY);
-    const start = 20;
-    const distance = narrow.matches ? 190 : 240;
-    const target = clamp((y - start) / distance);
-    // Filter wheel/touch jumps and finish settling even after scrolling stops.
-    if (progress === undefined || reduce.matches) progress = target;
-    else {
-      const elapsed = lastFrame === undefined ? 1000 / 60 : Math.min(34, now - lastFrame);
-      progress = mix(progress, target, 1 - Math.exp(-elapsed / 105));
+  function place(phase) {
+    if (phase) link.dataset.callPhase = phase;
+    else delete link.dataset.callPhase;
+    const container = phase ? document.body : slot;
+    if (link.parentNode !== container) {
+      const focused = document.activeElement === link;
+      container.append(link);
+      if (focused && !contact.open) link.focus({preventScroll: true});
     }
-    const settling = Math.abs(progress - target) > .005;
-    lastFrame = settling ? now : undefined;
-    if (settling) schedule();
-    else progress = target;
+  }
 
-    if (progress === 0 || (reduce.matches && progress < .5)) {
-      setPhase('hero');
-      setAction(false);
+  function stop() {
+    if (!running) return;
+    const previous = running;
+    running = undefined;
+    previous.forEach(animation => animation.cancel());
+  }
+
+  function settle() {
+    stop();
+    place(docked ? 'docked' : '');
+    setAction(docked);
+  }
+
+  function move(next) {
+    const wasInHero = !link.dataset.callPhase;
+    docked = next;
+    if (reduce.matches || typeof link.animate !== 'function') {
+      settle();
       return;
     }
-    if (progress === 1 || reduce.matches) {
-      setPhase('docked');
-      setAction(true);
-      return;
-    }
 
-    const from = slot.getBoundingClientRect();
-    const to = dock.getBoundingClientRect();
-    const p = ease(progress);
-    // Fade the number before the pill narrows or the handset moves under it.
-    const fade = ease(clamp((progress - .06) / .31));
-    const shape = ease(clamp((progress - .31) / .69));
-    const w = mix(from.width, to.width, shape);
-    const h = mix(from.height, to.height, shape);
-    const icon = mix(from.width * .14, to.width * .5, shape);
-    // Keep a fast flick from dragging the initial slot offscreen.
-    const originBottom = from.bottom + Math.max(0, y - start);
-    setPhase('moving');
-    setAction(fade >= 1);
-    const vars = {
-      x: mix(from.right, to.right, p) - w + 'px',
-      y: mix(originBottom, to.bottom, p) - h + 'px',
-      w: w + 'px', h: h + 'px', blue: p,
-      'icon-bg': 1 - p, mix: 100 * p + '%',
-      'icon-x': icon / w * 100 + '%',
-      number: 1 - fade,
-    };
-    for (const [key, value] of Object.entries(vars)) link.style.setProperty('--vg-call-' + key, value);
+    // Only read geometry when the scroll crosses the top boundary, never per frame.
+    const from = link.getBoundingClientRect();
+    const to = (next ? box : slot).getBoundingClientRect();
+    const iconStyle = getComputedStyle(icon);
+    const iconStart = {left: iconStyle.left, color: iconStyle.color, backgroundColor: iconStyle.backgroundColor};
+    const glyphStart = getComputedStyle(glyph).width;
+    const fillStart = getComputedStyle(fill).opacity;
+    const numberStart = getComputedStyle(number).opacity;
+    const dockGlyph = getComputedStyle(box).getPropertyValue('--vg-dock-glyph').trim() || '29px';
+    const heroGlyph = Math.min(30, Math.max(20, innerWidth * .0148)) + 'px';
+    stop();
+    place('moving');
+
+    const duration = 540;
+    const motion = {duration, easing: 'cubic-bezier(.25,.66,.24,1)', fill: 'both'};
+    const size = r => ({width: r.width + 'px', height: r.height + 'px'});
+    const pos = (x, y) => 'translate3d(' + x + 'px,' + y + 'px,0)';
+    // On a large first wheel step, launch from the hero's original screen position.
+    const fromY = from.top + (wasInHero ? Math.max(0, scrollY) : 0);
+    const bodyMotion = link.animate([
+      {...size(from), transform: pos(from.left, fromY), offset: 0},
+      {...(next ? size(from) : size(to)), offset: next ? .2 : .8},
+      {...size(to), transform: pos(to.left, to.top), offset: 1},
+    ], motion);
+    const fade = number.animate([{opacity: numberStart}, {opacity: next ? 0 : 1}],
+      {duration: next ? 140 : 165, delay: next ? 0 : 240, easing: 'ease-in-out', fill: 'both'});
+    const active = running = [
+      bodyMotion,
+      fade,
+      fill.animate([{opacity: fillStart}, {opacity: next ? 1 : 0}], motion),
+      icon.animate([iconStart, {left: to.width * (next ? .5 : .14) + 'px',
+        color: next ? '#fff' : '#164be3', backgroundColor: next ? 'rgb(224 240 252 / 0)' : '#e0f0fc'}], motion),
+      glyph.animate([{width: glyphStart}, {width: next ? dockGlyph : heroGlyph}], motion),
+    ];
+    // Keep the action matched to whether a phone number can be seen.
+    if (next) {
+      setAction(Number(numberStart) === 0);
+      fade.finished.then(() => { if (running === active) setAction(true); }, () => {});
+    } else {
+      setAction(Number(numberStart) === 0);
+      // A time-only marker begins the link handoff as its number reappears.
+      const marker = number.animate([], {duration: 240});
+      active.push(marker);
+      marker.finished.then(() => { if (running === active) setAction(false); }, () => {});
+    }
+    bodyMotion.finished.then(() => { if (running === active) settle(); }, () => {});
   }
 
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(render);
+    if (scrolled() === docked || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const next = scrolled();
+      if (next !== docked) move(next);
+    });
   }
 
   link.addEventListener('keydown', event => {
-    if (opensDialog && event.key === ' ') event.preventDefault();
+    if (action && event.key === ' ') event.preventDefault();
   });
   link.addEventListener('keyup', event => {
-    if (opensDialog && event.key === ' ') {
+    if (action && event.key === ' ') {
       event.preventDefault();
       link.click();
     }
   });
   addEventListener('scroll', schedule, {passive: true});
-  addEventListener('resize', schedule, {passive: true});
-  addEventListener('pageshow', schedule);
-  reduce.addEventListener('change', schedule);
-  render(performance.now());
+  addEventListener('resize', settle, {passive: true});
+  addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    docked = scrolled();
+    settle();
+  });
+  reduce.addEventListener('change', settle);
+
+  docked = scrolled();
+  settle();
 }
