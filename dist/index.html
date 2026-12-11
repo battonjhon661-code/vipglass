@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="vip-glass-build" content="mobile-v4">
-  <link rel="preload" as="image" href="/atelier-media/hero-mirror-coherent-v4.webp" media="(min-width: 901px)" fetchpriority="high">
-  <link rel="preload" as="image" href="/atelier-media/river-sky-close-1.webp" media="(max-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="/atelier-media/hero-mirror-coherent-v4-1480.webp 1480w, /atelier-media/hero-mirror-coherent-v4.webp 2172w" imagesizes="100vw" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="/atelier-media/river-sky-close-1-800.webp 800w, /atelier-media/river-sky-close-1.webp 1352w" imagesizes="100vw" media="(max-width: 900px)" fetchpriority="high">
   <link rel="preload" as="font" href="/atelier-media/manrope-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta name="description" content="VIP Glass, мастерская стекла и зеркал, г. Москва. Зеркала, душевые, перегородки, двери, лестницы и козырьки по размерам вашего пространства. Подбор материала, фурнитуры и обработка по чертежам.">
   <title>VIP Glass — стекло и зеркала по вашему размеру</title>
@@ -1351,8 +1351,8 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
     <section class="project-hero" aria-labelledby="title">
       <div class="hero-scene">
         <picture class="hero-room-picture">
-          <source media="(max-width: 900px)" srcset="/atelier-media/river-sky-close-1.webp" width="1352" height="600">
-          <source media="(min-width: 901px)" srcset="/atelier-media/hero-mirror-coherent-v4.webp" width="2172" height="724">
+          <source media="(max-width: 900px)" srcset="/atelier-media/river-sky-close-1-800.webp 800w, /atelier-media/river-sky-close-1.webp 1352w" sizes="100vw" width="1352" height="600">
+          <source media="(min-width: 901px)" srcset="/atelier-media/hero-mirror-coherent-v4-1480.webp 1480w, /atelier-media/hero-mirror-coherent-v4.webp 2172w" sizes="100vw" width="2172" height="724">
           <img class="hero-room-photo" src="/atelier-media/river-sky-1.webp" width="2172" height="724" alt="Визуализация гостиной с видом на Москву-реку. Слева — стеклянная перегородка, за синим диваном — прозрачное ограждение, справа — подвесное зеркало с отражением лестницы." fetchpriority="high">
         </picture>
       </div>
@@ -2326,7 +2326,7 @@ stage.addEventListener("touchcancel",()=>{start=null});
   }
 })();
 </script>
-<script type="module">import {connectCatalogMenu} from "/catalog-menu.mjs?v=blue-actions-1"; connectCatalogMenu(document.querySelector(".vg-nav-host"));</script>
+<script type="module">import {connectCatalogMenu} from "/catalog-menu.mjs?v=gallery-smooth-1"; connectCatalogMenu(document.querySelector(".vg-nav-host"));</script>
 <!-- hero-contact:start -->
 <dialog id="hero-contact" aria-labelledby="hc-title">
   <div class="hc-panel">
@@ -2363,10 +2363,9 @@ stage.addEventListener("touchcancel",()=>{start=null});
 <script type="module" src="/fitting/room.mjs?v=segments-1"></script>
 <script type="module" src="/ideas-wall.mjs?v=blue-actions-1"></script>
 <script type="module" src="/catalog-clouds.mjs?v=cover-hover-2"></script>
-<script type="module" src="/blue-action-motion.mjs?v=blue-actions-1"></script>
+<script type="module" src="/blue-action-motion.mjs?v=perf-1"></script>
 <script type="module" src="/mobile-material-tabs.mjs?v=mobile-3"></script>
 <script type="module" src="/home-scroll-motion.mjs?v=zentivo-2"></script>
-<script type="module" src="/home-background-media.mjs"></script>
 <script type="module" src="/faq-motion.mjs?v=polish-v10"></script>
 <script type="module" src="/partners-tabs.mjs?v=polish-v10"></script>
 <script>

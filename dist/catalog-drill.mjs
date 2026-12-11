@@ -1,3 +1,6 @@
+import {renderMenuGallery} from './catalog-gallery.mjs?v=gallery-menu-4';
+import {bindGalleryDisclosures} from './catalog-gallery-disclosure.mjs?v=gallery-menu-4';
+
 const documents = new Map();
 const requests = new Map();
 const russian = new Intl.PluralRules('ru');
@@ -190,6 +193,45 @@ function columns(entries, overview) {
   return grid;
 }
 
+function catalogOverview() {
+  const overview = element('div', 'vg-menu-overview');
+  const template = document.createElement('template');
+  template.innerHTML = renderMenuGallery();
+  const directory = element('details', 'vg-menu-directory');
+  const summary = element('summary', '', 'Все подкатегории');
+  const region = element('div', 'vg-menu-directory__content');
+  directory.append(summary, region);
+  overview.append(template.content, directory);
+  const closeDetails = bindGalleryDisclosures(overview.querySelector('.vg-photo-gallery--menu'), () => menuData('overview'));
+
+  let pending = false;
+  let loaded = false;
+  async function load() {
+    if (pending || loaded) return;
+    pending = true;
+    const status = element('p', 'vg-drill-loading', 'Загрузка разделов…');
+    status.setAttribute('role', 'status');
+    region.replaceChildren(status);
+    region.setAttribute('aria-busy', 'true');
+    try {
+      const data = await menuData('overview');
+      region.replaceChildren(columns(data.map(familyEntry), true));
+      loaded = true;
+    } catch {
+      status.textContent = 'Не удалось загрузить разделы.';
+      const retry = element('button', 'vg-drill-retry', 'Повторить');
+      retry.type = 'button';
+      retry.addEventListener('click', () => { summary.focus(); load(); });
+      region.append(retry);
+    } finally {
+      region.removeAttribute('aria-busy');
+      pending = false;
+    }
+  }
+  directory.addEventListener('toggle', () => { if (directory.open) load(); });
+  return {node: overview, reset() { closeDetails(); directory.open = false; }};
+}
+
 export function createCatalogDrill(host, onContext) {
   const detail = host.querySelector('.vg-nav-detail');
   const body = host.querySelector('.vg-nav-body');
@@ -212,6 +254,7 @@ export function createCatalogDrill(host, onContext) {
 
   let generation = 0;
   let current;
+  let overviewView;
   const overviewLink = element('button', null, 'Продукция');
   overviewLink.type = 'button';
   overviewLink.dataset.drillPath = '/catalog';
@@ -237,10 +280,17 @@ export function createCatalogDrill(host, onContext) {
     }
     let next;
     try {
-      let data = menuData(key);
-      if (data instanceof Promise) data = await data;
-      if (ticket !== generation) return;
-      next = columns(overview ? data.map(familyEntry) : treeChildren(data, data.root), overview);
+      if (overview) {
+        overviewView ??= catalogOverview();
+        next = overviewView.node;
+        // Start fetching the small index at menu open, not at the first hover.
+        Promise.resolve(menuData('overview')).catch(() => {});
+      } else {
+        overviewView?.reset();
+        const data = await menuData(key);
+        if (ticket !== generation) return;
+        next = columns(treeChildren(data, data.root), false);
+      }
       current = key;
     } catch {
       if (ticket !== generation) return;
@@ -256,11 +306,11 @@ export function createCatalogDrill(host, onContext) {
     if (revealRail) onContext(key, false);
     title.textContent = entry.title;
     pageLink.href = entry.path;
-    pageLink.textContent = overview ? 'Смотреть продукцию' : 'Открыть раздел';
-    pageLink.setAttribute('aria-label', pageLink.textContent + ' «' + entry.title + '»');
+    pageLink.textContent = overview ? 'Весь каталог' : 'Открыть раздел';
+    pageLink.setAttribute('aria-label', overview ? 'Весь каталог продукции' : pageLink.textContent + ' «' + entry.title + '»');
     if (overview) trail.replaceChildren();
     else trail.replaceChildren(overviewLink);
-    content.replaceChildren(next);
+    if (content.firstElementChild !== next) content.replaceChildren(next);
     content.inert = false;
     content.removeAttribute('aria-busy');
     if (path) next.querySelector('button[data-drill-path="' + CSS.escape(path) + '"]')?.click();
@@ -268,5 +318,5 @@ export function createCatalogDrill(host, onContext) {
     if (focus && host.hasAttribute('data-vg-expanded')) title.focus({preventScroll: true});
   }
 
-  return {show, cancel() { ++generation; }};
+  return {show, cancel() { ++generation; overviewView?.reset(); }};
 }

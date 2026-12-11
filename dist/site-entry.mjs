@@ -31,7 +31,7 @@ document.addEventListener('click', event => {
 });
 const initialHome = location.pathname === '/' && !location.hash.startsWith('#/');
 if (!initialHome || !main.hasAttribute('data-studio-ssr')) {
-  await import('./app.mjs?v=polish-v8');
+  await import('./app.mjs?v=gallery-1');
 } else {
   mountStudioHome(main);
   try {
@@ -46,7 +46,7 @@ if (!initialHome || !main.hasAttribute('data-studio-ssr')) {
     pending = true;
     try {
       rememberStudioHome();
-      await import('./app.mjs?v=polish-v8');
+      await import('./app.mjs?v=gallery-1');
       events.abort();
       button?.click();
     } finally {
