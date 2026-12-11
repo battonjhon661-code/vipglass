@@ -232,6 +232,29 @@
   #main .vg-mirror-gallery__controls input:checked + label { background: Highlight; color: HighlightText; forced-color-adjust: none; }
 }
 
+/* Keep the drawer and cover grid stable when an absolute submenu overflows. */
+.vg-nav-host[data-drill-overview] .vg-nav-body {
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+@supports not (scrollbar-gutter: stable) {
+  @media (min-width: 701px) {
+    .vg-nav-host[data-drill-overview] .vg-nav-body { overflow-y: scroll; }
+  }
+}
+.vg-photo-gallery--menu .vg-photo-gallery__tile img,
+.vg-photo-gallery--menu .vg-photo-gallery__tile:hover img {
+  transform: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .vg-menu-family__panel:not([hidden]) { animation: vg-family-appear 120ms ease-out both; }
+}
+@keyframes vg-family-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Headers have nested disclosures without replacing the category links. */
 .vg-photo-gallery--menu { position: relative; }
 .vg-menu-family { position: relative; min-width: 0; }

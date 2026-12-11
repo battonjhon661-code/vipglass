@@ -14,10 +14,18 @@ export function bindGalleryDisclosures(gallery, loadOverview) {
   const hover = matchMedia('(any-hover: hover)');
   const scrollBody = () => gallery.closest('.vg-nav-body');
   let active;
-  let timer;
+  let hideTimer;
+  let hoverTimer;
+  let hoverCandidate;
+
+  function cancelHover() {
+    clearTimeout(hoverTimer);
+    hoverCandidate = null;
+  }
 
   function close(restore = false) {
-    clearTimeout(timer);
+    clearTimeout(hideTimer);
+    cancelHover();
     if (!active) return;
     const {card, button, panel} = active;
     active = null;
@@ -88,7 +96,8 @@ export function bindGalleryDisclosures(gallery, loadOverview) {
     }
 
     function open(pinned = false, touch = false) {
-      clearTimeout(timer);
+      clearTimeout(hideTimer);
+      cancelHover();
       if (active !== state) {
         close(active?.panel.contains(document.activeElement));
         active = state;
@@ -97,7 +106,7 @@ export function bindGalleryDisclosures(gallery, loadOverview) {
         card.setAttribute('data-family-open', '');
         button.setAttribute('aria-expanded', 'true');
         panel.hidden = false;
-        place(state, touch);
+        place(state, touch && hasLinks);
       } else if (pinned) {
         state.pinned = true;
       }
@@ -105,14 +114,26 @@ export function bindGalleryDisclosures(gallery, loadOverview) {
     }
 
     card.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') open();
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(hideTimer);
+      cancelHover();
+      if (active === state) return;
+      hoverCandidate = state;
+      hoverTimer = setTimeout(() => {
+        if (hoverCandidate === state) open();
+      }, 95);
     });
     card.addEventListener('pointerleave', event => {
-      if (event.pointerType !== 'mouse' || active !== state || state.pinned) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (active === state && !state.pinned && !panel.contains(document.activeElement)) close();
-      }, 160);
+      if (event.pointerType !== 'mouse') return;
+      if (hoverCandidate === state) cancelHover();
+      // Keep the current menu long enough to cross the edge to its links.
+      const current = active;
+      if (!current || current.pinned) return;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (active === current && !current.pinned &&
+          !current.card.matches(':hover') && !current.panel.contains(document.activeElement)) close();
+      }, 185);
     });
     card.addEventListener('pointerdown', event => { pointer = event.pointerType; });
     button.addEventListener('click', event => {
