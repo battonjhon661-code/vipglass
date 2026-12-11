@@ -1263,7 +1263,7 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
 <link rel="stylesheet" href="/floating-call.css">
 <link rel="stylesheet" href="/home-scroll-motion.css?v=zentivo-2">
 </head>
-<body id="top">
+<body id="top" data-landing-contact>
   <a class="skip" href="#title">К содержанию</a>
   <dialog class="finder" aria-labelledby="find-title">
     <form method="dialog"><h2 id="find-title">Что вы ищете?</h2><button aria-label="Закрыть поиск" class="find-close">Закрыть</button></form>
@@ -2003,7 +2003,7 @@ main > .project-hero .project-intro :is(h1,p){color:var(--hero-ink,#181b20);text
 </section>
 
 </main>
-<footer class="vg-site-footer" aria-label="VIP Glass — контакты и разделы">
+<footer id="landing-contact" class="vg-site-footer" aria-label="VIP Glass — контакты и разделы">
   <div class="vg-site-footer__inner">
     <div class="vg-site-footer__grid">
       <div class="vg-site-footer__brand">
@@ -2276,7 +2276,7 @@ stage.addEventListener("touchcancel",()=>{start=null});
   const tokens = value => normalized(value).split(' ').filter(Boolean).map(word => word.length > 4 ? word.replace(/(ами|ями|ая|ое|ые|ие|ой|ый|ом|ов|а|о|ы|и|е|у|я)$/,'') : word);
   const entries = new Map();
   for (const link of document.querySelectorAll('.vg-nav-shortcuts a, main a')) {
-    const href = link.getAttribute('href');
+    const href = link.dataset.landingDestination || link.getAttribute('href');
     if (!href || href.startsWith('https://t.me') || entries.has(href)) continue;
     const explicitName = link.dataset.searchName;
     let name = explicitName || (link.querySelector('h3,strong') || link).textContent.replace(/\s+/g,' ').replace(/[↗↓]/g,'').trim();
@@ -2360,7 +2360,7 @@ stage.addEventListener("touchcancel",()=>{start=null});
     </div>
   </div>
 </dialog>
-<script type="module" src="/hero-contact.mjs?v=max-1"></script>
+<script type="module" src="/hero-contact.mjs?v=landing-1"></script>
 <script type="module" src="/hero-call.mjs"></script>
 <!-- hero-contact:end -->
 <script type="module" src="/fitting/room.mjs?v=segments-1"></script>

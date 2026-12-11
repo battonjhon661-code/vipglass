@@ -1,3 +1,5 @@
+import {mountLandingContacts} from './landing-contact.mjs';
+
 const dialog = document.querySelector('#hero-contact');
 
 if (dialog) {
@@ -128,14 +130,20 @@ if (dialog) {
     startedOnBackdrop = false;
   }
 
+  function openContact(trigger, restore = trigger) {
+    opener = restore;
+    prepareContact(trigger?.dataset.contactSource);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  if (typeof dialog.showModal === 'function') mountLandingContacts(openContact);
+
   // Delegation also supports contextual buttons added after this module loads.
   document.addEventListener('click', event => {
     const trigger = event.target.closest?.('[data-project-contact]');
     if (!trigger || event.defaultPrevented) return;
     event.preventDefault();
-    opener = trigger;
-    prepareContact(trigger.dataset.contactSource);
-    if (!dialog.open) dialog.showModal();
+    openContact(trigger);
   });
 
   copyButton?.addEventListener('click', async () => {

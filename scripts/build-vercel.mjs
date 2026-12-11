@@ -6,6 +6,7 @@ import {improveContent} from './content.mjs';
 import {metadata} from './metadata.mjs';
 import {optimizeMedia} from './optimize-media.mjs';
 import {existsSync} from 'node:fs';
+import {prepareLandingLinks} from '../dist/landing-contact.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'dist');
@@ -55,6 +56,7 @@ function preparePage(html, route) {
     .replace(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/gi, '')
     .replace(/<meta\s+charset=[^>]+>/i, tag => tag + '\n<meta name="robots" content="'+robots+'">\n<link rel="canonical" href="'+canonical+'">')
     .replaceAll('/?glass_type=', '?glass_type=');
+  if (route === '/' && html.includes('data-landing-contact')) html = prepareLandingLinks(html, origin + '/');
   html = metadata(html, route, origin, publicPage);
   const head = html.split(/<\/head>/i, 1)[0];
   const schema = head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
