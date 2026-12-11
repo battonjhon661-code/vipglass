@@ -77,6 +77,8 @@ if (slot && link && icon && glyph && number && typeof contact?.showModal === 'fu
     const numberStart = getComputedStyle(number).opacity;
     const dockGlyph = getComputedStyle(box).getPropertyValue('--vg-dock-glyph').trim() || '29px';
     const heroGlyph = Math.min(30, Math.max(20, innerWidth * .0148)) + 'px';
+    const heroPad = parseFloat(getComputedStyle(slot).getPropertyValue('--hero-call-pad')) || 7;
+    const iconEnd = next ? to.width * .5 : to.height * .39 + heroPad;
     stop();
     place('moving');
 
@@ -97,7 +99,7 @@ if (slot && link && icon && glyph && number && typeof contact?.showModal === 'fu
       bodyMotion,
       fade,
       fill.animate([{opacity: fillStart}, {opacity: next ? 1 : 0}], motion),
-      icon.animate([iconStart, {left: to.width * (next ? .5 : .14) + 'px',
+      icon.animate([iconStart, {left: iconEnd + 'px',
         color: next ? '#fff' : '#164be3', backgroundColor: next ? 'rgb(224 240 252 / 0)' : '#e0f0fc'}], motion),
       glyph.animate([{width: glyphStart}, {width: next ? dockGlyph : heroGlyph}], motion),
     ];

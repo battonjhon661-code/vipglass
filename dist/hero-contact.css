@@ -163,11 +163,13 @@ html:has(#hero-contact[open]) { overflow: hidden; }
 }
 /* The home contact has one live control: a hero pill that docks on scroll. */
 .hero-call-slot {
+  --hero-call-height: clamp(48px, 3.2vw, 65px);
+  --hero-call-pad: 7px;
   position: absolute;
   right: max(12px, 2%);
   bottom: max(9px, 7.5%);
-  width: clamp(246px, 20vw, 368px);
-  height: clamp(48px, 3.2vw, 65px);
+  width: calc(clamp(246px, 20vw, 368px) - clamp(7px, 1.15vw, 22px));
+  height: var(--hero-call-height);
 }
 .hero-call {
   display: block;
@@ -198,7 +200,7 @@ html:has(#hero-contact[open]) { overflow: hidden; }
   position: absolute;
   display: grid;
   place-items: center;
-  left: 14%;
+  left: calc(var(--hero-call-pad, 7px) + var(--hero-call-height, 48px) * .39);
   top: 50%;
   transform: translate(-50%, -50%);
   width: auto;
@@ -225,6 +227,20 @@ html:has(#hero-contact[open]) { overflow: hidden; }
 }
 @media (hover: hover) {
   .hero-call:hover .hero-call__number { text-decoration: underline; text-underline-offset: .23em; }
+}
+/* A short double nudge, with a quiet pause; only the handset moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-call-slot .hero-call__icon svg {
+    transform-origin: 50% 56%;
+    animation: hero-handset-nudge 5.6s ease-in-out .75s infinite;
+  }
+}
+@keyframes hero-handset-nudge {
+  0%, 12%, 100% { transform: none; }
+  2.5% { transform: rotate(-11deg) scale(1.05); }
+  5% { transform: rotate(9deg) scale(1.04); }
+  7.5% { transform: rotate(-5deg); }
+  10% { transform: rotate(3deg); }
 }
 .hero-call-dock, .hero-call[data-call-phase] {
   --vg-dock-size: 66px;
@@ -259,7 +275,7 @@ html:has(#hero-contact[open]) { overflow: hidden; }
 .hero-call[data-call-phase="docked"] .hero-call__icon svg { width: var(--vg-dock-glyph, 29px); }
 .hero-call[data-call-phase="docked"] .hero-call__number { opacity: 0; }
 @media (max-width: 700px) {
-  .hero-call-slot { width: 224px; height: 45px; }
+  .hero-call-slot { --hero-call-height: 45px; width: 217px; }
   .hero-call-dock, .hero-call[data-call-phase] {
     --vg-dock-size: 58px;
     --vg-dock-glyph: 26px;
