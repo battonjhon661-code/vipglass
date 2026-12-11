@@ -228,19 +228,28 @@ html:has(#hero-contact[open]) { overflow: hidden; }
 @media (hover: hover) {
   .hero-call:hover .hero-call__number { text-decoration: underline; text-underline-offset: .23em; }
 }
-/* A short double nudge, with a quiet pause; only the handset moves. */
+/* Keep the pulse local to the handset and number; the pill stays still. */
 @media (prefers-reduced-motion: no-preference) {
+  .hero-call-slot { --hero-call-beat: 2s ease-in-out .12s infinite; }
   .hero-call-slot .hero-call__icon svg {
     transform-origin: 50% 56%;
-    animation: hero-handset-nudge 5.6s ease-in-out .75s infinite;
+    animation: hero-handset-nudge var(--hero-call-beat);
+  }
+  .hero-call-slot .hero-call__number {
+    animation: hero-number-lift var(--hero-call-beat);
   }
 }
 @keyframes hero-handset-nudge {
-  0%, 12%, 100% { transform: none; }
-  2.5% { transform: rotate(-11deg) scale(1.05); }
-  5% { transform: rotate(9deg) scale(1.04); }
-  7.5% { transform: rotate(-5deg); }
-  10% { transform: rotate(3deg); }
+  0%, 32%, 100% { transform: none; }
+  6% { transform: rotate(-13deg) scale(1.06); }
+  12% { transform: rotate(11deg) scale(1.04); }
+  18% { transform: rotate(-7deg); }
+  24% { transform: rotate(4deg); }
+}
+@keyframes hero-number-lift {
+  0%, 15%, 32%, 100% { transform: translateY(-50%); }
+  8% { transform: translateY(calc(-50% - 1.75px)) scale(1.015); }
+  22% { transform: translateY(calc(-50% - .8px)) scale(1.008); }
 }
 .hero-call-dock, .hero-call[data-call-phase] {
   --vg-dock-size: 66px;
